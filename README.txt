@@ -9,13 +9,13 @@
 
 一、線上體驗（建議）
 --------------------------------------------------
-網址：https://chenty05.github.io/ver.261024_web/
+網址：https://chenty05.github.io/ver.261226/
 
 ・請使用 iPad 橫向開啟，建議用 Safari 的「分享 → 加入主畫面」，
   再從主畫面圖示打開，即可全螢幕、無網址列。
 ・電腦也可以用 Chrome / Safari 開啟，畫面會自動縮放置中。
 ・網址最後加上「#cake」會略過人格測驗，直接進入裝飾蛋糕。
-  例：https://chenty05.github.io/ver.261024_web/#cake
+  例：https://chenty05.github.io/ver.261226/#cake
 ・第一次點擊畫面後會開始播放背景音樂，請開啟聲音並關閉靜音模式。
 
 

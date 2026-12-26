@@ -2303,7 +2303,7 @@ async function unpack(s){const bytes=unb64u(s.slice(1));let txt;
   if(s[0]==='z'){try{const ds=new DecompressionStream('deflate-raw');txt=await new Response(new Blob([bytes]).stream().pipeThrough(ds)).text()}catch(e){txt=new TextDecoder().decode(inflate(bytes))}}
   else txt=new TextDecoder().decode(bytes);return JSON.parse(txt)}
 // receipt links always point at the public GitHub site, which opens without any login
-const ARTIFACT_URL='https://chenty05.github.io/ver.261024_web/';
+const ARTIFACT_URL='https://chenty05.github.io/ver.261226/';
 function baseURL(){const h=location.hostname;
   if(/^https?:$/.test(location.protocol)&&h&&!/claude|anthropic|localhost|127\.0\.0\.1/.test(h))return location.origin+location.pathname;
   return ARTIFACT_URL}
