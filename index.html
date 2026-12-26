@@ -308,6 +308,7 @@ button:focus-visible{outline:4px solid var(--navy);outline-offset:4px;border-rad
 .doorhint{font-weight:700;position:absolute;top:70px;left:50%;transform:translateX(-50%);padding:40px 76px;background:#fdfbe9;box-shadow:0 6px 16px rgba(120,40,40,.16);color:#AA1F25;font-size:60px;letter-spacing:.08em;white-space:nowrap;pointer-events:none;animation:qhb 1.4s ease-in-out infinite}
 .doorhint::before{content:"";position:absolute;left:50%;top:-26px;width:150px;height:40px;margin-left:-75px;background:#c9e0a0;opacity:.85;transform:rotate(-2deg)}
 @keyframes qhb{50%{transform:translateX(-50%) translateY(10px)}}
+.imgx{opacity:0!important}
 #loader{position:absolute;inset:0;display:grid;place-items:center;background:var(--ground);color:var(--navy);font-size:44px;font-weight:700;z-index:100;transition:opacity .5s}
 @media (prefers-reduced-motion:reduce){#rig,#store,#panel{transition-duration:.01s}#guides path{animation:none}}
 
@@ -407,7 +408,7 @@ button:focus-visible{outline:4px solid var(--navy);outline-offset:4px;border-rad
 #shipM .svmask{position:absolute;inset:0;background:rgba(255,255,255,.38);transition:opacity .5s}
 #shipM .svdlg{position:absolute;left:563px;top:458px;width:1196px;height:785px;transition:opacity .4s,transform .45s cubic-bezier(.3,1.4,.5,1)}
 #shipM .svdlg>img{position:absolute;left:0;top:0;width:100%;height:100%}
-#shipM .svb{position:absolute;background:url(q/n/sv_dlg.png) no-repeat;background-size:1196px 785px;cursor:pointer;transition:transform .15s}
+#shipM .svb{position:absolute;background:url(q/n/sv_dlg.webp) no-repeat;background-size:1196px 785px;cursor:pointer;transition:transform .15s}
 #shipM .svb:active{transform:scale(.95)}
 #shipM.on .svdlg{animation:svIn .5s cubic-bezier(.3,1.4,.5,1) both}
 #shipM.pv .svmask,#shipM.pv .svdlg{opacity:0;pointer-events:none}
@@ -661,7 +662,7 @@ button:focus-visible{outline:4px solid var(--navy);outline-offset:4px;border-rad
 /* card in two steps: the message first, then the whole card is the signing area (.step2). Main button right of the card, the smaller ones left of it, all ending level with the card's lower edge (y 877) */
 #shelf .card .shSign{position:absolute;left:110px;top:100px;width:1110px;height:610px;border-radius:60px;background:#fff;opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}
 #shelf.step2 .card .shSign{opacity:1;visibility:visible;transition:opacity .3s}
-#shelf.step2 #shMsg{opacity:0;pointer-events:none}
+#shelf.step2 #shMsg{display:none}
 #shelf .shB{position:absolute;z-index:6;left:1804px;top:789px;width:232px;height:88px;border-radius:44px;background:#fff;color:#C02C31;font-size:43px;font-weight:700;letter-spacing:.04em;display:flex;align-items:center;justify-content:center;gap:12px;box-shadow:0 0 22px rgba(255,255,255,.45);opacity:0;visibility:hidden;transition:opacity .3s,filter .3s,transform .25s}
 #shelf .shB svg{width:48px;height:48px;fill:#C02C31}#shelf .shB path{fill:none;stroke:#fff;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
 #shelf .shB.sub{left:326px;width:200px;height:76px;font-size:36px;color:#7d6f68}#shelf #shSigClr{top:701px}#shelf #shBack{top:801px}
@@ -777,10 +778,10 @@ button:focus-visible{outline:4px solid var(--navy);outline-offset:4px;border-rad
   <div id="dragLayer" class="layer noev"></div>
   <div id="shelf"></div>
   <div id="shipM"><img class="abs" src="q/n/sv_bg.webp" style="left:0;top:0;width:2360px;height:1655px" alt="">
-    <img class="abs" id="pvStand" src="q/n/sv_plate.png" style="left:577px;top:1057px;width:1182px;height:597px" alt="">
+    <img class="abs" id="pvStand" src="q/n/sv_plate.webp" style="left:577px;top:1057px;width:1182px;height:597px" alt="">
     <div id="pvCake" class="abs" style="left:0;top:0;width:2360px;height:1655px"></div>
     <div class="svmask"></div>
-    <div class="svdlg"><img src="q/n/sv_dlg.png" alt="">
+    <div class="svdlg"><img src="q/n/sv_dlg.webp" alt="">
       <div class="svb" id="shipPv" style="left:285px;top:352px;width:320px;height:118px;background-position:-285px -352px"></div>
       <div class="svb" id="shipNo" style="left:614px;top:352px;width:320px;height:118px;background-position:-614px -352px"></div>
       <div class="svb" id="shipYes" style="left:285px;top:487px;width:648px;height:114px;background-position:-285px -487px"></div></div></div>
@@ -804,7 +805,7 @@ button:focus-visible{outline:4px solid var(--navy);outline-offset:4px;border-rad
       <button class="hitb" id="bDown" aria-label="下載" style="left:1004px;top:1502px;width:354px;height:111px"></button>
       <div id="qrM"><div id="qrCard"><button id="qrX" aria-label="關閉">×</button><h3>掃描 QR Code 保存你的收據</h3><div id="qrBox"></div><p>用手機相機掃描，就能開啟並儲存這張收據</p></div></div>
     </div>
-    <button id="rvNext" aria-label="Next"><img src="a/rv/next.png" alt=""></button>
+    <button id="rvNext" aria-label="Next"><img src="a/rv/next.webp" alt=""></button>
     <button id="rvHome" class="off" aria-label="重新開始"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4.5h4.5"/></svg>重新開始<span class="tbar"></span></button>
     <div id="toast"></div>
     <div id="saveM"><img id="saveImg" alt="你的收據"><div>長按圖片即可儲存</div><button id="saveX" style="font-size:40px;color:#fff;padding:20px 50px;border:3px solid #fff;border-radius:999px">關閉</button></div>
@@ -877,6 +878,36 @@ const css=(h,s,l)=>`hsl(${norm(h).toFixed(1)} ${clamp(s,0,100).toFixed(1)}% ${cl
 const toHex=rgb=>'#'+rgb.map(v=>v.toString(16).padStart(2,'0')).join('');
 
 /* ---------- stage fit ---------- */
+/* ---------- pictures: every file is downloaded through one queue ----------
+   a few at a time, what the current screen needs goes first, anything that fails or hangs is asked for again.
+   PIC.need(url) → the loaded picture (null after many failed tries) */
+const within=(p,ms,v)=>Promise.race([p,new Promise(r=>setTimeout(()=>r(v),ms))]);
+const PIC=(()=>{const got={},job={},line=[];let run=0,front=0,late=null;const MAX=5,rest=ms=>new Promise(r=>setTimeout(r,ms));
+  const once=(u,ms)=>new Promise(r=>{const im=new Image();im.decoding='async';const end=v=>{clearTimeout(t);im.onload=im.onerror=null;r(v)};
+    const t=setTimeout(()=>{end(null);im.src=''},ms);im.onload=()=>end(im);im.onerror=()=>end(null);im.src=u});
+  async function fetchPic(u){
+    for(let k=0;k<8;k++){
+      const im=await once(k<2?u:u+'?t='+k,[15000,20000,30000][k]||45000);
+      if(im){got[u]=im;const m=/^a\/([^\/]+)$/.exec(u);if(m){IMG[m[1].replace(/\.webp$/,'')]=im;if(m[1]==='drip_src.webp'){dripSrc=im;late&&late()}}return im}
+      await rest(Math.min(6000,300*2**k)+Math.random()*200)}
+    delete job[u];return null}
+  const need=u=>{if(got[u])return Promise.resolve(got[u]);if(job[u])return job[u];const i=line.indexOf(u);if(i>=0)line.splice(i,1);return job[u]=fetchPic(u)};
+  const pump=()=>{while(run<MAX&&!front&&line.length){const u=line.shift();if(got[u]||job[u])continue;run++;need(u).finally(()=>{run--;pump()})}if(!run&&!line.length&&later.on)later.on()};
+  const later=a=>{a.forEach(u=>{if(!got[u]&&!job[u]&&!line.includes(u))line.push(u)});pump()};
+  // a picture on the page that did not arrive: keep the broken mark hidden, fetch it again and put it in
+  const mend=el=>{const svg=el.namespaceURI!=='http://www.w3.org/1999/xhtml',at=svg?'href':'src',u=(el.getAttribute(at)||'').split('?')[0];
+    if(!/^(a|q)\//.test(u)||el._mend||(el._tries||0)>6)return;el._mend=true;el._tries=(el._tries||0)+1;if(!svg)el.classList.add('imgx');
+    need(u).then(async im=>{if(el._tries>1)await rest(500*el._tries);el._mend=false;if((el.getAttribute(at)||'').split('?')[0]!==u)return;if(im)el.setAttribute(at,im.getAttribute('src'))})};
+  const wire=im=>{im.addEventListener('error',()=>mend(im));im.addEventListener('load',()=>im.classList.remove('imgx'));return im};
+  document.addEventListener('error',e=>{const t=e.target;if(t&&/^(img|image)$/i.test(t.tagName||''))mend(t)},true);
+  document.addEventListener('load',e=>{const t=e.target;if(t&&t.tagName==='IMG')t.classList.remove('imgx')},true);
+  // wait until a picture element can be painted (the background queue pauses meanwhile)
+  const shown=async i=>{front++;try{await within((async()=>{for(let k=0;k<4;k++){try{await i.decode();return}catch(e){}
+      if(i.complete&&i.naturalWidth)return;const u=(i.getAttribute('src')||'').split('?')[0];if(!/^(a|q)\//.test(u))return;const im=await need(u);if(!im)return;if(!i.naturalWidth)i.src=im.getAttribute('src')}})(),15000)}
+    finally{front--;pump()}};
+  // pictures written straight into the page may have failed before this script ran
+  const scan=()=>document.querySelectorAll('img[src],image[href]').forEach(i=>{if(i.tagName!=='IMG'||(i.complete&&!i.naturalWidth))mend(i)});
+  return {scan,need,later,wire,shown,has:u=>!!got[u],onDrip:f=>{late=f},onIdle:f=>{later.on=()=>{later.on=null;f()}}}})();
 const stage=document.getElementById('stage'), vp=document.getElementById('vp');
 let SC=1, OX=0, OY=0;
 function fit(){
@@ -982,7 +1013,7 @@ function syncSlots(g,rows){
   for(const o of slotEls(g,rows)){const id=state.cream[o.row][o.i],el=o.el;
     if(id==null){setA(el,'visibility','hidden');continue}
     const [bw,bh]=META.bead[id],w=BEAD_W,h=BEAD_W*bh/bw,oy=o.row==='bot'?-h*.62:o.row==='mid'?-h*.5:-h*.55;
-    setA(el,'href',`a/bead_${id}.png`);setA(el,'x',o.x-w/2);setA(el,'y',o.y+oy);setA(el,'width',w);setA(el,'height',h);setA(el,'visibility','visible')}
+    setA(el,'href',`a/bead_${id}.webp`);setA(el,'x',o.x-w/2);setA(el,'y',o.y+oy);setA(el,'width',w);setA(el,'height',h);setA(el,'visibility','visible')}
 }
 function paintCream(){
   syncSlots($('creamG'),['top','mid']);syncSlots($('creamF'),['bot']);
@@ -992,7 +1023,7 @@ function paintCream(){
     setA(g,'transform',pipeTf(p));const [bw,bh]=META.bead[p.id],w=BEAD_W,h=BEAD_W*bh/bw;
     while(g.childNodes.length>p.pts.length)g.lastChild.remove();
     p.pts.forEach(([x,y],j)=>{let el=g.childNodes[j];if(!el){el=document.createElementNS(NS,'image');g.appendChild(el)}
-      setA(el,'href',`a/bead_${p.id}.png`);setA(el,'x',x-w/2);setA(el,'y',y-h*.6);setA(el,'width',w);setA(el,'height',h)})});
+      setA(el,'href',`a/bead_${p.id}.webp`);setA(el,'x',x-w/2);setA(el,'y',y-h*.6);setA(el,'width',w);setA(el,'height',h)})});
 }
 /* ladyfingers standing side by side around the front of the cake */
 const FINGER_H=((CK.by-CK.ty)+30)*.7, FINGER_W=FINGER_H*137/363;
@@ -1006,7 +1037,7 @@ let FEL=null;
 function paintFingers(){
   const g=$('fingerG');
   if(!FEL){g.innerHTML='';FEL=SLOTS.map((s,i)=>({s,i})).sort((a,b)=>a.s.z-b.s.z).map(o=>{
-    const el=svgImg(g,'a/finger.png',o.s.x-o.s.w/2,o.s.y,o.s.w,o.s.h);el.setAttribute('preserveAspectRatio','none');el.setAttribute('visibility','hidden');return {i:o.i,el}})}
+    const el=svgImg(g,'a/finger.webp',o.s.x-o.s.w/2,o.s.y,o.s.w,o.s.h);el.setAttribute('preserveAspectRatio','none');el.setAttribute('visibility','hidden');return {i:o.i,el}})}
   FEL.forEach(o=>setA(o.el,'visibility',state.fingers[o.i]?'visible':'hidden'));
 }
 
@@ -1020,7 +1051,7 @@ const findSel=id=>state.items.find(t=>t.uid===id)||state.pipes.find(t=>t.uid===i
 /* ---------- placed items: move / resize / rotate ---------- */
 let sel=null;
 const itemTf=(it,dx=0,dy=0)=>`translate3d(${dx}px,${dy}px,0) rotate(${it.r||0}deg) scale(${it.s||1})`;
-function itemSrc(it){return it.tint?tintURL(it.src,it.tint):`a/${it.src}.png`}
+function itemSrc(it){return it.tint?tintURL(it.src,it.tint):`a/${it.src}.webp`}
 // ver.261222 layers: while a category is open only its own pieces can be picked up; the rest of the cake is locked
 function layerCat(src){const k=(src||'').split('_')[0];return k==='sp'?SPCAT[src]:k==='piece'?'cookie':k==='slice'?'fruit':k}
 const lockedCat=c=>!!curCat&&c!==curCat.key;
@@ -1123,7 +1154,8 @@ function addItem(sp,p,tint){SFX.put(sp.src);
 let stroke=null;
 $('tapL').addEventListener('pointerdown',e=>{
   if(shipping)return;const p=toStage(e);closePalette();
-  if(!(arm&&arm.kind==='cream'&&arm.mode==='free')&&!lockedCat('cream')){const pp=pipeAt(p);if(pp){e.stopPropagation();sel=pp.uid;state.pipes=state.pipes.filter(t=>t!==pp);state.pipes.push(pp);paintCream();paintSel();startGesture('move',e,pp,pipeEl(pp));return}}
+  if(!lockedCat('cream')){   // touching cream that is already there always picks it up, also while the free-cream tool is on; a new one starts on an empty spot
+    const pp=pipeAt(p);if(pp){e.stopPropagation();sel=pp.uid;state.pipes=state.pipes.filter(t=>t!==pp);state.pipes.push(pp);paintCream();paintSel();startGesture('move',e,pp,pipeEl(pp));return}}
   if(!arm||!inCake(p.x,p.y)){if(sel!=null){sel=null;paintSel()}return}
   if(arm.kind==='item'){addItem(placeSpec(arm.i),p,arm.tint);return}
   if(arm.kind==='finger'){const pc=META.cookie[FINGER_ITEM].pieces[0];addItem({src:pc[0],w:pc[1]*K_PLACE*1.2*.7,h:pc[2]*K_PLACE*1.2*.7},p);return}
@@ -1212,10 +1244,10 @@ function buildTrack(){
       if(j){const sp=document.createElement('div');sp.className='sep';sp.style.left=(j*CELLW)+'px';P.appendChild(sp)}
       const d=document.createElement('button');d.className='item';d.style.left=(j*CELLW)+'px';d.style.width=CELLW+'px';
       const im=document.createElement('img');im.alt='';let w,h;
-      if(e.sp){d.dataset.sp=e.sp.key;d.classList.add('spx');d.setAttribute('aria-label','專屬材料');im.src=`a/${e.sp.src}.png`;w=170;h=150;im.style.objectFit='contain';
+      if(e.sp){d.dataset.sp=e.sp.key;d.classList.add('spx');d.setAttribute('aria-label','專屬材料');im.src=`a/${e.sp.src}.webp`;w=170;h=150;im.style.objectFit='contain';
         d.addEventListener('click',()=>tapSpecial(e.sp,d))}
       else{const it=e.it,i=e.i;d.dataset.i=i;d.setAttribute('aria-label',curCat.label+' '+(i+1));w=it.w*k;h=it.h*k;
-        if(curCat.key==='cake'){im.src=`a/cakem_${i}.png`;w=752*.2;h=608*.2}else im.src=`a/${it.id}.png`;
+        if(curCat.key==='cake'){im.src=`a/cakem_${i}.webp`;w=752*.2;h=608*.2}else im.src=`a/${it.id}.webp`;
         d.addEventListener('click',()=>tapItem(i,d))}
       const f=Math.min(1,(CELLW-40)/w,150/h);im.style.width=w*f+'px';im.style.height=h*f+'px';d.appendChild(im);P.appendChild(d)});
     tr.appendChild(P)}
@@ -1256,7 +1288,7 @@ function tapItem(i,el){
 /* ---------- star panel: the three special materials of the visitor's result type ---------- */
 const STAR=$('star');let starT=null;
 const STAR_COL={R:'#ba5d57',H:'#835f38',C:'#de7b3a',P:'#f0be48',M:'#85bb62'};
-function setStar(T){starT=T&&SPECIAL[T]?T:'R';document.documentElement.style.setProperty('--stc',STAR_COL[starT]);$('starC').src=`a/star_${starT}.png`;$('starX').src=`a/starx_${starT}.png`;STAR.classList.add('on');STAR.classList.remove('open')}
+function setStar(T){starT=T&&SPECIAL[T]?T:'R';document.documentElement.style.setProperty('--stc',STAR_COL[starT]);$('starC').src=`a/star_${starT}.webp`;$('starX').src=`a/starx_${starT}.webp`;STAR.classList.add('on');STAR.classList.remove('open')}
 function starOn(){if(!starT)return;STAR.querySelectorAll('.sh:not([data-k=tog])').forEach(h=>{const sp=SPECIAL[starT][+h.dataset.k];let on=false;
   if(typeof sp==='string')on=!!arm&&arm.kind==='item'&&arm.i===sp;
   else if(sp.cream!=null)on=!!arm&&arm.kind==='cream'&&arm.i===sp.cream;
@@ -1277,7 +1309,7 @@ const DLG_COL={r:'#bb3238',p:'#4f4996',g:'#8aa83a',y:'#d98a1c',t:'#4fa3ab'};
 let dlgT=null,dlgLast={},dlgOn=false;
 const rpick=(arr,key)=>{let v;do{v=arr[Math.floor(Math.random()*arr.length)]}while(arr.length>1&&v===dlgLast[key]);dlgLast[key]=v;return v};
 function dlgShow(){if(shipping)return;const c=rpick(Object.keys(DLG_COL),'c');
-  $('dlgBar').src=`a/dlg_${c}.png`;$('dlgFace').src=`a/face_${rpick([0,1,2],'f')}.png`;const t=$('dlgTxt');t.textContent=rpick(CLERK,'t');t.style.color=DLG_COL[c];
+  $('dlgBar').src=`a/dlg_${c}.webp`;$('dlgFace').src=`a/face_${rpick([0,1,2],'f')}.webp`;const t=$('dlgTxt');t.textContent=rpick(CLERK,'t');t.style.color=DLG_COL[c];
   t.style.fontSize='46px';$('dlg').classList.add('on');dlgOn=true;requestAnimationFrame(()=>{if(t.scrollWidth>1640)t.style.fontSize=46*1640/t.scrollWidth+'px'});
 }
 function dlgHide(){$('dlg').classList.remove('on');dlgOn=false}
@@ -1361,6 +1393,8 @@ const PLAID={
 };
 function openBowPick(i,el){
   const kind=BOW_KIND[i],src=META.bow[i].id;
+  // the colours are worked out from the picture, so make sure it is really here first
+  if(!IMG[src]){PIC.need(`a/${src}.webp`).then(im=>{if(!im)return;IMG[src]=im;if(el.isConnected&&curCat&&curCat.key==='bow'&&!pop&&!shipping)openBowPick(i,el)});return}
   if(kind==='plain'){
     const base=hex2hsl(bowInfo(src).base);let c={h:base.h,s:Math.max(40,base.s),l:base.l};
     const p=newPop(el,`<h2>蝴蝶結・選一個顏色</h2>
@@ -1380,7 +1414,7 @@ function openBowPick(i,el){
   const box=p.querySelector('.sets');
   sets.forEach((s,k)=>{const b=document.createElement('button');b.className='set';
     const tint=s?(kind==='dot'?{t:'dot',base:s[0],dot:s[1]}:{t:'pal',c:s}):null;
-    const im=document.createElement('img');im.src=tint?tintURL(src,tint):`a/${src}.png`;b.appendChild(im);
+    const im=document.createElement('img');im.src=tint?tintURL(src,tint):`a/${src}.webp`;b.appendChild(im);
     b.onclick=()=>{box.querySelectorAll('.set').forEach(x=>x.classList.remove('on'));b.classList.add('on');arm={kind:'item',i,tint};refreshOn();paintHint()};
     box.appendChild(b);if(k===0)b.click()});
   // the colour sets were added after the pop-up was placed, so lift it to sit above the menu like the others
@@ -1391,7 +1425,7 @@ const BOWINFO={};
 function bowInfo(src){
   if(BOWINFO[src])return BOWINFO[src];
   const im=IMG[src],c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;
-  const x=c.getContext('2d');x.drawImage(im,0,0);const p=x.getImageData(0,0,c.width,c.height).data;
+  const x=c.getContext('2d');x.drawImage(im,0,0);const p=x.getImageData(0,0,c.width,c.height).data;c.width=c.height=0;
   const lum=[],px=[];for(let i=0;i<p.length;i+=4)if(p[i+3]>200){const L=0.299*p[i]+0.587*p[i+1]+0.114*p[i+2];lum.push(L);px.push([p[i],p[i+1],p[i+2],L])}
   const sorted=[...lum].sort((a,b)=>a-b),med=sorted[Math.floor(sorted.length*.6)];
   const baseP=px.filter(q=>Math.abs(q[3]-med)<18),dotP=px.filter(q=>q[3]<med*.72);
@@ -1405,7 +1439,7 @@ function rgb2hsl(r,g,b){r/=255;g/=255;b/=255;const mx=Math.max(r,g,b),mn=Math.mi
   if(mx!==mn){const d=mx-mn;s=l>.5?d/(2-mx-mn):d/(mx+mn);h=mx===r?(g-b)/d+(g<b?6:0):mx===g?(b-r)/d+2:(r-g)/d+4;h*=60}return [h,s*100,l*100]}
 function tintURL(src,t){
   const key=src+JSON.stringify(t);if(TINT[key])return TINT[key];
-  const im=IMG[src];if(!im)return `a/${src}.png`;
+  const im=IMG[src];if(!im){PIC.need(`a/${src}.webp`).then(p=>{if(p){IMG[src]=p;if(!shipping)render()}});return `a/${src}.webp`}
   const c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;
   const x=c.getContext('2d');x.drawImage(im,0,0);const d=x.getImageData(0,0,c.width,c.height),p=d.data;
   if(t.t==='pal'){const S=(PLAID[src]||PLAID.bow_4).slots,T=t.c.map(h=>{const [r,g,b]=hexRGB(h);return rgb2hsl(r,g,b)});
@@ -1415,7 +1449,7 @@ function tintURL(src,t){
     for(let i=0;i<p.length;i+=4){if(!p[i+3])continue;const [h,sa,l]=rgb2hsl(p[i],p[i+1],p[i+2]);const w=Math.min(1,Math.max(0,(sa-8)/17));if(!w)continue;
       const k=slot(h);if(k<0)continue;const [th,ts,tl]=T[k];const o=hsl2rgb(th,ts,Math.min(100,Math.max(0,tl+(l-Lc[k])*.6)));
       for(let q=0;q<3;q++)p[i+q]=o[q]*w+p[i+q]*(1-w)}
-    x.putImageData(d,0,0);return TINT[key]=c.toDataURL('image/png');}
+    x.putImageData(d,0,0);TINT[key]=c.toDataURL('image/png');c.width=c.height=0;return TINT[key];}
   const info=t.t!=='plaid'?bowInfo(src):null;
   const shade=(T,f)=>T.map(v=>f<=1?v*f:v+(255-v)*Math.min(1,(f-1)*1.6));
   const plainT=t.t==='plain'?hsl2rgb(t.h,t.s,t.l):null,baseT=t.t==='dot'?hexRGB(t.base):null,dotT=t.t==='dot'?hexRGB(t.dot):null;
@@ -1425,7 +1459,7 @@ function tintURL(src,t){
     else if(t.t==='dot')o=L<info.dotCut?shade(dotT,L/info.dotL):shade(baseT,L/info.baseL);
     else{const [h,s,l]=rgb2hsl(p[i],p[i+1],p[i+2]);o=hsl2rgb(h+(t.deg||0),s*(t.sat==null?1:t.sat),l)}
     p[i]=o[0];p[i+1]=o[1];p[i+2]=o[2]}
-  x.putImageData(d,0,0);return TINT[key]=c.toDataURL('image/png');
+  x.putImageData(d,0,0);TINT[key]=c.toDataURL('image/png');c.width=c.height=0;return TINT[key];
 }
 addEventListener('pointerdown',e=>{if(pop&&!e.target.closest('.pop')&&!e.target.closest('.item'))closePalette()},true);
 
@@ -1507,8 +1541,8 @@ let peekN=0;
 // face and hands are separate pictures drawn at one scale: w = clerk width, top = clerk top, k = scale, f / h = face and hands offset inside the clerk
 const PEEK=[{n:3,w:451,top:740,k:.49,f:[-153,-63],h:[-166,266]},{n:2,w:422,top:726,k:.455,f:[-175,-43],h:[-178,252]},{n:1,w:486,top:740,k:.495,f:[-113,-61],h:[-118,264]}];
 function peekPose(i,side){const p=PEEK[i],x=side==='l'?60:2360-60-p.w;
-  [['.pkf','face',p.f],['.pkh','hand',p.h]].forEach(([c,k,o])=>{const im=document.querySelector('#peek '+c);im.src=`a/peek_${k}_${p.n}.png`;im.style.left=x+o[0]+'px';im.style.top=p.top+o[1]+'px';im.style.width=1524*p.k+'px'})}
-function peekPreload(){if(peekPreload.a)return;peekPreload.a=PEEK.flatMap(p=>['face','hand'].map(k=>{const i=new Image();i.src=`a/peek_${k}_${p.n}.png`;return i}))}
+  [['.pkf','face',p.f],['.pkh','hand',p.h]].forEach(([c,k,o])=>{const im=document.querySelector('#peek '+c);im.src=`a/peek_${k}_${p.n}.webp`;im.style.left=x+o[0]+'px';im.style.top=p.top+o[1]+'px';im.style.width=1524*p.k+'px'})}
+function peekPreload(){PEEK.forEach(p=>['face','hand'].forEach(k=>PIC.need(`a/peek_${k}_${p.n}.webp`)))}
 function peekShow(){if(shipping)return;peekN++;{const sv=document.querySelector('#peek svg.pb');sv&&sv.unpauseAnimations&&sv.unpauseAnimations()}const P=$('peek'),{t,cat}=pickLine();
   if(cat)mqLog.push({t:performance.now(),text:t,k:0,cat});
   const side=Math.random()<.5?'l':'r';peekSide=side;
@@ -1528,7 +1562,7 @@ function hideMarquee(){peekHide()}
 // switching cross-fades them (through Web Audio gain nodes, because the iPad ignores audio.volume)
 const MUS=/^#r=/.test(location.hash)?null:{main:new Audio('a/bgm.mp3'),deco:new Audio('a/bgm_deco.mp3')};
 const MUS_VOL=.4;let musCur='main',musG={},musFade={};
-if(MUS)Object.values(MUS).forEach(a=>{a.loop=true;a.preload='auto';a.volume=MUS_VOL});
+if(MUS)Object.values(MUS).forEach(a=>{a.loop=true;a.preload=a===MUS.main?'auto':'none';a.volume=MUS_VOL});
 const BGM=MUS&&MUS.main;
 let actx=null,clickBuf=null,doorBuf=null,doorP=null;
 // fetched up front so the door bell is ready on the very first tap
@@ -1714,19 +1748,19 @@ const csT=(cx,ty,k)=>`translate(${cx-1179}px,${ty-839+272*k}px) scale(${k})`;
 function csCard(h,s,l){if(s<22||l<30)return 'br';h=((h%360)+360)%360;
   return h<20||h>=300?'p':h<70?'y':h<170?'g':h<270?'b':'p'}
 // keep the display-case pictures decoded and in memory before they are needed
-const CS_IMG={};function preloadShelf(){['q/n/cs_bg.webp','q/n/cs_glass.png','a/shelf_btn.png',...['y','b','p','br','g'].map(f=>`q/n/cs_in_${f}.png`)].forEach(u=>{if(CS_IMG[u])return;const im=new Image();im.decoding='async';im.src=u;CS_IMG[u]=im;if(im.decode)im.decode().catch(()=>{})})}
+function preloadShelf(){['q/n/cs_bg.webp','q/n/cs_glass.webp','a/shelf_btn.webp',...['y','b','p','br','g'].map(f=>`q/n/cs_in_${f}.webp`)].forEach(PIC.need)}
 function shelfFlow(done){
   const S=$('shelf'),c=state.cake,[bx,by,bw,bh]=CS.box,ry=bw*.18,fam=csCard(c.h,c.s,c.l);
   const outline=`M${bx} ${by+ry}A${bw/2} ${ry} 0 0 1 ${bx+bw} ${by+ry}L${bx+bw} ${by+bh-ry}A${bw/2} ${ry} 0 0 1 ${bx} ${by+bh-ry}Z`;
   S.innerHTML=`<img class="abs" src="q/n/cs_bg.webp" style="left:0;top:0;width:2360px;height:1655px" alt="">
     <svg class="csslot" viewBox="0 0 2360 1655"><path class="gl" d="${outline}"/><path class="ln" d="${outline}"/><path class="ln2" d="M${bx} ${by+ry}A${bw/2} ${ry} 0 0 0 ${bx+bw} ${by+ry}"/></svg>
     <div class="cshalo"></div><div id="shTent"></div>
-    <img class="abs csglass" src="q/n/cs_glass.png" style="left:0;top:0;width:2360px;height:1655px" alt="">
+    <img class="abs csglass" src="q/n/cs_glass.webp" style="left:0;top:0;width:2360px;height:1655px" alt="">
     <div class="veil"></div><div class="cstray"></div><div id="shCake"></div><div class="cstrail"></div>
     <div class="cshint">按住托盤，往上滑進櫥窗</div>
-    <div class="card"><img src="q/n/cs_in_${fam}.png" alt=""><textarea id="shMsg" rows="2" placeholder="寫下你做蛋糕的心情吧！" autocomplete="off" enterkeyhint="next"></textarea><div class="shSign" id="shSignBox"><canvas id="shSig" width="2220" height="1220"></canvas><span class="hint">在這裡用手指簽名</span></div></div>
+    <div class="card"><img src="q/n/cs_in_${fam}.webp" alt=""><textarea id="shMsg" rows="2" placeholder="寫下你做蛋糕的心情吧！" autocomplete="off" enterkeyhint="next"></textarea><div class="shSign" id="shSignBox"><canvas id="shSig" width="2220" height="1220"></canvas><span class="hint">在這裡用手指簽名</span></div></div>
     <button class="shB off" id="shToName">下一步<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24"/><path d="M19 13l11 11-11 11"/></svg></button><button class="shB sub" id="shBack">返回</button><button class="shB sub off" id="shSigClr">重簽</button>
-    <button id="shGo" class="off" aria-label="上架"><img src="a/shelf_btn.png" alt=""></button><button id="shNext">前往回顧</button>`;
+    <button id="shGo" class="off" aria-label="上架"><img src="a/shelf_btn.webp" alt=""></button><button id="shNext">前往回顧</button>`;
   S.className='';void S.offsetWidth;
   // iPad: show the case only once its background is decoded, so the tray and cake never appear over the old scene
   {const bgI=S.querySelector('img');const show=()=>{if(S.firstChild===bgI&&!S.classList.contains('on'))S.classList.add('on')};
@@ -1760,21 +1794,30 @@ function shelfFlow(done){
   const msg=$('shMsg'),go=$('shGo'),sig=$('shSig'),sx=sig.getContext('2d'),box=$('shSignBox');
   // signature: drawn with a finger, step 2 gives it the whole card
   let inked=false,pen=null,inkBox=null;
-  sx.lineCap='round';sx.lineJoin='round';sx.strokeStyle='#4a4a4a';sx.lineWidth=20;
+  const pencil=()=>{sx.lineCap='round';sx.lineJoin='round';sx.strokeStyle='#4a4a4a';sx.lineWidth=20};pencil();
+  sig.addEventListener('touchstart',e=>e.preventDefault(),{passive:false});sig.addEventListener('touchmove',e=>e.preventDefault(),{passive:false});   // no page gesture may take over a signing finger
   const sp=e=>{const r=sig.getBoundingClientRect();return [(e.clientX-r.left)*sig.width/r.width,(e.clientY-r.top)*sig.height/r.height]};
   const grow=(x,y)=>{const m=10;inkBox=inkBox?[Math.min(inkBox[0],x-m),Math.min(inkBox[1],y-m),Math.max(inkBox[2],x+m),Math.max(inkBox[3],y+m)]:[x-m,y-m,x+m,y+m]};
   const chk=()=>{const m=!!msg.value.trim();go.classList.toggle('off',!(m&&inked));$('shToName').classList.toggle('off',!m);$('shSigClr').classList.toggle('off',!inked)};
-  const step=n=>{if(n===2&&!msg.value.trim())return;msg.blur();S.classList.toggle('step2',n===2);if(n===1)msg.focus()};
+  // after the keyboard goes away the iPad can leave the page shifted, and touches then land beside what is drawn: put it back until it has settled
+  const settle=()=>[0,80,200,400,700,1100].forEach(t=>setTimeout(()=>{if(document.activeElement===msg)return;window.scrollTo(0,1);window.scrollTo(0,0);document.documentElement.scrollTop=document.body.scrollTop=0;S.scrollTop=0;fit()},t));
+  // step 2 takes the text field away completely, so the whole card belongs to the signature
+  const step=n=>{if(n===2){if(!msg.value.trim())return;msg.blur();S.classList.add('step2');settle()}else{pen=null;S.classList.remove('step2');msg.focus({preventScroll:true})}};
+  const wipe=()=>{pen=null;sig.width=sig.width;pencil();inked=false;inkBox=null;box.classList.remove('inked');chk()};
+  // a finger that slides a little is still a tap: act on the click, or right after the finger lifts if the iPad sends no click
+  const tap=(b,fn)=>{let at=-1e9,p=null;const run=()=>{const t=performance.now();if(t-at<350||b.classList.contains('off'))return;at=t;fn()};
+    b.onclick=e=>{e.preventDefault();e.stopPropagation();run()};b.onpointerdown=e=>{e.stopPropagation();p=e.pointerId};b.onpointercancel=()=>{p=null};
+    b.onpointerup=e=>{if(p!==e.pointerId)return;p=null;const r=b.getBoundingClientRect();if(e.clientX>r.left-20&&e.clientX<r.right+20&&e.clientY>r.top-20&&e.clientY<r.bottom+20)setTimeout(run,90)}};
   sig.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();msg.blur();sig.setPointerCapture(e.pointerId);const [x,y]=sp(e);pen={x,y,mx:x,my:y};
     sx.beginPath();sx.arc(x,y,sx.lineWidth/2,0,Math.PI*2);sx.fillStyle='#4a4a4a';sx.fill();grow(x,y);inked=true;box.classList.add('inked');chk()});
   sig.addEventListener('pointermove',e=>{if(!pen)return;const [x,y]=sp(e),mx=(pen.x+x)/2,my=(pen.y+y)/2;
     sx.beginPath();sx.moveTo(pen.mx,pen.my);sx.quadraticCurveTo(pen.x,pen.y,mx,my);sx.stroke();pen={x,y,mx,my};grow(x,y)});
   const penUp=()=>{pen=null};sig.addEventListener('pointerup',penUp);sig.addEventListener('pointercancel',penUp);
-  $('shSigClr').onclick=e=>{e.preventDefault();e.stopPropagation();sx.clearRect(0,0,sig.width,sig.height);inked=false;inkBox=null;box.classList.remove('inked');chk()};
+  tap($('shSigClr'),wipe);
   msg.oninput=chk;
-  msg.onblur=()=>setTimeout(()=>{const a=document.activeElement;if(!a||!/INPUT|TEXTAREA/.test(a.tagName))window.scrollTo(0,0)},120);
+  msg.onblur=()=>setTimeout(()=>{const a=document.activeElement;if(!a||!/INPUT|TEXTAREA/.test(a.tagName))settle()},120);
   msg.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();step(2)}};
-  $('shToName').onclick=()=>step(2);$('shBack').onclick=()=>step(1);
+  tap($('shToName'),()=>step(2));tap($('shBack'),()=>step(1));
   // the iPad keyboard covers the lower half: while typing, lift the card and its button just enough to stay above it
   const lift=()=>{const v=window.visualViewport;let up=0;if(v&&document.activeElement===msg){const r=stage.getBoundingClientRect(),k=stageK(),seen=(v.offsetTop+v.height-r.top)/k;if(seen<1500)up=Math.max(0,Math.min(130,877+24-seen))}S.style.setProperty('--kb',-up+'px')};
   if(window.visualViewport){visualViewport.onresize=visualViewport.onscroll=lift}msg.addEventListener('focus',()=>setTimeout(lift,350));msg.addEventListener('blur',()=>S.style.setProperty('--kb','0px'));
@@ -1782,7 +1825,7 @@ function shelfFlow(done){
     const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(sig,X,Y,w,h,0,0,w,h);return c.toDataURL('image/png')};
   go.onclick=async()=>{if(go.classList.contains('off'))return;msg.blur();
     const m=msg.value.trim().replace(/\s+/g,' '),sign=sigURL(),n='',esc=t=>t.replace(/[<&>]/g,''),two=m.length>7?(m.length<=18?[m.slice(0,Math.ceil(m.length/2)),m.slice(Math.ceil(m.length/2))]:[m,'']):[m];
-    $('shTent').innerHTML=`<img src="q/n/cs_card_${fam}.png" alt=""><b class="${m.length>18?'long':two.length>1?'two':''}">${m.length>18?esc(m):two.map(esc).join('<br>')}</b><img class="sig" src="${sign}" alt="">`;S.classList.add('sent');
+    $('shTent').innerHTML=`<img src="q/n/cs_card_${fam}.webp" alt=""><b class="${m.length>18?'long':two.length>1?'two':''}">${m.length>18?esc(m):two.map(esc).join('<br>')}</b><img class="sig" src="${sign}" alt="">`;S.classList.add('sent');
     saveCake({at:new Date().toISOString(),type:REC.T,card:fam,message:m,sign,cake:JSON.parse(snap()),test:CAKE_ONLY});
     await nwait(1200);S.classList.add('fin')};
   $('shNext').onclick=()=>{S.classList.remove('on');document.activeElement&&document.activeElement.blur&&document.activeElement.blur();
@@ -1980,7 +2023,7 @@ async function playReplay(l,tok){
   if(!l.fb)return;
   const R=$('replay'),A=$('rpA'),M=$('rpMq'),rings=$('rpRings'),Bd=$('board');
   $('rpB').src=l.fb;A.src=l.fa;A.classList.remove('on');M.classList.remove('on');rings.innerHTML='';
-  M.querySelector('img').src=`a/mq_${l.k%5}.png`;M.querySelector('div').textContent=l.t;
+  M.querySelector('img').src=`a/mq_${l.k%5}.webp`;M.querySelector('div').textContent=l.t;
   try{await Promise.all([$('rpB').decode(),A.decode()])}catch(e){}
   if(tok!==playTok)return;
   Bd.classList.add('dim');R.classList.add('on');await wait(1400);if(tok!==playTok)return;
@@ -2029,12 +2072,12 @@ const TYPES={
 };
 const F='"GenSenRounded2 TW","PingFang TC",sans-serif';
 // never wait forever for a picture (a stalled download on a phone used to freeze the receipt on the loading screen)
-const within=(p,ms,v)=>Promise.race([p,new Promise(r=>setTimeout(()=>r(v),ms))]);
-function loadImg(src){return within(new Promise(r=>{const im=new Image();im.onload=()=>r(im);im.onerror=()=>r(null);im.src=src}),8000,null)}
+
+function loadImg(src){if(/^(a|q)\//.test(src))return within(PIC.need(src),20000,null);return within(new Promise(r=>{const im=new Image();im.onload=()=>r(im);im.onerror=()=>r(null);im.src=src}),8000,null)}
 const URLC={};
 async function asDataURL(href){
   if(/^data:/.test(href))return href;if(URLC[href])return URLC[href];
-  const key=href.replace(/^a\//,'').replace(/\.png$/,'');const im=IMG[key]||await loadImg(href);if(!im)return href;
+  const key=href.replace(/^a\//,'').replace(/\.webp$/,'');const im=IMG[key]||await loadImg(href);if(!im)return href;
   const c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;c.getContext('2d').drawImage(im,0,0);
   return URLC[href]=c.toDataURL('image/png');
 }
@@ -2047,7 +2090,7 @@ function alphaBox(cv){const S=8,w=Math.ceil(cv.width/S),h=Math.ceil(cv.height/S)
 async function cakeCanvas(){
   const st=state,c=document.createElement('canvas');c.width=2360;c.height=1655;const x=c.getContext('2d');
   const rgb=(h,s,l)=>{const [r,g,b]=hsl2rgb(h,clamp(s,0,100),clamp(l,0,100));return `rgb(${r},${g},${b})`};
-  const get=async k=>IMG[k]||await loadImg(`a/${k}.png`);
+  const get=async k=>IMG[k]||await loadImg(`a/${k}.webp`);
   const {h,s,l}=st.cake;const side=new Path2D('M657 567 V1111 A522 127 0 0 0 1701 1111 V567 Z');
   x.fillStyle=rgb(h,s,l);x.fill(side);
   let g=x.createLinearGradient(657,0,1701,0);g.addColorStop(0,'rgba(255,255,255,.5)');g.addColorStop(.17,'rgba(255,255,255,0)');g.addColorStop(.82,'rgba(255,255,255,0)');g.addColorStop(1,'rgba(255,255,255,.55)');x.fillStyle=g;x.fill(side);
@@ -2084,7 +2127,7 @@ function buildReceipt(){return rcvReady=(async()=>{
   try{await within(Promise.all(['400','700'].map(w=>document.fonts.load(`${w} 40px "GenSenRounded2 TW"`,'你'))),RECEIPT?2000:4000)}catch(e){}
   const CIRC={fruit:'fruit',cookie:'cookie',gem:'gem',flower:'flower',bow:'bow',special:'special'};
   const spSrc=(SPECIAL[R.T]||SPECIAL.R).map(sp=>typeof sp==='string'?sp:sp.caramel?'sp_caramel':'bead_'+sp.cream);
-  const [bg,tint,cake,...rest]=await Promise.all([loadImg('a/rv/bg8.jpg'),loadImg('a/rv/bg8_tint.png'),cakeCanvas(),...DEC.map(k=>loadImg(`a/rv/c8_${CIRC[k]}.png`)),...spSrc.map(s=>loadImg(`a/${s}.png`))]);
+  const [bg,tint,cake,...rest]=await Promise.all([loadImg('a/rv/bg8.jpg'),loadImg('a/rv/bg8_tint.webp'),cakeCanvas(),...DEC.map(k=>loadImg(`a/rv/c8_${CIRC[k]}.webp`)),...spSrc.map(s=>loadImg(`a/${s}.webp`))]);
   const circ=rest.slice(0,DEC.length),spImg=rest.slice(DEC.length);RCX={bg,cake,circ,spImg};
   const c=$('rcv'),x=c.getContext('2d');x.clearRect(0,0,2360,1655);if(bg)x.drawImage(bg,0,0,2360,1655);
   if(tint){const o=document.createElement('canvas');o.width=2360;o.height=1655;const ox=o.getContext('2d');ox.drawImage(tint,0,0);ox.globalCompositeOperation='source-in';ox.fillStyle=T.color;ox.fillRect(0,0,2360,1655);x.drawImage(o,0,0)}
@@ -2165,8 +2208,8 @@ async function portraitCanvas(Wpx,Hpx){await rcvReady;const R=REC,T=TYPES[R.T]||
   // card 1: cake + personality
   card(90,y,1102,587);x.fillStyle='rgba(222,234,196,.9)';x.fillRect(556,y-28,148,52);
   if(X.cake){const bb=alphaBox(X.cake),BX=[140,y+60,450,470],kk=Math.min(.5,BX[2]/bb.w,BX[3]/bb.h);x.save();x.translate(BX[0]+BX[2]/2-(bb.x+bb.w/2)*kk,BX[1]+BX[3]/2-(bb.y+bb.h/2)*kk);x.scale(kk,kk);x.drawImage(X.cake,0,0);x.restore()}
-  x.fillStyle=T.color;x.textAlign='left';x.font=`700 30px ${F}`;spaced(x,T.type,627,y+95,14);
-  x.font=`700 ${T.name.length>2?54:64}px ${F}`;spaced(x,T.name,625,y+170,T.name.length>2?6:22);
+  x.fillStyle=T.color;x.textAlign='left';x.font=`700 30px ${F}`;{const w=x.measureText(T.type).width+(T.type.length-1)*14;spaced(x,T.type,627+w/2,y+95,14)}
+  {const L3=T.name.length>2,gp=L3?4:16;x.font=`700 ${L3?46:64}px ${F}`;const w=[...T.name].reduce((a,c)=>a+x.measureText(c).width,0)+(T.name.length-1)*gp;spaced(x,T.name,625+w/2,y+170,gp)}
   T.tags.forEach((t,i)=>{const px=795+(i%2)*184,py=y+68+Math.floor(i/2)*62;x.fillStyle=T.color;rr(px,py,156,47,24);x.fill();x.fillStyle='#fff';x.textAlign='center';x.font=`700 25px ${F}`;x.fillText(t,px+78,py+33)});
   x.fillStyle=INK;x.fillRect(625,y+215,511,3);
   x.textAlign='left';x.font=`700 32px ${F}`;x.fillText('?  你是什麼樣的人',627,y+277);
@@ -2315,9 +2358,9 @@ const QL=$('quizL');
 const SCORE={1:['CP','HC','RM','PR','MH'],2:['CM','PR','HC','RP','MH'],3:['PR','HM','RP','CH','MC'],4:['HC','PR','CH','MP','RM'],5:['MC','CR','HP','PM','RH']};
 const NEXT_R=[2086,1500,2360,1587], RES_BTN=[1172,1356,1996,1502], RES_BARS=[[1091,662,2083,905],[1091,1042,2083,1285]], RES_OPEN=[[1066,652,2092,908],[1066,1032,2092,1290]];
 let qCur=null,qAns=[],qBusy=false;
-const qimg=n=>{const i=new Image();i.decoding='async';i.draggable=false;i.alt='';i.className='qi';i.src='q/'+n+'.webp';return i};
+const qimg=n=>{const i=new Image();i.decoding='async';i.draggable=false;i.alt='';i.className='qi';PIC.wire(i).src='q/'+n+'.webp';return i};
 const qdiv=(cls,r)=>{const d=document.createElement('div');d.className=cls;if(r)d.style.cssText=`left:${r[0]}px;top:${r[1]}px;width:${r[2]-r[0]}px;height:${r[3]-r[1]}px`;return d};
-const ready_=imgs=>Promise.all(imgs.map(i=>i.decode().catch(()=>{})));
+const ready_=imgs=>Promise.all(imgs.map(PIC.shown));
 // new screen fades in ON TOP of the old one (old stays fully visible underneath) → no flash
 async function qShow(el,imgs,ms=420){
   await ready_(imgs);
@@ -2347,11 +2390,12 @@ const SH={stf:[160,87,2040,1507],glow:[416,611,613,954],door:[526,721,394,805],
   ck:{1:[143,483,759,1130],2:[132,472,796,1171],3:[147,479,762,1120],4:[82,425,763,1191],5:[127,476,807,1139]}};
 const shImg=(n,r,cls)=>nimg(n,r?[r[0],r[1],r[2],r[3]]:null,cls);
 // ver.261221: the shop front — the door glows; tap it, it opens and we walk in
+let doorPics=Promise.resolve();
 function qDoor(){
   const el=document.createElement('div');el.className='qscr stf';
   const cam=document.createElement('div');cam.className='stcam';el.appendChild(cam);
-  const bg=nimg('st_bg.webp',null,'qbg'),shut=shImg('st_close.png',SH.stf),open=shImg('st_open.png',SH.stf),glow=shImg('st_glow.png',SH.glow,'stglow');
-  open.style.opacity=0;cam.append(bg,open,shut,glow);
+  const bg=nimg('st_bg.webp',null,'qbg'),shut=shImg('st_close.webp',SH.stf),open=shImg('st_open.webp',SH.stf),glow=shImg('st_glow.webp',SH.glow,'stglow');
+  open.style.opacity=0;cam.append(bg,open,shut,glow);doorPics=ready_([bg,open,shut,glow]);
   const hit=qdiv('sthit');const d=SH.door;hit.style.cssText=`left:${d[0]}px;top:${d[1]}px;width:${d[2]}px;height:${d[3]}px`;cam.appendChild(hit);
   const light=qdiv('stlight');el.appendChild(light);
   QL.appendChild(el);const old=qCur;qCur=el;if(old)old.remove();
@@ -2375,10 +2419,10 @@ function qDoor(){
 function qOpenScene(){
   const el=document.createElement('div');el.className='qscr shop';el.dataset.q='0';
   const wall=nimg('sh_wall.webp',[-660,0,3020,1655],'shwall'),dark=nimg('sh_dark.webp',null,'qbg');dark.style.opacity=0;
-  const ck=nimg('ck2_1.png',[SH.ckOpen[0],SH.ckOpen[1],SH.ck[1][2],SH.ck[1][3]],'shck');
+  const ck=nimg('ck2_1.webp',[SH.ckOpen[0],SH.ckOpen[1],SH.ck[1][2],SH.ck[1][3]],'shck');
   const ctr=document.createElement('div');ctr.className='shctr';const f=SH.ctrFull;ctr.style.cssText=`left:${f[0]}px;top:${f[1]}px;width:${f[2]}px;height:${f[3]}px`;
-  const half=nimg('sh_ctr_half.png',[13/.95,118/.95,SH.ctrHalf[2]/.95,SH.ctrHalf[3]/.95]),full=nimg('sh_cab.png',[1130,0,f[2]-1130,f[3]]);ctr.append(half,full);
-  const dlg=nimg('sh_dlg.png',SH.dlg,'shdlg');
+  const half=nimg('sh_ctr_half.webp',[13/.95,118/.95,SH.ctrHalf[2]/.95,SH.ctrHalf[3]/.95]),full=nimg('sh_cab.webp',[1130,0,f[2]-1130,f[3]]);ctr.append(half,full);
+  const dlg=nimg('sh_dlg.webp',SH.dlg,'shdlg');
   el.append(wall,dark,ck,ctr,dlg);
   const imgs=[wall,dark,ck,full,half,dlg];
   const p=ready_(imgs);
@@ -2405,14 +2449,14 @@ function qOpenScene(){
 }
 /* ---------- the shop window (between Q4 and Q5, and again before the result) ---------- */
 const WIN={"win_stand":[636,1074,1129,747],"win_cake":[807,723,790,618],"win_q":[993,742,419,545],"win_knife":[1191,427,850,417],"win_cut":[807,725,711,616]};
-// where the slice and its plate sit inside q/res/cake_X.png (930×1200), at .70 / .68 of the source pictures
+// where the slice and its plate sit inside q/res/cake_X.webp (930×1200), at .70 / .68 of the source pictures
 const SL={R:[136,114],H:[141,86],P:[133,102],M:[155,117],C:[162,87]},PL={R:[36,447],H:[29,424],P:[32,450],M:[39,452],C:[47,447]};
 function winScene(dim){
   const el=document.createElement('div');el.className='qscr';
   // ver.261222: the same shop window as the 上架 preview (dim first, then the lights come on)
   const dark=nimg('sv_bg.webp',null,'qbg'),lit=nimg('sv_bg.webp',null,'qbg');dark.style.filter='brightness(.66) saturate(.9)';lit.style.opacity=0;el.append(dark,lit);
   const wk=addWalkers(el,true);
-  const stand=nimg('win_stand.png',WIN.win_stand),cake=nimg('win_cake.png',WIN.win_cake);el.append(stand,cake);
+  const stand=nimg('win_stand.webp',WIN.win_stand),cake=nimg('win_cake.webp',WIN.win_cake);el.append(stand,cake);
   if(dim)[stand,cake].forEach(i=>i.style.filter='brightness(.68)');
   return {el,dark,lit,stand,cake,imgs:[dark,lit,stand,cake]};
 }
@@ -2434,9 +2478,9 @@ function qCut(){ // Q5 → result: "?" over the cake, a knife cuts it, the visit
   qBusy=true;
   const sc={C:0,H:0,R:0,P:0,M:0};qAns.forEach((a,i)=>{const s=SCORE[i+1][a];sc[s[0]]+=2;sc[s[1]]+=1});
   let best='H';[...'HCRPM'].forEach(t=>{if(sc[t]>sc[best])best=t});
-  const W=winScene(false),qm=nimg('win_q.png',WIN.win_q),knife=nimg('win_knife.png',WIN.win_knife),cut=nimg('win_cut.png',WIN.win_cut);
+  const W=winScene(false),qm=nimg('win_q.webp',WIN.win_q),knife=nimg('win_knife.webp',WIN.win_knife),cut=nimg('win_cut.webp',WIN.win_cut);
   qm.style.opacity=0;knife.style.opacity=0;cut.style.opacity=0;W.el.append(cut,qm,knife);
-  const slice=nimg('slice_'+best+'.png'),plate=nimg('plate_'+best+'.png');
+  const slice=nimg('slice_'+best+'.webp'),plate=nimg('plate_'+best+'.webp');
   const fly=document.createElement('div');fly.className='qfly';
   const res=qResult({intro:true,best});
   qShow(W.el,[...W.imgs,qm,knife,cut,slice,plate],600).then(async()=>{
@@ -2518,10 +2562,10 @@ const SPX={"frame":[564,31,1286,463],"star_R":[265,749,265,268],"star_P":[670,74
 function qSpecial(){
   qBusy=true;const T=quizType||'H',ORD='RPMHC';
   const el=document.createElement('div');el.className='qscr';
-  const bg=nimg('sp_bg.webp',null,'qbg'),frame=nimg('sp_frame.png',SPX.frame),btn=nimg('sp_btn.png',SPX.btn);
-  const box=document.createElement('div');box.className='spbox';box.innerHTML='<img src="q/n/sp_white.png" alt="">'+SP_BOX[T].map(([src,nm],i)=>`<div class="spit" style="left:${876.5+(i-1)*443}px"><img src="a/${src}.png" alt=""><b>${nm}</b></div>`).join('');
+  const bg=nimg('sp_bg.webp',null,'qbg'),frame=nimg('sp_frame.webp',SPX.frame),btn=nimg('sp_btn.webp',SPX.btn);
+  const box=document.createElement('div');box.className='spbox';box.innerHTML='<img src="q/n/sp_white.webp" alt="">'+SP_BOX[T].map(([src,nm],i)=>`<div class="spit" style="left:${876.5+(i-1)*443}px"><img src="a/${src}.webp" alt=""><b>${nm}</b></div>`).join('');
   btn.style.opacity=0;btn.style.pointerEvents='none';box.style.opacity=0;el.append(bg,frame,box,btn);const off=btn;
-  const stars=[...ORD].map(t=>{const s=nimg('sp_star_'+t+'.png',SPX['star_'+t]);s.style.opacity=0;el.appendChild(s);return s});
+  const stars=[...ORD].map(t=>{const s=nimg('sp_star_'+t+'.webp',SPX['star_'+t]);s.style.opacity=0;el.appendChild(s);return s});
   const old=qCur;
   if(old)old.animate([{opacity:1,transform:'none'},{opacity:0,transform:'translateY(-80px) scale(.97)'}],{duration:700,easing:'ease-in',fill:'forwards'});
   qShow(el,[bg,frame,btn,...box.querySelectorAll('img'),...stars],700).then(async()=>{
@@ -2553,7 +2597,7 @@ const CLERK_POS={1:[178,465,733,1082],2:[184,482,652,1051],3:[173,484,733,1082],
 function qQuestion(n,pre,ms=500){
   // ver.261221: the dim shop — half counter, Mousse in this question's pose, the dialogue box
   const el=document.createElement('div');el.className='qscr shop';el.dataset.q=n;
-  const bg=nimg('sh_dark.webp',null,'qbg'),ctr=nimg('sh_ctr_half.png',SH.ctrHalf),ck=nimg('ck2_'+n+'.png',SH.ck[n],'qclerk'),dlg=nimg('sh_dlg.png',SH.dlg,'shdlg');
+  const bg=nimg('sh_dark.webp',null,'qbg'),ctr=nimg('sh_ctr_half.webp',SH.ctrHalf),ck=nimg('ck2_'+n+'.webp',SH.ck[n],'qclerk'),dlg=nimg('sh_dlg.webp',SH.dlg,'shdlg');
   el.append(bg,ctr,ck,dlg);
   const opt=qBuildOptions(n);              // decode the option screens while the clerk is talking
   const go=qType(el,'q'+n,()=>qShow(opt.el,opt.imgs,380));
@@ -2573,7 +2617,7 @@ function qProgress(n){const d=document.createElement('div');d.className='qprog';
   d.querySelectorAll('i.go').forEach(i=>i.addEventListener('click',e=>{e.stopPropagation();if(qBusy)return;const k=+i.dataset.k;
     i.animate([{transform:'scale(1)'},{transform:'scale(1.5)'},{transform:'scale(1)'}],{duration:260});setTimeout(()=>qQuestion(k),140)}));
   return d}
-const nimg=(n,r,cls)=>{const i=new Image();i.decoding='async';i.draggable=false;i.alt='';i.src='q/n/'+n;i.className='qn'+(cls?' '+cls:'');
+const nimg=(n,r,cls)=>{const i=new Image();i.decoding='async';i.draggable=false;i.alt='';PIC.wire(i).src='q/n/'+n;i.className='qn'+(cls?' '+cls:'');
   if(r)i.style.cssText=`left:${r[0]}px;top:${r[1]}px;width:${r[2]}px;height:${r[3]}px`;return i};
 const nwait=(ms)=>new Promise(r=>setTimeout(r,ms));
 function qBuildOptions(n){
@@ -2621,9 +2665,11 @@ function q1Opt(n,el,add,pick){
         f.setAttribute('fill',on?'#f4da9e':'#f8f6ea');f.setAttribute('stroke',on?'#fff':'#ece6d2');f.setAttribute('stroke-width',on?22:3);f.style.filter=on?'url(#q1sh)':'';
         sp.style.visibility=on?'':'hidden';ras[i].style.visibility=on?'hidden':'';lets[i].classList.toggle('on',on);if(on)rot.appendChild(sp)}
       const r=on?390+P:400;lets[i].style.transform=`translate(${13+r*Math.cos(a)-68}px,${829+r*Math.sin(a)-68}px)`})}
-  function paint(){const L=LET[sel];
-    if(shown!==L){const old=shown&&cards[shown];if(old){old.style.pointerEvents='none';old.animate([{opacity:1,transform:'none'},{opacity:0,transform:'translate(60px,40px) rotate(4deg)'}],{duration:260,fill:'forwards',easing:'ease-in'})}
-      const c=cards[L];c.animate([{opacity:0,transform:'translate(-120px,-30px) rotate(-7deg) scale(.9)'},{opacity:1,transform:'none'}],{duration:480,delay:120,fill:'forwards',easing:'cubic-bezier(.3,1.4,.5,1)'});shown=L}
+  // quick: after dragging, the see-through preview simply turns solid; the earlier card never comes back in between
+  function paint(quick){const L=LET[sel],c=cards[L];
+    if(shown!==L){const old=shown&&cards[shown];if(old)old.animate(quick?[{opacity:0},{opacity:0}]:[{opacity:1,transform:'none'},{opacity:0,transform:'translate(60px,40px) rotate(4deg)'}],{duration:quick?1:260,fill:'forwards',easing:'ease-in'});
+      if(!quick)c.animate([{opacity:0,transform:'translate(-120px,-30px) rotate(-7deg) scale(.9)'},{opacity:1,transform:'none'}],{duration:480,delay:120,fill:'both',easing:'cubic-bezier(.3,1.4,.5,1)'});shown=L}
+    if(quick)c.animate([{opacity:.5,transform:'none'},{opacity:1,transform:'none'}],{duration:220,fill:'both',easing:'ease-out'});
     pick(sel)}
   let drag=null,pv=null;
   const pvs=LET.split('').map(L=>{const r=QN.q1[L],i=nimg('q1_card_'+L+'.webp',r,'q1pv');el.appendChild(i);return i});
@@ -2635,12 +2681,12 @@ function q1Opt(n,el,add,pick){
   svg.addEventListener('pointermove',e=>{if(!drag)return;const dy=(e.clientY-drag.y)/drag.k;
     const na=drag.a+dy*.13,now=performance.now();drag.v=(na-ang)/Math.max(8,now-drag.t);drag.t=now;ang=na;
     if(!raf)raf=requestAnimationFrame(()=>{raf=0;if(drag){layout();if(Math.abs(ang-drag.a)>4)preview(true)}})});
-  const up=e=>{if(!drag)return;const moved=Math.abs(ang-drag.a)>2,v=drag.v;drag=null;svg.style.cursor='';preview(false);
+  const up=e=>{if(!drag)return;const moved=Math.abs(ang-drag.a)>2,v=drag.v;const pulled=el.classList.contains('q1drag');drag=null;svg.style.cursor='';
     let target=Math.round((ang+v*160)/72)*72;if(!moved){ // a tap: bring the tapped slice round
       const r=bgSvg.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*1800-900,y=(e.clientY-r.top)/r.height*1800-900;
       const a=Math.atan2(y,x)*180/Math.PI;target=Math.round((ang-a)/72)*72}
-    const from=ang,t0=performance.now();sel=norm(Math.round(target/72)*72)/72%5;
-    const step=t=>{const p=Math.min(1,(t-t0)/380),e2=1-Math.pow(1-p,3);ang=from+(target-from)*e2;layout();if(p<1)requestAnimationFrame(step);else{ang=target;snap=false;el.classList.remove('q1mv');layout();paint()}};snap=true;requestAnimationFrame(step)};
+    const from=ang,t0=performance.now();sel=norm(Math.round(target/72)*72)/72%5;paint(pulled);preview(false);
+    const step=t=>{const p=Math.min(1,(t-t0)/380),e2=1-Math.pow(1-p,3);ang=from+(target-from)*e2;layout();if(p<1)requestAnimationFrame(step);else{ang=target;snap=false;el.classList.remove('q1mv');layout()}};snap=true;requestAnimationFrame(step)};
   svg.addEventListener('pointerup',up);svg.addEventListener('pointercancel',up);
   if(qAns[n-1]!=null){sel=qAns[n-1];ang=sel*72}
   layout();paint();
@@ -2653,7 +2699,7 @@ function stageK(){const r=document.getElementById('stage').getBoundingClientRect
 // ver.261222: Mousse's little speech bubble (avatar + bubble from the artwork, text set in code)
 function qSay(el,txt,extra='',wide=false){
   const d=document.createElement('div');d.className='qsay'+(wide?' wide':'');
-  d.innerHTML=`<img class="b" src="q/n/say_bubble${wide?'_w':''}.png" alt=""><img class="a" src="q/n/say_avatar.png" alt=""><div class="t">${txt}${extra}</div>`;
+  d.innerHTML=`<img class="b" src="q/n/say_bubble${wide?'_w':''}.webp" alt=""><img class="a" src="q/n/say_avatar.webp" alt=""><div class="t">${txt}${extra}</div>`;
   el.appendChild(d);return d}
 function q2Opt(n,el,add,pick){
   const box=add(nimg('q2_box.webp',QN.q2box)),say=qSay(el,'拉動其中一邊的緞帶吧!');
@@ -2759,11 +2805,11 @@ function q35Opt(n,el,add,pick){
 /* Q3 (ver.261210): stir the cream in the bowl; after a couple of turns it splashes out into the five answers */
 function q3Opt(n,el,add,pick){
   const g=document.createElement('div');g.className='q3g';el.appendChild(g);
-  const bowl=nimg('q3bowl.png',[599,501,1157,845]);g.appendChild(bowl);
+  const bowl=nimg('q3bowl.webp',[599,501,1157,845]);g.appendChild(bowl);
   // ver.261221: swirl lines are arcs ON the cream's surface (the bowl's ellipse), trailing behind the stick
   const sw=document.createElementNS('http://www.w3.org/2000/svg','svg');sw.setAttribute('class','q3sw2');sw.setAttribute('viewBox','0 0 2360 1655');
   sw.innerHTML='<path/><path/><path/>';g.appendChild(sw);const arcs=[...sw.children];
-  const st=document.createElement('div');st.className='q3stick';st.appendChild(nimg('q3stick.png'));g.appendChild(st);
+  const st=document.createElement('div');st.className='q3stick';st.appendChild(nimg('q3stick.webp'));g.appendChild(st);
   const RING='<svg class="ring" viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="#fff" stroke="#ecdfca" stroke-width="12"/><circle class="pg" cx="60" cy="60" r="50" fill="none" stroke="#BF3536" stroke-width="12" stroke-linecap="round" stroke-dasharray="314.2" stroke-dashoffset="314.2" transform="rotate(-90 60 60)"/><path class="ar" d="M80 60A20 20 0 1 1 60 40" fill="none" stroke="#BF3536" stroke-width="7" stroke-linecap="round"/><path class="ar" d="M54 31l9 9-9 9" fill="none" stroke="#BF3536" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const tip=qSay(el,'手指在碗裡不停繞圈，把鮮奶油打發！',RING,true);tip.classList.add('q3say');
   tip.animate([{transform:'translateY(-30px)',opacity:0},{transform:'none',opacity:1}],{duration:500,delay:300,fill:'backwards',easing:'cubic-bezier(.3,1.5,.5,1)'});
@@ -2772,7 +2818,7 @@ function q3Opt(n,el,add,pick){
   const TV={l:714.5,t:464,w:932,h:872,cx:1180,cy:900,rx:300,ry:277,sq:277/300};
   const tg=document.createElement('div');tg.className='q3top';tg.style.cssText=`left:${TV.l}px;top:${TV.t}px;width:${TV.w}px;height:${TV.h}px`;
   const tImg=n=>{const i=nimg(n,[0,0,TV.w,TV.h]);tg.appendChild(i);return i};
-  tImg('q3top_bowl.png');tImg('q3top_cream.png');const tsw=tImg('q3top_swirl.png'),tpk=tImg('q3top_peak.png');
+  tImg('q3top_bowl.webp');tImg('q3top_cream.webp');const tsw=tImg('q3top_swirl.webp'),tpk=tImg('q3top_peak.webp');
   tsw.style.opacity=.35;tpk.style.opacity=0;tpk.style.transform='scale(.4)';
   const tarc=document.createElementNS('http://www.w3.org/2000/svg','svg');tarc.setAttribute('class','q3sw2');tarc.setAttribute('viewBox',`${TV.l} ${TV.t} ${TV.w} ${TV.h}`);tarc.style.cssText='left:0;top:0;width:100%;height:100%';tarc.innerHTML='<path/><path/><path/>';tg.appendChild(tarc);
   const tstk=document.createElement('div');tstk.className='q3dot';tg.appendChild(tstk);
@@ -2786,7 +2832,7 @@ function q3Opt(n,el,add,pick){
   const box=document.createElement('div');box.style.cssText='position:absolute;inset:0';el.appendChild(box);
   const bs=LET.split('').map((L,i)=>{const d=document.createElement('div');d.className='q4b';const r=Q[i];
     d.style.cssText=`left:${r[0]}px;top:${r[1]}px;width:${r[2]}px;height:${r[3]}px;opacity:0;pointer-events:none`;
-    const im=nimg('q3b_'+L+'.png');im.className='';d.appendChild(im);box.appendChild(d);
+    const im=nimg('q3b_'+L+'.webp');im.className='';d.appendChild(im);box.appendChild(d);
     d.onclick=()=>{if(qBusy)return;pick(i);box.classList.add('q4dim');bs.forEach((b,j)=>b.classList.toggle('on',j===i))};return d});
   const CX=1179,CY=806+130,RX=330,RY=78,NEED=Math.PI*5;let th=-2.1,spd=0,lastT=0;
   const place=()=>{const x=CX+RX*Math.cos(th),y=CY+RY*Math.sin(th);st.style.transform=`translate(${x-32}px,${y-130-560}px) rotate(${-14+Math.cos(th)*16}deg)`;
@@ -2823,11 +2869,11 @@ function q3Opt(n,el,add,pick){
 }
 /* Q5 (ver.261210): the cake stays in the middle; swipe the topper sign left/right to change the answer */
 function q5Opt(n,el,add,pick){
-  add(nimg('q5cake.png',[669,624,1084,965]));
+  add(nimg('q5cake.webp',[669,624,1084,965]));
   const T={A:[703,193,1012,519],B:[569,204,1244,465],C:[728,195,901,531],D:[739,197,937,503],E:[763,180,881,528]};
   // visible sign bounds per topper [left,right,vertical centre] so both arrows keep the same gap
   const SB={A:[705,1712,452],B:[571,1811,436],C:[730,1626,459],D:[739,1674,449],E:[764,1641,445]};
-  const tops=LET.split('').map(L=>{const i=nimg('q5t_'+L+'.png',T[L],'q5top');i.style.opacity=0;el.appendChild(i);return i});
+  const tops=LET.split('').map(L=>{const i=nimg('q5t_'+L+'.webp',T[L],'q5top');i.style.opacity=0;el.appendChild(i);return i});
   const arrows=['l','r'].map(s=>{const b=document.createElement('button');b.className='q5ar '+s;b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="'+(s==='l'?'M15 5 8 12l7 7':'m9 5 7 7-7 7')+'"/></svg>';el.appendChild(b);return b});
   const dots=document.createElement('div');dots.className='q5dots';dots.innerHTML=LET.split('').map(()=>'<i></i>').join('');el.appendChild(dots);
   let cur=qAns[n-1]!=null?qAns[n-1]:0;
@@ -2928,7 +2974,7 @@ const RES_TXT={
   H:{shine:'你展現了最純粹的共同體感覺，是群體中最可靠的黏合劑與核心支柱。你擁有深刻的同理心，總能敏銳捕捉身邊每個人的情緒與需求，並給予最妥貼、真誠的照料；你做人做事踏實負責任，從不搶風頭或爭強好勝，而是以深厚的溫暖與包容守護團隊，讓每個走進你生活的人都能感到被深深接納與尊重。',
      stuck:'你對身邊人的感受有著無比敏銳的雷達，但這份體貼背後往往藏著對破壞氣氛或被人疏離的隱隱擔憂。為了維護關係的和諧與周圍人的期待，你習慣先去照顧別人，卻往往把自己的喜好與情緒排在最後面；長期的自我壓抑容易讓你在心底積累無聲的疲憊，而且因為太依賴安全熟悉的相處模式，每當關係或環境面臨變動時，你內心的不安會比任何人都強烈。'},
 };
-const resImg=(src,cls)=>{const i=new Image();i.decoding='async';i.draggable=false;i.alt='';i.src=src;if(cls)i.className=cls;return i};
+const resImg=(src,cls)=>{const i=new Image();i.decoding='async';i.draggable=false;i.alt='';PIC.wire(i).src=src;if(cls)i.className=cls;return i};
 const LAY='C';
 function splitGold(t){const m=t.match(/^[^。；！]*[。；！]/);return m?[m[0],t.slice(m[0].length)]:[t,'']}
 function qResult(opt){
@@ -2937,7 +2983,7 @@ function qResult(opt){
   const T=TYPES[best],X=RES_TXT[best],C=T.color;
   const el=document.createElement('div');el.className='qscr';
   const bg=resImg('q/res/bg0_'+best+'.webp','qi on');el.appendChild(bg);
-  const ck=resImg('q/res/cake_'+best+'.png','rv-cake');el.appendChild(ck);
+  const ck=resImg('q/res/cake_'+best+'.webp','rv-cake');el.appendChild(ck);
   [[200,200,0],[560,170,1.1],[900,230,.5],[180,520,1.9],[930,500,2.4],[160,880,1.5],[950,850,.9],[200,1380,.3],[560,1420,1.7],[900,1370,2.2],[380,1480,.7]].forEach(([x,y,dl],n)=>{
     const sp=document.createElement('div');sp.className='rs-spk';sp.style.cssText=`left:${x}px;top:${y}px;animation-delay:${dl}s;animation-duration:${2.6+(n%3)*.5}s`;
     sp.innerHTML=`<svg viewBox="0 0 40 40" width="100%" height="100%" style="filter:drop-shadow(0 0 6px ${C})"><path d="M20 1C21.6 14 26 18.4 39 20 26 21.6 21.6 26 20 39 18.4 26 14 21.6 1 20 14 18.4 18.4 14 20 1Z" fill="#fff"/></svg>`;el.appendChild(sp)});
@@ -2948,7 +2994,7 @@ function qResult(opt){
     return `<h3><span class="ic">${ic}</span>${h}${tg}</h3>`+(gold?`<p class="gold">${g}</p>${r?`<p class="rest">${r}</p>`:''}`:`<p class="body">${txt}</p>`)};
   if(LAY==='C')return resC(el,T,X,C,secs,inner,best,bg,ck,opt);
   const box=document.createElement('div');box.className='lc';box.style.cssText=`--c:${C};--tape:${C}55`;
-  const rib=resImg('q/res/rib_'+best+'.png','rs-rib');
+  const rib=resImg('q/res/rib_'+best+'.webp','rs-rib');
   if(LAY==='B'){box.style.cssText+=';left:1000px;top:146px;width:1200px;height:1200px';
     box.innerHTML=`<div class="one">${secs.map((x,n)=>`<div class="sec" style="animation-delay:${.45+n*.25}s">${inner(x)}</div>`).join('')}</div>`;
     rib.style.cssText='left:1274px;top:86px';}
@@ -2957,7 +3003,7 @@ function qResult(opt){
       c.style.cssText=`animation-delay:${.45+n*.3}s;transform:rotate(${[-.6,.5,-.4][n]}deg) translateX(${[-14,16,-6][n]}px)`;box.appendChild(c)});
     rib.style.cssText='left:293px;top:1176px;width:522px';}
   el.appendChild(box);el.appendChild(rib);
-  const go=document.createElement('div');go.className='rs-btn';go.appendChild(resImg('q/res/btn_'+best+'.png'));
+  const go=document.createElement('div');go.className='rs-btn';go.appendChild(resImg('q/res/btn_'+best+'.webp'));
   const sh=document.createElement('div');sh.className='qshine';go.appendChild(sh);
   go.onclick=()=>{if(qBusy)return;qBusy=true;qFinish()};el.appendChild(go);
   const lay=()=>{ // stack the cards with even gaps, shrinking text only if needed
@@ -2975,9 +3021,9 @@ function resC(el,T,X,C,secs,inner,best,bg,ck,opt){
   const R2=document.createElement('div');R2.className='lc';R2.style.cssText=`--c:${C};--tape:${C}55;left:1118px;top:182px;width:1040px;height:1190px`;
   const mk=(x,n,host,rot)=>{const c=document.createElement('div');c.className='rcd';c.innerHTML=inner(x);c.style.cssText=`animation-delay:${.45+n*.3}s;transform:rotate(${rot}deg)`;host.appendChild(c);return c};
   mk(secs[0],0,L,-.6);mk(secs[1],1,R2,.5);mk(secs[2],2,R2,-.4);
-  const rib=resImg('q/res/rib_'+best+'.png','rs-rib');rib.style.cssText='left:330px;top:1395px;width:490px';
+  const rib=resImg('q/res/rib_'+best+'.webp','rs-rib');rib.style.cssText='left:330px;top:1395px;width:490px';
   el.append(L,R2,rib);
-  const go=document.createElement('div');go.className='rs-btn';go.appendChild(resImg('q/res/btn_'+best+'.png'));
+  const go=document.createElement('div');go.className='rs-btn';go.appendChild(resImg('q/res/btn_'+best+'.webp'));
   const sh=document.createElement('div');sh.className='qshine';go.appendChild(sh);
   go.onclick=()=>{if(qBusy)return;qBusy=true;qSpecial()};el.appendChild(go);
   let laid=false;const lay=()=>{if(laid)return;let k=1;const fit=()=>{[L,R2].forEach(b=>b.style.setProperty('--k',k));
@@ -3005,10 +3051,11 @@ function resC(el,T,X,C,secs,inner,best,bg,ck,opt){
     return ready_([bg,rib,ck]).then(()=>{lay();laid=true;return {el,ck,go:()=>el.classList.remove('hold')}})}
   qShow(el,[bg,rib,ck],500).then(()=>{lay();laid=true});
 }
+let ldShow=()=>{};
 function qFinish(){
   QL.animate([{opacity:1},{opacity:0}],{duration:800,easing:'ease-in-out',fill:'forwards'}).finished.then(()=>{
     QL.hidden=true;QL.innerHTML='';qCur=null;qBusy=false;});
-  quizDone=true;if(ready)beginEditor();
+  quizDone=true;if(ready)beginEditor();else ldShow();
 }
 // add #cake to the link to skip the quiz and open straight on the decorating table
 const CAKE_ONLY=/^#cake$/i.test(location.hash);
@@ -3020,37 +3067,44 @@ function beginEditor(){setMusic('deco');setTimeout(preloadShelf,4000);pvN=0;setS
 function openQuiz(){ // back to the shop door for the next visitor
   setMusic('main',1800,true);quizDone=false;qAns=[];qBusy=false;QL.getAnimations().forEach(a=>a.cancel());QL.style.opacity=1;QL.hidden=false;qDoor();
 }
-// download every quiz picture in the background so each screen is ready when it is needed
-const QFILES=[...[...'RMPCH'].map(t=>'res/bg0_'+t)];
-if(CAKE_ONLY||RECEIPT)QL.hidden=true;else{openQuiz();['sh_dark.webp','sh_ctr_half.png','ck2_2.png','ck2_3.png','ck2_4.png','ck2_5.png'].forEach((f,i)=>setTimeout(()=>{const im=new Image();im.src='q/n/'+f},800+i*80));QFILES.forEach((f,i)=>setTimeout(()=>{const im=new Image();im.src='q/'+f+'.webp'},i*60));
-  ['bgQ1.webp', 'bgQ2.webp', 'pill1.webp', 'pill2.webp', 'pill3.webp', 'pill4.webp', 'pill5.webp', 'plate_C.png', 'plate_H.png', 'plate_M.png', 'plate_P.png', 'plate_R.png', 'q1_arrow.webp', 'q1_card_A.webp', 'q1_card_B.webp', 'q1_card_C.webp', 'q1_card_D.webp', 'q1_card_E.webp', 'q2_boom.webp', 'q2_box.webp', 'q2_flat.webp', 'q2_s_A.webp', 'q2_s_B.webp', 'q2_s_C.webp', 'q2_s_D.webp', 'q2_s_E.webp', 'q2_say.webp', 'q2_u_A.webp', 'q2_u_B.webp', 'q2_u_C.webp', 'q2_u_D.webp', 'q2_u_E.webp', 'q3_ing_A.webp', 'q3_ing_B.webp', 'q3_ing_C.webp', 'q3_ing_D.webp', 'q3_ing_E.webp', 'q3_s_A.webp', 'q3_s_B.webp', 'q3_s_C.webp', 'q3_s_D.webp', 'q3_s_E.webp', 'q3_u_A.webp', 'q3_u_B.webp', 'q3_u_C.webp', 'q3_u_D.webp', 'q3_u_E.webp', 'q4_A.webp', 'q4_B.webp', 'q4_C.webp', 'q4_D.webp', 'q4_E.webp', 'q4_cake.webp', 'q4_fall.webp', 'q5_card_A.webp', 'q5_card_B.webp', 'q5_card_C.webp', 'q5_card_D.webp', 'q5_card_E.webp', 'q5_s_A.webp', 'q5_s_B.webp', 'q5_s_C.webp', 'q5_s_D.webp', 'q5_s_E.webp', 'q5_u_A.webp', 'q5_u_B.webp', 'q5_u_C.webp', 'q5_u_D.webp', 'q5_u_E.webp', 'slice_C.png', 'slice_H.png', 'slice_M.png', 'slice_P.png', 'slice_R.png', 'sp_bg.webp', 'sp_box_C.png', 'sp_box_H.png', 'sp_box_M.png', 'sp_box_P.png', 'sp_box_R.png', 'sp_btn.png', 'sp_btn_off.png', 'sp_frame.png', 'sp_star_C.png', 'sp_star_H.png', 'sp_star_M.png', 'sp_star_P.png', 'sp_star_R.png', 'win_bg.webp', 'win_bgd.webp', 'win_cake.png', 'win_cut.png', 'win_knife.png', 'win_q.png', 'win_stand.png'].forEach((f,i)=>setTimeout(()=>{const im=new Image();im.src='q/n/'+f},400+i*40))}
+// every picture of the site, in the order the visitor meets it
+const PICS={"quiz":["n/sh_cab.webp","n/sh_ctr_full.webp","n/sh_ctr_half.webp","n/sh_dark.webp","n/sh_dlg.webp","n/sh_lit.webp","n/sh_wall.webp","n/ck2_1.webp","n/ck2_2.webp","n/ck2_3.webp","n/ck2_4.webp","n/ck2_5.webp","n/bgQ1.webp","n/q1_arrow.webp","n/q1_card_A.webp","n/q1_card_B.webp","n/q1_card_C.webp","n/q1_card_D.webp","n/q1_card_E.webp","n/pill1.webp","n/pill2.webp","n/pill3.webp","n/pill4.webp","n/pill5.webp","n/bgQ2.webp","n/q2_boom.webp","n/q2_box.webp","n/q2_flat.webp","n/q2_s_A.webp","n/q2_s_B.webp","n/q2_s_C.webp","n/q2_s_D.webp","n/q2_s_E.webp","n/q2_say.webp","n/q2_u_A.webp","n/q2_u_B.webp","n/q2_u_C.webp","n/q2_u_D.webp","n/q2_u_E.webp","n/q3_ing_A.webp","n/q3_ing_B.webp","n/q3_ing_C.webp","n/q3_ing_D.webp","n/q3_ing_E.webp","n/q3_s_A.webp","n/q3_s_B.webp","n/q3_s_C.webp","n/q3_s_D.webp","n/q3_s_E.webp","n/q3_u_A.webp","n/q3_u_B.webp","n/q3_u_C.webp","n/q3_u_D.webp","n/q3_u_E.webp","n/q3b_A.webp","n/q3b_B.webp","n/q3b_C.webp","n/q3b_D.webp","n/q3b_E.webp","n/q3bowl.webp","n/q3stick.webp","n/q3top_bowl.webp","n/q3top_cream.webp","n/q3top_peak.webp","n/q3top_swirl.webp","n/q4_A.webp","n/q4_B.webp","n/q4_C.webp","n/q4_D.webp","n/q4_E.webp","n/q4_cake.webp","n/q4_fall.webp","n/win_bg.webp","n/win_bgd.webp","n/win_cake.webp","n/win_cut.webp","n/win_knife.webp","n/win_q.webp","n/win_stand.webp","n/sp_bg.webp","n/sp_btn.webp","n/sp_frame.webp","n/sp_star_C.webp","n/sp_star_H.webp","n/sp_star_M.webp","n/sp_star_P.webp","n/sp_star_R.webp","n/sp_white.webp","n/q5_card_A.webp","n/q5_card_B.webp","n/q5_card_C.webp","n/q5_card_D.webp","n/q5_card_E.webp","n/q5_s_A.webp","n/q5_s_B.webp","n/q5_s_C.webp","n/q5_s_D.webp","n/q5_s_E.webp","n/q5_u_A.webp","n/q5_u_B.webp","n/q5_u_C.webp","n/q5_u_D.webp","n/q5_u_E.webp","n/q5cake.webp","n/q5t_A.webp","n/q5t_B.webp","n/q5t_C.webp","n/q5t_D.webp","n/q5t_E.webp","n/say_avatar.webp","n/say_bubble.webp","n/say_bubble_w.webp","q5_q.webp","q5_lit.webp"],"late":["q/n/cs_bg.webp","q/n/cs_card_b.webp","q/n/cs_card_br.webp","q/n/cs_card_g.webp","q/n/cs_card_p.webp","q/n/cs_card_y.webp","q/n/cs_glass.webp","q/n/cs_in_b.webp","q/n/cs_in_br.webp","q/n/cs_in_g.webp","q/n/cs_in_p.webp","q/n/cs_in_y.webp","q/n/plate_C.webp","q/n/plate_H.webp","q/n/plate_M.webp","q/n/plate_P.webp","q/n/plate_R.webp","q/n/slice_C.webp","q/n/slice_H.webp","q/n/slice_M.webp","q/n/slice_P.webp","q/n/slice_R.webp","q/n/sv_bg.webp","q/n/sv_dlg.webp","q/n/sv_plate.webp","q/res/bg0_C.webp","q/res/bg0_H.webp","q/res/bg0_M.webp","q/res/bg0_P.webp","q/res/bg0_R.webp","q/res/btn_C.webp","q/res/btn_H.webp","q/res/btn_M.webp","q/res/btn_P.webp","q/res/btn_R.webp","q/res/cake_C.webp","q/res/cake_H.webp","q/res/cake_M.webp","q/res/cake_P.webp","q/res/cake_R.webp","q/res/rib_C.webp","q/res/rib_H.webp","q/res/rib_M.webp","q/res/rib_P.webp","q/res/rib_R.webp","a/peek_face_1.webp","a/peek_face_2.webp","a/peek_face_3.webp","a/peek_hand_1.webp","a/peek_hand_2.webp","a/peek_hand_3.webp","a/shelf_bg.jpg","a/shelf_btn.webp","a/star_C.webp","a/star_H.webp","a/star_M.webp","a/star_P.webp","a/star_R.webp","a/starx_C.webp","a/starx_H.webp","a/starx_M.webp","a/starx_P.webp","a/starx_R.webp","a/rv/bg1.jpg","a/rv/bg2.jpg","a/rv/bg3.jpg","a/rv/bg4.jpg","a/rv/bg5.jpg","a/rv/bg6.jpg","a/rv/bg8.jpg","a/rv/bg8_tint.webp","a/rv/bub_bow.webp","a/rv/bub_cookie.webp","a/rv/bub_flower.webp","a/rv/bub_fruit.webp","a/rv/bub_gem.webp","a/rv/bub_special.webp","a/rv/c8_bow.webp","a/rv/c8_cookie.webp","a/rv/c8_flower.webp","a/rv/c8_fruit.webp","a/rv/c8_gem.webp","a/rv/c8_special.webp","a/rv/next.webp"]};
+PIC.scan();if(CAKE_ONLY||RECEIPT)QL.hidden=true;else openQuiz();
 /* ---------- boot ---------- */
-const PRE=['finger.png','mq_0.png','mq_1.png','mq_2.png','mq_3.png','mq_4.png','bg2.jpg','storefront_bg.jpg','drip_src.png','dlg_r.png','dlg_p.png','dlg_g.png','dlg_y.png','dlg_t.png','face_0.png','face_1.png','face_2.png',...[0,1,2,3,4,5].map(i=>`cakem_${i}.png`),...Object.keys(SPMETA).map(k=>k+'.png')];
-Object.values(META).forEach(l=>Array.isArray(l)&&l.forEach(it=>{if(it.id){PRE.push(it.id+'.png');if(it.place)PRE.push(it.place+'.png')}}));
-for(let i=0;i<13;i++)PRE.push(`bead_${i}.png`);
-META.cookie.forEach(c=>(c.pieces||[]).forEach(p=>PRE.push(p[0]+'.png')));
+const PRE=['finger.webp','mq_0.webp','mq_1.webp','mq_2.webp','mq_3.webp','mq_4.webp','bg2.jpg','storefront_bg.jpg','drip_src.webp','dlg_r.webp','dlg_p.webp','dlg_g.webp','dlg_y.webp','dlg_t.webp','face_0.webp','face_1.webp','face_2.webp',...[0,1,2,3,4,5].map(i=>`cakem_${i}.webp`),...Object.keys(SPMETA).map(k=>k+'.webp')];
+Object.values(META).forEach(l=>Array.isArray(l)&&l.forEach(it=>{if(it.id){PRE.push(it.id+'.webp');if(it.place)PRE.push(it.place+'.webp')}}));
+for(let i=0;i<13;i++)PRE.push(`bead_${i}.webp`);
+META.cookie.forEach(c=>(c.pieces||[]).forEach(p=>PRE.push(p[0]+'.webp')));
 let n=0;
 // a receipt link (opened on a phone) only needs the pictures that are on the cake
 // a receipt link only downloads the handful of pictures that are actually on that cake, so it opens in a few seconds
 const RDATA=RECEIPT?unpack(decodeURIComponent(location.hash.slice(3))).catch(()=>null):null;
-const preload=f=>new Promise(r=>{const im=new Image();im.onload=()=>{if(f==='drip_src.png')dripSrc=im;IMG[f.replace(/\.png$/,'')]=im;r()};im.onerror=r;im.src='a/'+f;});
-const hideLoader=()=>{const ld=$('loader');if(!ld)return;ld.style.opacity=0;setTimeout(()=>ld.remove(),500)};
+const preload=f=>PIC.need('a/'+f);
+let ldT=0;const hideLoader=()=>{const ld=$('loader');ld.style.opacity=0;clearTimeout(ldT);ldT=setTimeout(()=>{ld.style.display='none'},500)};
+ldShow=()=>{const ld=$('loader');clearTimeout(ldT);ld.style.display='';ld.style.opacity=1;PRE.forEach(preload);setTimeout(()=>editorReady(),25000)};
+PIC.onDrip(()=>{if(ready)render()});
 if(RECEIPT){
   // receipt link on a phone: fetch only what is on this cake, never wait on fonts or music, and show something within 5 s
   setTimeout(()=>{if(REC){$('rv').hidden=false;if(rvIdx!==7)rvShow(7)}hideLoader()},5000);
   RDATA.then(async d=>{
     const need=new Set();
-    if(d){const st=d.s||{};if(st.drizzle)need.add('drip_src.png');if(st.fingers&&Object.values(st.fingers).some(Boolean))need.add('finger.png');
-      ['top','mid','bot'].forEach(r=>Object.values((st.cream||{})[r]||{}).forEach(id=>id!=null&&need.add(`bead_${id}.png`)));
-      (st.pipes||[]).forEach(p=>need.add(`bead_${p.id}.png`));(st.items||[]).forEach(it=>need.add(it.src+'.png'))}
+    if(d){const st=d.s||{};if(st.drizzle)need.add('drip_src.webp');if(st.fingers&&Object.values(st.fingers).some(Boolean))need.add('finger.webp');
+      ['top','mid','bot'].forEach(r=>Object.values((st.cream||{})[r]||{}).forEach(id=>id!=null&&need.add(`bead_${id}.webp`)));
+      (st.pipes||[]).forEach(p=>need.add(`bead_${p.id}.webp`));(st.items||[]).forEach(it=>need.add(it.src+'.webp'))}
     await within(Promise.all([...need].map(preload)),3500);
     try{await within(openReceipt(),15000)}catch(e){console.warn(e)}
     hideLoader();
   });
-}else Promise.all(PRE.map(f=>within(preload(f),15000))).then(async()=>{
-  try{await within(document.fonts.ready,4000)}catch(e){}
-  render();ready=true;if(quizDone)beginEditor();
-  hideLoader();
-});
+}else{
+  // the door opens as soon as its own pictures are in; the rest arrives in the order the visitor will meet it
+  if(!CAKE_ONLY)Promise.all([doorPics,within(document.fonts.ready,4000)]).then(hideLoader);
+  const S1=PICS.quiz.map(f=>'q/'+f),S3=PICS.late;
+  if(!CAKE_ONLY)PIC.later(S1);
+  PIC.onIdle(()=>{if(MUS){MUS.deco.preload='auto';if(MUS.deco.readyState===0&&MUS.deco.paused)MUS.deco.load()}});
+  PIC.later([...PRE.map(f=>'a/'+f),...S3]);
+  if(CAKE_ONLY)PRE.forEach(preload);
+  Promise.all(PRE.map(f=>new Promise(r=>{const w=()=>PIC.has('a/'+f)?r():setTimeout(w,200);w()}))).then(()=>editorReady());
+}
+function editorReady(){if(ready)return;within(document.fonts.ready,4000).then(()=>{if(ready)return;render();ready=true;if(quizDone){beginEditor();hideLoader()}})}
 </script>
 <script>try{document.querySelector('#peek svg.pb').pauseAnimations()}catch(e){}</script></body></html>
