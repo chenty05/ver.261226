@@ -593,10 +593,11 @@ button:focus-visible{outline:4px solid var(--navy);outline-offset:4px;border-rad
 .q3tip b{color:#AA1F25}
 @keyframes q3spin{to{transform:rotate(360deg)}}
 
-.cutg{position:absolute;left:0;top:0;width:2360px;height:1655px;pointer-events:none;opacity:0;transition:opacity .4s}
+.cutg{position:absolute;left:1452px;top:838px;width:100px;height:482px;will-change:transform;pointer-events:none;opacity:0;transition:opacity .4s}
 .cutg.on{opacity:1}.cutg.cutend .dash,.cutg.cutend .arw{opacity:0;transition:opacity .2s}
 .cutg .dash{stroke:#BDBDBD;stroke-width:8;stroke-dasharray:22 18;stroke-linecap:round;animation:cutDash 1s linear infinite}
-.cutg .slit{stroke:#7a5a3a;stroke-width:5;stroke-linecap:round;opacity:.7}
+.cutslit{position:absolute;left:1499.5px;top:858px;width:5px;height:442px;border-radius:3px;background:#7a5a3a;opacity:.7;pointer-events:none;transform:scaleY(0);transform-origin:50% 0;will-change:transform}
+.cutting .dash,.cutting .wk *{animation-play-state:paused!important}
 .cutg .arw{fill:none;stroke:#BDBDBD;stroke-width:8;stroke-linecap:round;stroke-linejoin:round}
 @keyframes cutDash{to{stroke-dashoffset:-40}}
 @keyframes cutArw{0%,100%{transform:translateY(0)}50%{transform:translateY(14px)}}
@@ -2152,7 +2153,7 @@ function buildReceipt(){return rcvReady=(async()=>{
   const c=$('rcv'),x=c.getContext('2d');x.clearRect(0,0,2360,1655);if(bg)x.drawImage(bg,0,0,2360,1655);
   if(tint){const o=document.createElement('canvas');o.width=2360;o.height=1655;const ox=o.getContext('2d');ox.drawImage(tint,0,0);ox.globalCompositeOperation='source-in';ox.fillStyle=T.color;ox.fillRect(0,0,2360,1655);x.drawImage(o,0,0)}
   $('rvHome').style.background=T.color;
-  const BLUE='#AA1F25',PILL='#AA1F25',INK='#353332';
+  const BLUE=T.color,PILL=T.color,INK='#353332';
   const rr=(px,py,w,h,r)=>{x.beginPath();if(x.roundRect)x.roundRect(px,py,w,h,r);else x.rect(px,py,w,h)};
   const pill=(t,cx,cy,w0,h=66)=>{x.font=`700 33px ${F}`;x.textAlign='center';const w=x.measureText(t).width+(t.length-1)*2+56;x.fillStyle=PILL;rr(cx-w/2,cy-h/2,w,h,4);x.fill();x.fillStyle='#fff';x.textBaseline='middle';spaced(x,t,cx,cy+1,2);x.textBaseline='alphabetic'};
   // 1. cake
@@ -2175,7 +2176,7 @@ function buildReceipt(){return rcvReady=(async()=>{
       else{x.font=`700 29px ${F}`;x.fillText(pc,px,y-14);x.font=`400 27px ${F}`;x.fillText(name,px+pw+8,y-14)}};
     lab(b.L,pl+'%',X0,'l');lab(b.R,pr+'%',X0+W,'r');
     x.fillStyle='#cacbc9';rr(X0,y,W,H,11);x.fill();
-    x.save();x.beginPath();if(pl>=50)x.rect(X0,y,W*pl/100,H);else x.rect(X0+W*pl/100,y,W*pr/100,H);x.clip();x.fillStyle='#AA1F25';rr(X0,y,W,H,11);x.fill();x.restore()});
+    x.save();x.beginPath();if(pl>=50)x.rect(X0,y,W*pl/100,H);else x.rect(X0+W*pl/100,y,W*pr/100,H);x.clip();x.fillStyle=T.color;rr(X0,y,W,H,11);x.fill();x.restore()});
   // 4. special materials of this type
   pill('你獲得的專屬材料',423,812,278);
   spImg.forEach((im,i)=>{if(!im)return;const f=Math.min(170/im.width,150/im.height),w=im.width*f,h=im.height*f,cxx=233+i*195;x.drawImage(im,cxx-w/2,958-h/2,w,h)});
@@ -2209,7 +2210,7 @@ function phonePx(){let sw=screen.width||innerWidth,sh=screen.height||innerHeight
   return [Math.round(sw*dpr),Math.round(sh*dpr)]}
 async function portraitCanvas(Wpx,Hpx){await rcvReady;const R=REC,T=TYPES[R.T]||TYPES.R,X=RCX||{};
   const W0=1276,BASE=2270,c=document.createElement('canvas');c.width=Wpx;c.height=Hpx;const x=c.getContext('2d');
-  const RED='#AA1F25',INK='#353332';
+  const RED=T.color,INK='#353332';
   // background paper, cover-fitted
   x.fillStyle='#f4f3f1';x.fillRect(0,0,Wpx,Hpx);
   {const g=x.createLinearGradient(0,0,Wpx,Hpx);g.addColorStop(0,'#F7F4F0');g.addColorStop(.5,'#F1EEEA');g.addColorStop(1,'#F6F3EF');x.fillStyle=g;x.fillRect(0,0,Wpx,Hpx)}
@@ -2498,7 +2499,7 @@ const SL={R:[136,114],H:[141,86],P:[133,102],M:[155,117],C:[162,87]},PL={R:[36,4
 function winScene(dim){
   const el=document.createElement('div');el.className='qscr';
   // ver.261222: the same shop window as the 上架 preview (dim first, then the lights come on)
-  const dark=nimg('sv_bg.webp',null,'qbg'),lit=nimg('sv_bg.webp',null,'qbg');dark.style.filter='brightness(.66) saturate(.9)';lit.style.opacity=0;el.append(dark,lit);
+  const dark=nimg('sv_bgdim.webp',null,'qbg'),lit=nimg('sv_bg.webp',null,'qbg');/* sv_bgdim = sv_bg with brightness(.66) saturate(.9) already applied, so the iPad does not have to filter it every frame */lit.style.opacity=0;el.append(dark,lit);
   const wk=addWalkers(el,true);
   const stand=nimg('win_stand.webp',WIN.win_stand),cake=nimg('win_cake.webp',WIN.win_cake);el.append(stand,cake);
   if(dim)[stand,cake].forEach(i=>i.style.filter='brightness(.68)');
@@ -2537,13 +2538,13 @@ function qCut(){ // Q5 → result: "?" over the cake, a knife cuts it, the visit
     qm.animate([{opacity:1,transform:'none'},{opacity:0,transform:'translateY(-40px) scale(.8)'}],{duration:350,fill:'forwards'});
     // 2. ver.261221: the visitor cuts it — drag the knife down the dashed line on the cake
     const X=1502,Y0=858,Y1=1300,TIP=[19,383];
-    const guide=document.createElementNS('http://www.w3.org/2000/svg','svg');guide.setAttribute('class','cutg');guide.setAttribute('viewBox','0 0 2360 1655');
-    guide.innerHTML=`<line class="dash" x1="${X}" y1="${Y0}" x2="${X}" y2="${Y1}"/><line class="slit" x1="${X}" y1="${Y0}" x2="${X}" y2="${Y0}"/><path class="arw" d="M${X} ${Y1-34}L${X} ${Y1}M${X-26} ${Y1-26}L${X} ${Y1}L${X+26} ${Y1-26}"/>`;
-    W.el.appendChild(guide);const slit=guide.querySelector('.slit');
+    const guide=document.createElementNS('http://www.w3.org/2000/svg','svg');guide.setAttribute('class','cutg');guide.setAttribute('viewBox','1452 838 100 482');
+    guide.innerHTML=`<line class="dash" x1="${X}" y1="${Y0}" x2="${X}" y2="${Y1}"/><path class="arw" d="M${X} ${Y1-34}L${X} ${Y1}M${X-26} ${Y1-26}L${X} ${Y1}L${X+26} ${Y1-26}"/>`;
+    const slit=document.createElement('div');slit.className='cutslit';W.el.append(guide,slit);
     const tipEl=document.createElement('div');tipEl.className='cuttip';tipEl.innerHTML='用手指<b>沿著虛線往下劃</b>，切開蛋糕！';W.el.appendChild(tipEl);
     const hand=document.createElement('div');hand.className='qhand cuthand';hand.innerHTML=HAND_SVG;W.el.appendChild(hand);
-    const kpos=(y,rot=0)=>`translate(${X-TIP[0]-WIN.win_knife[0]}px,${y-TIP[1]-WIN.win_knife[1]}px) rotate(${rot}deg)`;
-    knife.style.transformOrigin=`${TIP[0]}px ${TIP[1]}px`;
+    const kpos=(y,rot=0)=>`translate3d(${X-TIP[0]-WIN.win_knife[0]}px,${y-TIP[1]-WIN.win_knife[1]}px,0) rotate(${rot}deg)`;
+    knife.style.transformOrigin=`${TIP[0]}px ${TIP[1]}px`;knife.style.willChange='transform';W.cake.style.willChange='transform';W.cake.style.transformOrigin='50% 100%';
     await knife.animate([{opacity:0,transform:`translate(${X-TIP[0]-WIN.win_knife[0]+380}px,${Y0-TIP[1]-WIN.win_knife[1]-320}px) rotate(10deg)`},{opacity:1,transform:kpos(Y0-30)}],{duration:560,easing:'cubic-bezier(.3,1.2,.5,1)',fill:'forwards'}).finished;
     knife.getAnimations().forEach(x=>x.cancel());knife.style.opacity=1;knife.style.transform=kpos(Y0-30);
     guide.classList.add('on');tipEl.classList.add('on');hand.classList.add('on');
@@ -2552,15 +2553,18 @@ function qCut(){ // Q5 → result: "?" over the cake, a knife cuts it, the visit
       const crumb=(cy)=>{for(let i=0;i<3;i++){const d=document.createElement('div');d.className='crumb';d.style.background=i%2?'#f3d9a8':'#fff8ea';W.el.appendChild(d);
         const vx=(Math.random()-.3)*160,vy=-60-Math.random()*90;
         d.animate([{transform:`translate(${X}px,${cy}px) scale(1)`,opacity:1},{transform:`translate(${X+vx}px,${cy+vy}px) scale(.9)`,opacity:1,offset:.35},{transform:`translate(${X+vx*1.6}px,${cy+180}px) scale(.6)`,opacity:0}],{duration:700+Math.random()*300,easing:'ease-in',fill:'forwards'}).finished.then(()=>d.remove())}};
-      const set=(ny)=>{y=ny;knife.style.transform=kpos(y,(y-Y0)/(Y1-Y0)*-4);slit.setAttribute('y2',Math.max(Y0,y));
-        W.cake.style.transform=y>Y0?`scaleY(${1-.012*Math.sin(Math.PI*Math.min(1,(y-Y0)/(Y1-Y0)))})`:'';W.cake.style.transformOrigin='50% 100%';
+      const set=(ny)=>{y=ny;knife.style.transform=kpos(y,(y-Y0)/(Y1-Y0)*-4);slit.style.transform=`scaleY(${Math.max(0,(y-Y0)/(Y1-Y0))})`;
+        W.cake.style.transform=y>Y0?`scaleY(${1-.012*Math.sin(Math.PI*Math.min(1,(y-Y0)/(Y1-Y0)))})`:'';
         if(y>crumbAt+60){crumbAt=y;crumb(y)}};
-      let kn=null;
-      const down=e=>{if(st)return;st={y:e.clientY,y0:y,t:performance.now()};if(!kn)kn=SFX.knife();W.el.setPointerCapture&&W.el.setPointerCapture(e.pointerId);hand.classList.remove('on');tipEl.classList.add('dim')};
-      const move=e=>{if(!st)return;const py=y,ny=Math.max(Y0-30,Math.min(Y1,st.y0+(e.clientY-st.y)/stageK()));set(ny);
+      let kn=null,want=null,raf=0;
+      // the background rests while the knife is held, so every frame goes to the knife
+      const walk=on=>{W.el.classList.toggle('cutting',!on);W.el.querySelectorAll('.wk').forEach(d=>d.getAnimations().forEach(a=>on?a.play():a.pause()))};
+      const flush=()=>{raf=0;if(want!==null){const v=want;want=null;set(v)}};   // one drawing per frame, always at the newest finger position
+      const down=e=>{if(st)return;st={id:e.pointerId,y:e.clientY,y0:y,k:stageK(),t:performance.now()};walk(false);if(!kn)kn=SFX.knife();W.el.setPointerCapture&&W.el.setPointerCapture(e.pointerId);hand.classList.remove('on');tipEl.classList.add('dim')};
+      const move=e=>{if(!st||e.pointerId!==st.id)return;const py=want===null?y:want,ny=Math.max(Y0-30,Math.min(Y1,st.y0+(e.clientY-st.y)/st.k));want=ny;if(!raf)raf=requestAnimationFrame(flush);
         {const now=performance.now(),v=Math.abs(ny-py)/Math.max(8,now-st.t);st.t=now;kn&&kn.set(ny>Y0?Math.min(1,v*1.4):0)}
-        if(ny>=Y1-6){st=null;if(kn){kn.stop();kn=null}SFX.cutEnd();cleanup();res()}};
-      const up=()=>{if(kn){kn.stop();kn=null}if(!st)return;st=null;
+        if(ny>=Y1-6){st=null;cancelAnimationFrame(raf);flush();if(kn){kn.stop();kn=null}SFX.cutEnd();cleanup();res()}};
+      const up=e=>{if(st&&e.pointerId!==st.id)return;if(kn){kn.stop();kn=null}if(!st)return;st=null;cancelAnimationFrame(raf);flush();walk(true);
         // not all the way: the knife slides back up for another go
         const from=y,t0=performance.now();const back=t=>{const p=Math.min(1,(t-t0)/320),e=1-Math.pow(1-p,3);set(from+(Y0-30-from)*e);if(p<1&&!st)requestAnimationFrame(back);else if(p>=1){crumbAt=Y0;hand.classList.add('on');tipEl.classList.remove('dim')}};requestAnimationFrame(back)};
       const cleanup=()=>{W.el.removeEventListener('pointerdown',down);W.el.removeEventListener('pointermove',move);W.el.removeEventListener('pointerup',up);W.el.removeEventListener('pointercancel',up)};
@@ -2570,12 +2574,13 @@ function qCut(){ // Q5 → result: "?" over the cake, a knife cuts it, the visit
     await nwait(120);
     W.cake.style.transform='';W.cake.style.opacity=0;cut.style.opacity=1;
     knife.animate([{opacity:1,transform:knife.style.transform},{opacity:0,transform:`translate(${X-TIP[0]-WIN.win_knife[0]+380}px,${Y1-TIP[1]-WIN.win_knife[1]-420}px) rotate(8deg)`}],{duration:600,easing:'ease-in',fill:'forwards'});
-    setTimeout(()=>{guide.remove();tipEl.remove()},400);
+    slit.style.transition='opacity .2s';slit.style.opacity=0;setTimeout(()=>{guide.remove();slit.remove();tipEl.remove()},400);
     // 3. the slice separates and slides out to the right (it lives in a layer above every screen from now on)
     const k1=0.765,sw=664/.8*k1,shh=684/.8*k1;
     slice.className='';slice.style.cssText=`position:absolute;left:0;top:0;width:${sw}px;height:${shh}px;transform-origin:0 0`;fly.appendChild(slice);QL.appendChild(fly);
     const at=(x,y,k=1)=>`translate(${x}px,${y}px) scale(${k})`;
     await slice.animate([{opacity:0,transform:at(1300,650)},{opacity:1,transform:at(1360,630),offset:.3},{opacity:1,transform:at(1479,656)}],{duration:620,easing:'cubic-bezier(.2,.8,.2,1)',fill:'forwards'}).finished;
+    W.el.classList.remove('cutting');W.el.querySelectorAll('.wk').forEach(d=>d.getAnimations().forEach(a=>a.play()));
     await nwait(260);
     // 4. it lifts off and floats on one smooth curve to the middle of the screen
     W.el.animate([{opacity:1},{opacity:.28}],{duration:700,easing:'ease-out',fill:'forwards'});
@@ -2978,6 +2983,7 @@ function addWalkers(el,glass){
   const COLS=['#7d4a55','#8b5a4c','#6d4a63','#93665a','#7a5260','#84604f'];
   let seen=false;
   const spawn=()=>{if(!alive)return;if(!el.isConnected){if(!seen){setTimeout(spawn,80);return}alive=false;return}seen=true;
+    if(el.classList.contains('cutting')){setTimeout(spawn,250);return}
     const f=WK_FIG[n%3===2?2:Math.floor(Math.random()*2)],dir=n%2?1:-1,depth=Math.random(),k=.56+depth*.24,dur=5200+(1-depth)*2600;
     const d=document.createElement('div');d.className='wk';d.innerHTML=walkerSVG(f,COLS[n%COLS.length]);n++;
     const L0=glass?290:340,R0=glass?2070:2020;
@@ -3112,7 +3118,7 @@ function openQuiz(){ // back to the shop door for the next visitor
   setMusic('main',1800,true);quizDone=false;qAns=[];qBusy=false;QL.getAnimations().forEach(a=>a.cancel());QL.style.opacity=1;QL.hidden=false;qDoor();
 }
 // every picture of the site, in the order the visitor meets it
-const PICS={"quiz":["n/sh_cab.webp","n/sh_ctr_full.webp","n/sh_ctr_half.webp","n/sh_dark.webp","n/sh_dlg.webp","n/sh_lit.webp","n/sh_wall.webp","n/ck2_1.webp","n/ck2_2.webp","n/ck2_3.webp","n/ck2_4.webp","n/ck2_5.webp","n/bgQ1.webp","n/q1_arrow.webp","n/q1_card_A.webp","n/q1_card_B.webp","n/q1_card_C.webp","n/q1_card_D.webp","n/q1_card_E.webp","n/pill1.webp","n/pill2.webp","n/pill3.webp","n/pill4.webp","n/pill5.webp","n/bgQ2.webp","n/q2_boom.webp","n/q2_box.webp","n/q2_flat.webp","n/q2_s_A.webp","n/q2_s_B.webp","n/q2_s_C.webp","n/q2_s_D.webp","n/q2_s_E.webp","n/q2_say.webp","n/q2_u_A.webp","n/q2_u_B.webp","n/q2_u_C.webp","n/q2_u_D.webp","n/q2_u_E.webp","n/q3_ing_A.webp","n/q3_ing_B.webp","n/q3_ing_C.webp","n/q3_ing_D.webp","n/q3_ing_E.webp","n/q3_s_A.webp","n/q3_s_B.webp","n/q3_s_C.webp","n/q3_s_D.webp","n/q3_s_E.webp","n/q3_u_A.webp","n/q3_u_B.webp","n/q3_u_C.webp","n/q3_u_D.webp","n/q3_u_E.webp","n/q3b_A.webp","n/q3b_B.webp","n/q3b_C.webp","n/q3b_D.webp","n/q3b_E.webp","n/q3bowl.webp","n/q3stick.webp","n/q3top_bowl.webp","n/q3top_cream.webp","n/q3top_peak.webp","n/q3top_swirl.webp","n/q4_A.webp","n/q4_B.webp","n/q4_C.webp","n/q4_D.webp","n/q4_E.webp","n/q4_cake.webp","n/q4_fall.webp","n/win_bg.webp","n/win_bgd.webp","n/win_cake.webp","n/win_cut.webp","n/win_knife.webp","n/win_q.webp","n/win_stand.webp","n/sp_bg.webp","n/sp_btn.webp","n/sp_frame.webp","n/sp_star_C.webp","n/sp_star_H.webp","n/sp_star_M.webp","n/sp_star_P.webp","n/sp_star_R.webp","n/sp_white.webp","n/q5_card_A.webp","n/q5_card_B.webp","n/q5_card_C.webp","n/q5_card_D.webp","n/q5_card_E.webp","n/q5_s_A.webp","n/q5_s_B.webp","n/q5_s_C.webp","n/q5_s_D.webp","n/q5_s_E.webp","n/q5_u_A.webp","n/q5_u_B.webp","n/q5_u_C.webp","n/q5_u_D.webp","n/q5_u_E.webp","n/q5cake.webp","n/q5t_A.webp","n/q5t_B.webp","n/q5t_C.webp","n/q5t_D.webp","n/q5t_E.webp","n/say_avatar.webp","n/say_bubble.webp","n/say_bubble_w.webp","q5_q.webp","q5_lit.webp"],"late":["q/n/cs_bg.webp","q/n/cs_card_b.webp","q/n/cs_card_br.webp","q/n/cs_card_g.webp","q/n/cs_card_p.webp","q/n/cs_card_y.webp","q/n/cs_glass.webp","q/n/cs_in_b.webp","q/n/cs_in_br.webp","q/n/cs_in_g.webp","q/n/cs_in_p.webp","q/n/cs_in_y.webp","q/n/plate_C.webp","q/n/plate_H.webp","q/n/plate_M.webp","q/n/plate_P.webp","q/n/plate_R.webp","q/n/slice_C.webp","q/n/slice_H.webp","q/n/slice_M.webp","q/n/slice_P.webp","q/n/slice_R.webp","q/n/sv_bg.webp","q/n/sv_dlg.webp","q/n/sv_plate.webp","q/res/bg0_C.webp","q/res/bg0_H.webp","q/res/bg0_M.webp","q/res/bg0_P.webp","q/res/bg0_R.webp","q/res/btn_C.webp","q/res/btn_H.webp","q/res/btn_M.webp","q/res/btn_P.webp","q/res/btn_R.webp","q/res/cake_C.webp","q/res/cake_H.webp","q/res/cake_M.webp","q/res/cake_P.webp","q/res/cake_R.webp","q/res/rib_C.webp","q/res/rib_H.webp","q/res/rib_M.webp","q/res/rib_P.webp","q/res/rib_R.webp","a/peek_face_1.webp","a/peek_face_2.webp","a/peek_face_3.webp","a/peek_hand_1.webp","a/peek_hand_2.webp","a/peek_hand_3.webp","a/shelf_bg.jpg","a/shelf_btn.webp","a/star_C.webp","a/star_H.webp","a/star_M.webp","a/star_P.webp","a/star_R.webp","a/starx_C.webp","a/starx_H.webp","a/starx_M.webp","a/starx_P.webp","a/starx_R.webp","a/rv/bg1.jpg","a/rv/bg2.jpg","a/rv/bg3.jpg","a/rv/bg4.jpg","a/rv/bg5.jpg","a/rv/bg6.jpg","a/rv/bg8.jpg","a/rv/bg8_tint.webp","a/rv/bub_bow.webp","a/rv/bub_cookie.webp","a/rv/bub_flower.webp","a/rv/bub_fruit.webp","a/rv/bub_gem.webp","a/rv/bub_special.webp","a/rv/c8_bow.webp","a/rv/c8_cookie.webp","a/rv/c8_flower.webp","a/rv/c8_fruit.webp","a/rv/c8_gem.webp","a/rv/c8_special.webp","a/rv/next.webp"]};
+const PICS={"quiz":["n/sh_cab.webp","n/sv_bgdim.webp","n/sh_ctr_full.webp","n/sh_ctr_half.webp","n/sh_dark.webp","n/sh_dlg.webp","n/sh_lit.webp","n/sh_wall.webp","n/ck2_1.webp","n/ck2_2.webp","n/ck2_3.webp","n/ck2_4.webp","n/ck2_5.webp","n/bgQ1.webp","n/q1_arrow.webp","n/q1_card_A.webp","n/q1_card_B.webp","n/q1_card_C.webp","n/q1_card_D.webp","n/q1_card_E.webp","n/pill1.webp","n/pill2.webp","n/pill3.webp","n/pill4.webp","n/pill5.webp","n/bgQ2.webp","n/q2_boom.webp","n/q2_box.webp","n/q2_flat.webp","n/q2_s_A.webp","n/q2_s_B.webp","n/q2_s_C.webp","n/q2_s_D.webp","n/q2_s_E.webp","n/q2_say.webp","n/q2_u_A.webp","n/q2_u_B.webp","n/q2_u_C.webp","n/q2_u_D.webp","n/q2_u_E.webp","n/q3_ing_A.webp","n/q3_ing_B.webp","n/q3_ing_C.webp","n/q3_ing_D.webp","n/q3_ing_E.webp","n/q3_s_A.webp","n/q3_s_B.webp","n/q3_s_C.webp","n/q3_s_D.webp","n/q3_s_E.webp","n/q3_u_A.webp","n/q3_u_B.webp","n/q3_u_C.webp","n/q3_u_D.webp","n/q3_u_E.webp","n/q3b_A.webp","n/q3b_B.webp","n/q3b_C.webp","n/q3b_D.webp","n/q3b_E.webp","n/q3bowl.webp","n/q3stick.webp","n/q3top_bowl.webp","n/q3top_cream.webp","n/q3top_peak.webp","n/q3top_swirl.webp","n/q4_A.webp","n/q4_B.webp","n/q4_C.webp","n/q4_D.webp","n/q4_E.webp","n/q4_cake.webp","n/q4_fall.webp","n/win_bg.webp","n/win_bgd.webp","n/win_cake.webp","n/win_cut.webp","n/win_knife.webp","n/win_q.webp","n/win_stand.webp","n/sp_bg.webp","n/sp_btn.webp","n/sp_frame.webp","n/sp_star_C.webp","n/sp_star_H.webp","n/sp_star_M.webp","n/sp_star_P.webp","n/sp_star_R.webp","n/sp_white.webp","n/q5_card_A.webp","n/q5_card_B.webp","n/q5_card_C.webp","n/q5_card_D.webp","n/q5_card_E.webp","n/q5_s_A.webp","n/q5_s_B.webp","n/q5_s_C.webp","n/q5_s_D.webp","n/q5_s_E.webp","n/q5_u_A.webp","n/q5_u_B.webp","n/q5_u_C.webp","n/q5_u_D.webp","n/q5_u_E.webp","n/q5cake.webp","n/q5t_A.webp","n/q5t_B.webp","n/q5t_C.webp","n/q5t_D.webp","n/q5t_E.webp","n/say_avatar.webp","n/say_bubble.webp","n/say_bubble_w.webp","q5_q.webp","q5_lit.webp"],"late":["q/n/cs_bg.webp","q/n/cs_card_b.webp","q/n/cs_card_br.webp","q/n/cs_card_g.webp","q/n/cs_card_p.webp","q/n/cs_card_y.webp","q/n/cs_glass.webp","q/n/cs_in_b.webp","q/n/cs_in_br.webp","q/n/cs_in_g.webp","q/n/cs_in_p.webp","q/n/cs_in_y.webp","q/n/plate_C.webp","q/n/plate_H.webp","q/n/plate_M.webp","q/n/plate_P.webp","q/n/plate_R.webp","q/n/slice_C.webp","q/n/slice_H.webp","q/n/slice_M.webp","q/n/slice_P.webp","q/n/slice_R.webp","q/n/sv_bg.webp","q/n/sv_dlg.webp","q/n/sv_plate.webp","q/res/bg0_C.webp","q/res/bg0_H.webp","q/res/bg0_M.webp","q/res/bg0_P.webp","q/res/bg0_R.webp","q/res/btn_C.webp","q/res/btn_H.webp","q/res/btn_M.webp","q/res/btn_P.webp","q/res/btn_R.webp","q/res/cake_C.webp","q/res/cake_H.webp","q/res/cake_M.webp","q/res/cake_P.webp","q/res/cake_R.webp","q/res/rib_C.webp","q/res/rib_H.webp","q/res/rib_M.webp","q/res/rib_P.webp","q/res/rib_R.webp","a/peek_face_1.webp","a/peek_face_2.webp","a/peek_face_3.webp","a/peek_hand_1.webp","a/peek_hand_2.webp","a/peek_hand_3.webp","a/shelf_bg.jpg","a/shelf_btn.webp","a/star_C.webp","a/star_H.webp","a/star_M.webp","a/star_P.webp","a/star_R.webp","a/starx_C.webp","a/starx_H.webp","a/starx_M.webp","a/starx_P.webp","a/starx_R.webp","a/rv/bg1.jpg","a/rv/bg2.jpg","a/rv/bg3.jpg","a/rv/bg4.jpg","a/rv/bg5.jpg","a/rv/bg6.jpg","a/rv/bg8.jpg","a/rv/bg8_tint.webp","a/rv/bub_bow.webp","a/rv/bub_cookie.webp","a/rv/bub_flower.webp","a/rv/bub_fruit.webp","a/rv/bub_gem.webp","a/rv/bub_special.webp","a/rv/c8_bow.webp","a/rv/c8_cookie.webp","a/rv/c8_flower.webp","a/rv/c8_fruit.webp","a/rv/c8_gem.webp","a/rv/c8_special.webp","a/rv/next.webp"]};
 PIC.scan();if(CAKE_ONLY||RECEIPT)QL.hidden=true;else openQuiz();
 /* ---------- boot ---------- */
 const PRE=['finger.webp','mq_0.webp','mq_1.webp','mq_2.webp','mq_3.webp','mq_4.webp','bg2.jpg','storefront_bg.jpg','drip_src.webp','dlg_r.webp','dlg_p.webp','dlg_g.webp','dlg_y.webp','dlg_t.webp','face_0.webp','face_1.webp','face_2.webp',...[0,1,2,3,4,5].map(i=>`cakem_${i}.webp`),...Object.keys(SPMETA).map(k=>k+'.webp')];
