@@ -1,8 +1,19 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><title>櫥窗裡的你</title>
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><title>櫥窗裡的你</title><script>
+// scanned with a phone (#r=…): start downloading the small lettering and the pictures of this cake at once, while the rest of the page is still arriving
+if(/^#r=/.test(location.hash)){document.documentElement.classList.add('rcp');(function(){
+  var get=function(f){return fetch('a/m/'+f).then(function(r){if(!r.ok)throw 0;return r.arrayBuffer()}).catch(function(){return null})};
+  window.EARLY={R:get('R.woff2'),B:get('B.woff2')};
+  var pre=function(k){var l=document.createElement('link');l.rel='preload';l.as='image';l.href='a/m/'+k+'.webp';document.head.appendChild(l)};
+  ['fruit','cookie','gem','flower','bow','special'].forEach(function(k){pre('c8_'+k)});
+  try{var c=decodeURIComponent(location.hash.slice(3)),b=Uint8Array.from(atob(c.slice(1).replace(/-/g,'+').replace(/_/g,'/')),function(x){return x.charCodeAt(0)});
+    if(c[0]==='z')new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).json().then(function(d){var o={},s=d.s||{};
+      (s.items||[]).forEach(function(i){o[i.src]=1});(s.pipes||[]).forEach(function(i){o['bead_'+i.id]=1});Object.values(s.cream||{}).forEach(function(r){Object.values(r).forEach(function(i){if(i!=null)o['bead_'+i]=1})});
+      if(s.drizzle)o.drip_src=1;if(Object.values(s.fingers||{}).some(Boolean))o.finger=1;Object.keys(o).forEach(pre)}).catch(function(){})}catch(e){}
+})()}</script>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&display=swap">
+<script>if(!/^#r=/.test(location.hash))document.write('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&display=swap">')</script>
+
+
 <style>
 /* 源泉圓體月 R/B and 源雲明體 SB (SIL OFL, ButTaiwan), subset to the characters this page uses */
 @font-face{font-family:"GenSenRounded2 TW";src:url("a/gensen-R.woff") format("woff");font-weight:400;font-display:block}
@@ -684,7 +695,7 @@ button:focus-visible{outline:4px solid var(--navy);outline-offset:4px;border-rad
 #shelf .card{top:150px;transform-origin:50% 0}
 #shelf.typing .card{transform:translateY(var(--kb,0px)) scale(.9)}#shelf.typing:not(.step2) #shToName{transform:translateY(var(--kb,0px))}
 #rvHome .tbar{display:none}
-.rcp #vp{visibility:hidden!important}.rcp #vp *{visibility:hidden!important}
+.rcp #vp{display:none!important}
 #mobW{position:fixed;inset:0;z-index:998;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;background:#f4f3f1;color:#AA1F25;font:700 19px "PingFang TC",sans-serif;text-align:center;line-height:1.7;padding:0 30px;pointer-events:auto}
 #mobW i{display:block;width:190px;height:8px;border-radius:4px;background:#e3dedb;overflow:hidden}#mobW i b{display:block;height:100%;width:4%;border-radius:4px;background:#AA1F25;transition:width .3s}
 #mobW button{display:none;font:700 17px "PingFang TC",sans-serif;color:#fff;background:#AA1F25;border:0;border-radius:24px;padding:11px 34px}#mobW.again button{display:block}#mobW.bad i{display:none}
@@ -693,6 +704,7 @@ button:focus-visible{outline:4px solid var(--navy);outline-offset:4px;border-rad
 #mobR .mbar{position:fixed;left:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 0 calc(14px + env(safe-area-inset-bottom));background:linear-gradient(rgba(244,243,241,0),rgba(244,243,241,.95) 40%)}
 #mobR .mbar button{font:700 17px "GenSenRounded2 TW",sans-serif;color:#fff;background:#AA1F25;border:0;border-radius:24px;padding:11px 34px;box-shadow:0 6px 16px rgba(120,20,20,.25);pointer-events:auto}
 #mobR .mbar span{font:400 12px "GenSenRounded2 TW",sans-serif;color:#777}
+.rcp #mobR .mbar button,.rcp #mobR .mbar span{font-family:"GenSen Phone","PingFang TC",sans-serif}
 </style></head><body>
 
 <div id="vp"><div id="stage">
@@ -819,7 +831,7 @@ button:focus-visible{outline:4px solid var(--navy);outline-offset:4px;border-rad
   <div id="loader">櫥窗裡的你 準備中…</div>
 </div></div>
 
-<script src="a/qrcode.js"></script>
+<script defer src="a/qrcode.js"></script>
 <script>
 /* ---------- data ---------- */
 const META = {"cake": [{"id": "cake_0", "name": "紅", "w": 688, "h": 544}, {"id": "cake_1", "name": "橘", "w": 688, "h": 544}, {"id": "cake_2", "name": "黃", "w": 689, "h": 544}, {"id": "cake_3", "name": "綠", "w": 689, "h": 544}, {"id": "cake_4", "name": "藍", "w": 689, "h": 544}, {"id": "cake_5", "name": "紫", "w": 689, "h": 544}], "drizzle": [{"id": "drizzle_0", "name": "紅", "w": 635, "h": 381}, {"id": "drizzle_1", "name": "橘", "w": 634, "h": 381}, {"id": "drizzle_2", "name": "黃", "w": 635, "h": 381}, {"id": "drizzle_3", "name": "綠", "w": 635, "h": 381}, {"id": "drizzle_4", "name": "藍", "w": 635, "h": 381}, {"id": "drizzle_5", "name": "咖啡", "w": 635, "h": 381}], "fruit": [{"id": "fruit_0", "name": "草莓", "w": 710, "h": 530, "place": "slice_0", "pw": 431, "ph": 350}, {"id": "fruit_1", "name": "櫻桃", "w": 549, "h": 520, "place": "fruit_1", "pw": 549, "ph": 520}, {"id": "fruit_2", "name": "柑橘", "w": 757, "h": 517, "place": "slice_2", "pw": 407, "ph": 312}, {"id": "fruit_3", "name": "芒果", "w": 670, "h": 471, "place": "slice_3", "pw": 367, "ph": 279}, {"id": "fruit_4", "name": "鳳梨", "w": 744, "h": 679, "place": "slice_4", "pw": 350, "ph": 307}, {"id": "fruit_5", "name": "檸檬", "w": 761, "h": 498, "place": "slice_5", "pw": 429, "ph": 331}, {"id": "fruit_6", "name": "奇異果", "w": 725, "h": 453, "place": "slice_6", "pw": 410, "ph": 381}, {"id": "fruit_7", "name": "藍莓", "w": 655, "h": 502, "place": "fruit_7", "pw": 655, "ph": 502}, {"id": "fruit_8", "name": "葡萄", "w": 534, "h": 536, "place": "fruit_8", "pw": 534, "ph": 536}], "gem": [{"id": "gem_0", "name": "6", "w": 428, "h": 607}, {"id": "gem_1", "name": "7", "w": 520, "h": 519}, {"id": "gem_2", "name": "3", "w": 576, "h": 528}, {"id": "gem_3", "name": "5", "w": 439, "h": 619}, {"id": "gem_4", "name": "2", "w": 436, "h": 535}, {"id": "gem_5", "name": "9", "w": 577, "h": 574}, {"id": "gem_6", "name": "1", "w": 535, "h": 448}, {"id": "gem_7", "name": "8", "w": 437, "h": 648}, {"id": "gem_8", "name": "4", "w": 514, "h": 522}], "flower": [{"id": "flower_0", "name": "1", "w": 609, "h": 517}, {"id": "flower_1", "name": "2", "w": 594, "h": 505}, {"id": "flower_2", "name": "3", "w": 613, "h": 680}, {"id": "flower_3", "name": "4", "w": 613, "h": 680}, {"id": "flower_4", "name": "5", "w": 586, "h": 601}, {"id": "flower_5", "name": "6", "w": 607, "h": 624}], "bow": [{"id": "bow_0", "name": "1", "w": 478, "h": 684}, {"id": "bow_1", "name": "2", "w": 478, "h": 684}, {"id": "bow_2", "name": "3", "w": 478, "h": 683}, {"id": "bow_3", "name": "4", "w": 477, "h": 683}, {"id": "bow_4", "name": "5", "w": 478, "h": 684}, {"id": "bow_5", "name": "6", "w": 478, "h": 683}], "cookie": [{"id": "cookie_0", "name": "1", "w": 653, "h": 456}, {"id": "cookie_1", "name": "2", "w": 541, "h": 575, "pieces": [["piece_1_0", 348, 343]]}, {"id": "cookie_2", "name": "3", "w": 636, "h": 468, "pieces": [["piece_2_0", 303, 239], ["piece_2_1", 304, 240], ["piece_2_2", 304, 242]]}, {"id": "cookie_3", "name": "4", "w": 665, "h": 312, "pieces": [["piece_3_0", 476, 237], ["piece_3_1", 476, 237]]}, {"id": "cookie_4", "name": "5", "w": 440, "h": 371, "pieces": [["piece_4_0", 127, 129], ["piece_4_1", 150, 125], ["piece_4_2", 130, 123], ["piece_4_3", 122, 136], ["piece_4_4", 138, 139], ["piece_4_5", 120, 137], ["piece_4_6", 130, 136], ["piece_4_7", 138, 137]]}, {"id": "cookie_5", "name": "6", "w": 545, "h": 304, "pieces": [["piece_5_0", 195, 270], ["piece_5_1", 194, 268], ["piece_5_2", 195, 270]]}, {"id": "cookie_6", "name": "7", "w": 536, "h": 503, "pieces": [["piece_6_0", 285, 296], ["piece_6_1", 450, 296]]}, {"id": "cookie_7", "name": "8", "w": 474, "h": 435, "pieces": [["piece_7_0", 267, 232], ["piece_7_1", 255, 245], ["piece_7_2", 255, 245]]}, {"id": "cookie_8", "name": "9", "w": 475, "h": 436, "pieces": [["piece_8_0", 215, 213], ["piece_8_1", 208, 207], ["piece_8_2", 210, 219]]}, {"id": "cookie_9", "name": "10", "w": 516, "h": 300, "pieces": [["piece_9_0", 218, 186], ["piece_9_1", 216, 129], ["piece_9_2", 216, 129]]}, {"id": "cookie_10", "name": "11", "w": 483, "h": 454, "pieces": [["piece_10_0", 146, 146], ["piece_10_1", 147, 147], ["piece_10_2", 147, 147], ["piece_10_3", 146, 147], ["piece_10_4", 147, 147], ["piece_10_5", 146, 147]]}], "cream": [{"id": "cream_0", "name": "1", "w": 688, "h": 494}, {"id": "cream_1", "name": "2", "w": 683, "h": 495}, {"id": "cream_2", "name": "3", "w": 684, "h": 500}, {"id": "cream_3", "name": "4", "w": 663, "h": 482}, {"id": "cream_4", "name": "5", "w": 716, "h": 489}, {"id": "cream_5", "name": "6", "w": 676, "h": 474}, {"id": "cream_6", "name": "7", "w": 698, "h": 489}, {"id": "cream_7", "name": "8", "w": 709, "h": 496}], "bead": [[365, 388], [346, 402], [372, 346], [367, 338], [412, 363], [361, 393], [369, 364], [389, 363], [381, 405], [381, 405], [380, 405], [381, 405], [381, 405]]};
@@ -882,8 +894,7 @@ const css=(h,s,l)=>`hsl(${norm(h).toFixed(1)} ${clamp(s,0,100).toFixed(1)}% ${cl
 const toHex=rgb=>'#'+rgb.map(v=>v.toString(16).padStart(2,'0')).join('');
 
 // a receipt link (scanned with a phone) shows only the finished picture, never the iPad screens behind it
-if(/^#r=/.test(location.hash))document.documentElement.classList.add('rcp');
-else document.querySelectorAll('img[data-s]').forEach(i=>{i.src=i.dataset.s});
+if(!/^#r=/.test(location.hash))document.querySelectorAll('img[data-s]').forEach(i=>{i.src=i.dataset.s});
 /* ---------- stage fit ---------- */
 /* ---------- pictures: every file is downloaded through one queue ----------
    a few at a time, what the current screen needs goes first, anything that fails or hangs is asked for again.
@@ -894,7 +905,9 @@ const PIC=(()=>{const got={},job={},line=[];let run=0,front=0,late=null;const MA
     const t=setTimeout(()=>{end(null);im.src=''},ms);im.onload=()=>end(im);im.onerror=()=>end(null);im.src=u});
   async function fetchPic(u){
     for(let k=0;k<8;k++){
-      const im=await once(k<2?u:u+'?t='+k,[15000,20000,30000][k]||45000);
+      // phones first ask for the small copy in a/m/ (drawn at the same size on the phone picture), then for the full one
+      const small=k<2&&/^#r=/.test(location.hash)&&/^a\/(?:rv\/)?([^\/]+\.webp)$/.exec(u);
+      const im=await once(small?'a/m/'+small[1]:k<2?u:u+'?t='+k,[15000,20000,30000][k]||45000);
       if(im){got[u]=im;const m=/^a\/([^\/]+)$/.exec(u);if(m){IMG[m[1].replace(/\.webp$/,'')]=im;if(m[1]==='drip_src.webp'){dripSrc=im;late&&late()}}return im}
       await rest(Math.min(6000,300*2**k)+Math.random()*200)}
     delete job[u];return null}
@@ -2077,7 +2090,7 @@ const TYPES={
   H:{accent:'#714c2c',type:'和諧型',name:'巧克力',color:'#714c2c',tags:['習慣顧全','消音自己','真誠共好','溫暖可靠'],
      desc:'站在材料區時你多半會拿起大家最熟悉、最不會踩雷的經典風味。比起讓自己的蛋糕成為櫥窗裡最搶眼的焦點，你更在乎這份心意端出去時，身邊的人吃得開不開心。你做選擇的出發點往往不是「我想要什麼」，而是「大家需要什麼」。'},
 };
-const F='"GenSenRounded2 TW","PingFang TC",sans-serif';
+const F=(/^#r=/.test(location.hash)?'"GenSen Phone",':'')+'"GenSenRounded2 TW","PingFang TC",sans-serif';
 // never wait forever for a picture (a stalled download on a phone used to freeze the receipt on the loading screen)
 
 function loadImg(src){if(/^(a|q)\//.test(src))return within(PIC.need(src),20000,null);return within(new Promise(r=>{const im=new Image();im.onload=()=>r(im);im.onerror=()=>r(null);im.src=src}),8000,null)}
@@ -2131,7 +2144,7 @@ function nums(x,parts,cx,base,d,u,color){ // digits + units centred on cx
 let rcvBlob=null,rcvReady=null,shareURL='',RCX=null;
 function buildReceipt(){return rcvReady=(async()=>{
   const R=REC,T=TYPES[R.T]||TYPES.R;
-  try{await within(Promise.all(['400','700'].map(w=>document.fonts.load(`${w} 40px "GenSenRounded2 TW"`,'你'))),RECEIPT?2000:4000)}catch(e){}
+  if(!RECEIPT)try{await within(Promise.all(['400','700'].map(w=>document.fonts.load(`${w} 40px "GenSenRounded2 TW"`,'你'))),4000)}catch(e){}
   const CIRC={fruit:'fruit',cookie:'cookie',gem:'gem',flower:'flower',bow:'bow',special:'special'};
   const spSrc=(SPECIAL[R.T]||SPECIAL.R).map(sp=>typeof sp==='string'?sp:sp.caramel?'sp_caramel':'bead_'+sp.cream);
   const [bg,tint,cake,...rest]=await Promise.all([RECEIPT?null:loadImg('a/rv/bg8.jpg'),RECEIPT?null:loadImg('a/rv/bg8_tint.webp'),cakeCanvas(),...DEC.map(k=>loadImg(`a/rv/c8_${CIRC[k]}.webp`)),...spSrc.map(s=>loadImg(`a/${s}.webp`))]);
@@ -2374,8 +2387,10 @@ async function openReceipt(){
   (SPECIAL[REC.T]||SPECIAL.R).forEach(sp=>need.add(`a/${typeof sp==='string'?sp:sp.caramel?'sp_caramel':'bead_'+sp.cream}.webp`));
   ['fruit','cookie','gem','flower','bow','special'].forEach(k=>need.add(`a/rv/c8_${k}.webp`));
   const slow=setTimeout(()=>say('網路比較慢，請再等一下'),25000);
-  const face=async(f,w)=>{for(let k=0;k<6;k++){try{const r=await fetch('a/'+f);if(!r.ok)throw 0;const F0=new FontFace('GenSenRounded2 TW',await r.arrayBuffer(),{weight:w});await F0.load();document.fonts.add(F0);return true}catch(e){await nwait(400*2**k)}}return true};   // without it the phone's own font is used
-  const jobs=[face('gensen-R.woff','400'),face('gensen-B.woff','700'),...[...need].map(PIC.need)];let n=0;
+  // small lettering files with just the characters of this picture; the full ones are the spare
+  const face=async(k,f,w)=>{for(let t=0;t<6;t++){try{let b=t?null:await (window.EARLY||{})[k];if(!b){const r=await fetch(t<2?`a/m/${k}.woff2`:'a/'+f);if(!r.ok)throw 0;b=await r.arrayBuffer()}
+    const F0=new FontFace('GenSen Phone',b,{weight:w});await F0.load();document.fonts.add(F0);return true}catch(e){await nwait(200*2**t)}}return true};   // without it the phone's own font is used
+  const jobs=[face('R','gensen-R.woff','400'),face('B','gensen-B.woff','700'),...[...need].map(PIC.need)];let n=0;
   const got=await Promise.all(jobs.map(j=>j.then(v=>{n++;W.querySelector('b').style.width=(4+96*n/jobs.length)+'%';return v})));
   clearTimeout(slow);if(got.some(v=>!v)){say('圖片沒有下載完，請再試一次','bad');return false}
   try{buildReceipt();if(await showPhoneReceipt()){W.remove();return true}}catch(e){console.warn('receipt',e)}
