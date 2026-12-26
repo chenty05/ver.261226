@@ -2495,7 +2495,7 @@ function qOpenScene(){
 /* ---------- the shop window (between Q4 and Q5, and again before the result) ---------- */
 const WIN={"win_stand":[636,1074,1129,747],"win_cake":[807,723,790,618],"win_q":[993,742,419,545],"win_knife":[1191,427,850,417],"win_cut":[807,725,711,616]};
 // where the slice and its plate sit inside q/res/cake_X.webp (930×1200), at .70 / .68 of the source pictures
-const SL={R:[136,114],H:[141,86],P:[133,102],M:[155,117],C:[162,87]},PL={R:[36,447],H:[29,424],P:[32,450],M:[39,452],C:[47,447]};
+const SL={R:[136,114],H:[141,86],P:[133,102],M:[155,117],C:[162,87]},PL={R:[41,452,745,584],H:[44,440,780,609],P:[20,438,794,613],M:[43.5,457,745,584],C:[37.5,438.5,782,608]};   // plate x, y, w, h inside the final cake picture (fitted so nothing moves when it takes over)
 function winScene(dim){
   const el=document.createElement('div');el.className='qscr';
   // ver.261222: the same shop window as the 上架 preview (dim first, then the lights come on)
@@ -2595,13 +2595,16 @@ function qCut(){ // Q5 → result: "?" over the cake, a knife cuts it, the visit
     R.el.style.transform='';R.el.getAnimations().forEach(a=>a.cancel());W.el.remove();qCur=R.el;
     // 6. the plate appears and the slice is set down on it
     const ck=R.ck,cx=parseFloat(ck.style.left),cy=parseFloat(ck.style.top),f=.62;
-    const pw=1111*.68*f,ph=870*.68*f,px=cx+PL[best][0]*f,py=cy+PL[best][1]*f;
+    const pw=PL[best][2]*f,ph=PL[best][3]*f,px=cx+PL[best][0]*f,py=cy+PL[best][1]*f;
     plate.className='';plate.style.cssText=`position:absolute;left:${px}px;top:${py}px;width:${pw}px;height:${ph}px;transform-origin:50% 60%`;fly.insertBefore(plate,slice);
     await plate.animate([{opacity:0,transform:'translateY(40px) scale(.85)'},{opacity:1,transform:'none'}],{duration:450,easing:'cubic-bezier(.3,1.4,.5,1)',fill:'forwards'}).finished;
     const k2=.70*f/k1,fx=cx+SL[best][0]*f,fy=cy+SL[best][1]*f;
     await slice.animate([{transform:at(1180-sw/2,828-shh/2)},{transform:at(fx,fy-60,k2),offset:.75},{transform:at(fx,fy,k2)}],{duration:700,easing:'ease-in-out',fill:'forwards'}).finished;
     // 7. hand over to the real result picture and bring in the cards
-    await ck.animate([{opacity:0},{opacity:1}],{duration:300,fill:'forwards'}).finished;
+    // (it fades in on top of the moving pieces, so the little card is in front of the plate from the start)
+    const top=ck.cloneNode();top.style.opacity=0;fly.appendChild(top);await within(top.decode().catch(()=>{}),1500).catch(()=>{});
+    await top.animate([{opacity:0},{opacity:1}],{duration:360,easing:'ease-out',fill:'forwards'}).finished;
+    await ck.animate([{opacity:1},{opacity:1}],{duration:60,fill:'forwards'}).finished;
     fly.remove();R.go();qBusy=false;
   });
 }
