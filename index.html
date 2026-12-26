@@ -684,6 +684,10 @@ button:focus-visible{outline:4px solid var(--navy);outline-offset:4px;border-rad
 #shelf .card{top:150px;transform-origin:50% 0}
 #shelf.typing .card{transform:translateY(var(--kb,0px)) scale(.9)}#shelf.typing:not(.step2) #shToName{transform:translateY(var(--kb,0px))}
 #rvHome .tbar{display:none}
+.rcp #vp{visibility:hidden!important}.rcp #vp *{visibility:hidden!important}
+#mobW{position:fixed;inset:0;z-index:998;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;background:#f4f3f1;color:#AA1F25;font:700 19px "PingFang TC",sans-serif;text-align:center;line-height:1.7;padding:0 30px;pointer-events:auto}
+#mobW i{display:block;width:190px;height:8px;border-radius:4px;background:#e3dedb;overflow:hidden}#mobW i b{display:block;height:100%;width:4%;border-radius:4px;background:#AA1F25;transition:width .3s}
+#mobW button{display:none;font:700 17px "PingFang TC",sans-serif;color:#fff;background:#AA1F25;border:0;border-radius:24px;padding:11px 34px}#mobW.again button{display:block}#mobW.bad i{display:none}
 #mobR{position:fixed;inset:0;z-index:999;overflow-y:auto;padding-bottom:calc(104px + env(safe-area-inset-bottom));box-sizing:border-box;-webkit-overflow-scrolling:touch;background:#f4f3f1;pointer-events:auto}
 #mobR img{display:block;width:100%;height:auto;-webkit-user-select:auto;user-select:auto;-webkit-touch-callout:default;pointer-events:auto}
 #mobR .mbar{position:fixed;left:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 0 calc(14px + env(safe-area-inset-bottom));background:linear-gradient(rgba(244,243,241,0),rgba(244,243,241,.95) 40%)}
@@ -694,7 +698,7 @@ button:focus-visible{outline:4px solid var(--navy);outline-offset:4px;border-rad
 <div id="vp"><div id="stage">
   <!-- EDITOR -->
   <div id="editor" class="layer">
-    <img class="abs" id="bgImg" src="a/bg2.jpg" style="left:0;top:0;width:2360px;height:1655px" alt="">
+    <img class="abs" id="bgImg" data-s="a/bg2.jpg" style="left:0;top:0;width:2360px;height:1655px" alt="">
     <svg id="plateSvg" class="abs noev" width="2360" height="1655" viewBox="0 0 2360 1655" style="left:0;top:0">
       <defs><filter id="pshadow" x="-10%" y="-40%" width="120%" height="180%"><feGaussianBlur stdDeviation="10"/></filter></defs>
       <ellipse cx="1179" cy="1206" rx="705" ry="146" fill="#7c86ad" opacity=".45" filter="url(#pshadow)"/>
@@ -705,7 +709,7 @@ button:focus-visible{outline:4px solid var(--navy);outline-offset:4px;border-rad
 
   <!-- STOREFRONT (slides in on shipping) -->
   <div id="store" class="layer noev">
-    <img class="abs" src="a/storefront_bg.jpg" style="left:0;top:0;width:2360px;height:1647px" alt="">
+    <img class="abs" data-s="a/storefront_bg.jpg" style="left:0;top:0;width:2360px;height:1647px" alt="">
     <svg class="abs" width="2360" height="1655" viewBox="0 0 2360 1655" style="left:0;top:0">
       <path d="M656.5 1233.9 V1273.3 A545 163.4 0 0 0 1746.5 1273.3 V1233.9 Z" fill="#cbe5ea" stroke="#756cab" stroke-width="2.8"/>
       <ellipse cx="1201.5" cy="1233.9" rx="545" ry="163.4" fill="#fff" stroke="#756cab" stroke-width="2.8"/>
@@ -767,7 +771,7 @@ button:focus-visible{outline:4px solid var(--navy);outline-offset:4px;border-rad
     <div id="rowX"></div>
     <div id="peek"><svg class="pb" viewBox="0 0 560 360" preserveAspectRatio="none"><defs><linearGradient id="neon" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="560" y2="0" spreadMethod="repeat"><stop offset="0" stop-color="#AA1F25"/><stop offset=".2" stop-color="#F3B7B3"/><stop offset=".4" stop-color="#AA1F25"/><stop offset=".6" stop-color="#F3B7B3"/><stop offset=".8" stop-color="#AA1F25"/><stop offset="1" stop-color="#AA1F25"/><animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="560 0" dur="2.4s" repeatCount="indefinite"/></linearGradient></defs>
       <path class="bb" d="M28 4H532Q556 4 556 28V292Q556 316 532 316H300L270 352L262 316H28Q4 316 4 292V28Q4 4 28 4Z"/><rect class="nd" x="22" y="22" width="516" height="276" rx="10"/></svg><div id="peekTxt"></div><div id="peekBody"><img class="pkf" alt=""></div><img class="pkh" alt=""></div>
-    <div id="sphint"><div class="card"><img class="p1" src="a/sphint1.webp" alt=""><img class="p2" src="a/sphint2.webp" alt=""><i class="st" style="left:654px;top:179px;width:62px;height:62px"></i><i class="st" style="left:631px;top:385px;width:44px;height:44px"></i><i class="st" style="left:910px;top:385px;width:44px;height:44px"></i><button id="sphintNext" aria-label="下一步"></button><button id="sphintGo" aria-label="開始"></button></div></div>
+    <div id="sphint"><div class="card"><img class="p1" data-s="a/sphint1.webp" alt=""><img class="p2" data-s="a/sphint2.webp" alt=""><i class="st" style="left:654px;top:179px;width:62px;height:62px"></i><i class="st" style="left:631px;top:385px;width:44px;height:44px"></i><i class="st" style="left:910px;top:385px;width:44px;height:44px"></i><button id="sphintNext" aria-label="下一步"></button><button id="sphintGo" aria-label="開始"></button></div></div>
     <div id="dlg" class="noev"><img id="dlgBar" alt=""><img id="dlgFace" alt=""><div id="dlgTxt"></div><button id="dlgX" aria-label="收起"></button></div>
     <div id="danmaku" class="layer noev"></div>
     <div id="hint"></div>
@@ -777,11 +781,11 @@ button:focus-visible{outline:4px solid var(--navy);outline-offset:4px;border-rad
 
   <div id="dragLayer" class="layer noev"></div>
   <div id="shelf"></div>
-  <div id="shipM"><img class="abs" src="q/n/sv_bg.webp" style="left:0;top:0;width:2360px;height:1655px" alt="">
-    <img class="abs" id="pvStand" src="q/n/sv_plate.webp" style="left:577px;top:1057px;width:1182px;height:597px" alt="">
+  <div id="shipM"><img class="abs" data-s="q/n/sv_bg.webp" style="left:0;top:0;width:2360px;height:1655px" alt="">
+    <img class="abs" id="pvStand" data-s="q/n/sv_plate.webp" style="left:577px;top:1057px;width:1182px;height:597px" alt="">
     <div id="pvCake" class="abs" style="left:0;top:0;width:2360px;height:1655px"></div>
     <div class="svmask"></div>
-    <div class="svdlg"><img src="q/n/sv_dlg.webp" alt="">
+    <div class="svdlg"><img data-s="q/n/sv_dlg.webp" alt="">
       <div class="svb" id="shipPv" style="left:285px;top:352px;width:320px;height:118px;background-position:-285px -352px"></div>
       <div class="svb" id="shipNo" style="left:614px;top:352px;width:320px;height:118px;background-position:-614px -352px"></div>
       <div class="svb" id="shipYes" style="left:285px;top:487px;width:648px;height:114px;background-position:-285px -487px"></div></div></div>
@@ -805,7 +809,7 @@ button:focus-visible{outline:4px solid var(--navy);outline-offset:4px;border-rad
       <button class="hitb" id="bDown" aria-label="下載" style="left:1004px;top:1502px;width:354px;height:111px"></button>
       <div id="qrM"><div id="qrCard"><button id="qrX" aria-label="關閉">×</button><h3>掃描 QR Code 保存你的收據</h3><div id="qrBox"></div><p>用手機相機掃描，就能開啟並儲存這張收據</p></div></div>
     </div>
-    <button id="rvNext" aria-label="Next"><img src="a/rv/next.webp" alt=""></button>
+    <button id="rvNext" aria-label="Next"><img data-s="a/rv/next.webp" alt=""></button>
     <button id="rvHome" class="off" aria-label="重新開始"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4.5h4.5"/></svg>重新開始<span class="tbar"></span></button>
     <div id="toast"></div>
     <div id="saveM"><img id="saveImg" alt="你的收據"><div>長按圖片即可儲存</div><button id="saveX" style="font-size:40px;color:#fff;padding:20px 50px;border:3px solid #fff;border-radius:999px">關閉</button></div>
@@ -877,6 +881,9 @@ function hex2hsl(hx){let r=parseInt(hx.slice(1,3),16)/255,g=parseInt(hx.slice(3,
 const css=(h,s,l)=>`hsl(${norm(h).toFixed(1)} ${clamp(s,0,100).toFixed(1)}% ${clamp(l,0,100).toFixed(1)}%)`;
 const toHex=rgb=>'#'+rgb.map(v=>v.toString(16).padStart(2,'0')).join('');
 
+// a receipt link (scanned with a phone) shows only the finished picture, never the iPad screens behind it
+if(/^#r=/.test(location.hash))document.documentElement.classList.add('rcp');
+else document.querySelectorAll('img[data-s]').forEach(i=>{i.src=i.dataset.s});
 /* ---------- stage fit ---------- */
 /* ---------- pictures: every file is downloaded through one queue ----------
    a few at a time, what the current screen needs goes first, anything that fails or hangs is asked for again.
@@ -2101,7 +2108,7 @@ async function cakeCanvas(){
   if(st.drizzle&&dripSrc){const d=await loadImg(dripURL(st.drizzle.h,st.drizzle.s,st.drizzle.l));if(d)x.drawImage(d,639.6,413,1085.5,712)}
   const beads=async rows=>{for(const b of beadsOf(rows)){const im=await get('bead_'+b.id);if(im)x.drawImage(im,b.x,b.y,b.w,b.h)}};
   await beads(['top','mid']);
-  const fi=await get('finger');
+  const fi=st.fingers&&Object.values(st.fingers).some(Boolean)?await get('finger'):null;
   if(fi)SLOTS.map((sl,i)=>({sl,i})).filter(o=>st.fingers[o.i]).sort((a,b)=>a.sl.z-b.sl.z).forEach(({sl})=>x.drawImage(fi,sl.x-sl.w/2,sl.y,sl.w,sl.h));
   await beads(['bot']);
   for(const p of st.pipes){const [bw,bh]=META.bead[p.id],w=BEAD_W,hh=BEAD_W*bh/bw,im=await get('bead_'+p.id);if(!im)continue;
@@ -2127,8 +2134,8 @@ function buildReceipt(){return rcvReady=(async()=>{
   try{await within(Promise.all(['400','700'].map(w=>document.fonts.load(`${w} 40px "GenSenRounded2 TW"`,'你'))),RECEIPT?2000:4000)}catch(e){}
   const CIRC={fruit:'fruit',cookie:'cookie',gem:'gem',flower:'flower',bow:'bow',special:'special'};
   const spSrc=(SPECIAL[R.T]||SPECIAL.R).map(sp=>typeof sp==='string'?sp:sp.caramel?'sp_caramel':'bead_'+sp.cream);
-  const [bg,tint,cake,...rest]=await Promise.all([loadImg('a/rv/bg8.jpg'),loadImg('a/rv/bg8_tint.webp'),cakeCanvas(),...DEC.map(k=>loadImg(`a/rv/c8_${CIRC[k]}.webp`)),...spSrc.map(s=>loadImg(`a/${s}.webp`))]);
-  const circ=rest.slice(0,DEC.length),spImg=rest.slice(DEC.length);RCX={bg,cake,circ,spImg};
+  const [bg,tint,cake,...rest]=await Promise.all([RECEIPT?null:loadImg('a/rv/bg8.jpg'),RECEIPT?null:loadImg('a/rv/bg8_tint.webp'),cakeCanvas(),...DEC.map(k=>loadImg(`a/rv/c8_${CIRC[k]}.webp`)),...spSrc.map(s=>loadImg(`a/${s}.webp`))]);
+  const circ=rest.slice(0,DEC.length),spImg=rest.slice(DEC.length);RCX={bg,cake,circ,spImg};if(RECEIPT)return;   // the phone picture is painted by portraitCanvas
   const c=$('rcv'),x=c.getContext('2d');x.clearRect(0,0,2360,1655);if(bg)x.drawImage(bg,0,0,2360,1655);
   if(tint){const o=document.createElement('canvas');o.width=2360;o.height=1655;const ox=o.getContext('2d');ox.drawImage(tint,0,0);ox.globalCompositeOperation='source-in';ox.fillStyle=T.color;ox.fillRect(0,0,2360,1655);x.drawImage(o,0,0)}
   $('rvHome').style.background=T.color;
@@ -2267,8 +2274,20 @@ const unb64u=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c
 async function pack(obj){const txt=JSON.stringify(obj,(k,v)=>typeof v==='number'?Math.round(v*10)/10:v),bytes=new TextEncoder().encode(txt);
   try{const cs=new CompressionStream('deflate-raw');const buf=await new Response(new Blob([bytes]).stream().pipeThrough(cs)).arrayBuffer();return 'z'+b64u(buf)}
   catch(e){return 'j'+b64u(bytes)}}
+function inflate(b){let p=0,h=0,n=0;const out=[],bits=k=>{while(n<k){if(p>b.length+4)throw Error('inflate');h|=(b[p++]||0)<<n;n+=8}const v=h&((1<<k)-1);h>>>=k;n-=k;return v};
+  const tree=L=>{const c=Array(16).fill(0),o=Array(16).fill(0),y=[];L.forEach(l=>c[l]++);c[0]=0;for(let i=1;i<16;i++)o[i]=o[i-1]+c[i-1];L.forEach((l,i)=>{if(l)y[o[l]++]=i});return {c,y}};
+  const sym=t=>{let code=0,first=0,i=0;for(let l=1;l<16;l++){code|=bits(1);const c=t.c[l];if(code-c<first)return t.y[i+code-first];i+=c;first=(first+c)<<1;code<<=1}throw Error('inflate')};
+  const LB=[3,4,5,6,7,8,9,10,11,13,15,17,19,23,27,31,35,43,51,59,67,83,99,115,131,163,195,227,258],LX=[0,0,0,0,0,0,0,0,1,1,1,1,2,2,2,2,3,3,3,3,4,4,4,4,5,5,5,5,0],
+    DB=[1,2,3,4,5,7,9,13,17,25,33,49,65,97,129,193,257,385,513,769,1025,1537,2049,3073,4097,6145,8193,12289,16385,24577],DX=[0,0,0,0,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13];
+  for(let last=0;!last;){last=bits(1);const t=bits(2);
+    if(t===0){h=0;n=0;const l=b[p]|b[p+1]<<8;p+=4;for(let i=0;i<l;i++)out.push(b[p++]);continue}
+    let A,D;if(t===1){A=tree(Array.from({length:288},(_,i)=>i<144?8:i<256?9:i<280?7:8));D=tree(Array(30).fill(5))}
+    else{const nl=bits(5)+257,nd=bits(5)+1,nc=bits(4)+4,cl=Array(19).fill(0);[16,17,18,0,8,7,9,6,10,5,11,4,12,3,13,2,14,1,15].slice(0,nc).forEach(i=>{cl[i]=bits(3)});const C=tree(cl),L=[];
+      while(L.length<nl+nd){const y=sym(C);if(y<16)L.push(y);else{const v=y===16?L[L.length-1]:0,r=y===16?3+bits(2):y===17?3+bits(3):11+bits(7);for(let i=0;i<r;i++)L.push(v)}}A=tree(L.slice(0,nl));D=tree(L.slice(nl))}
+    for(;;){const y=sym(A);if(y===256)break;if(y<256){out.push(y);continue}const l=LB[y-257]+bits(LX[y-257]),q=sym(D),o=DB[q]+bits(DX[q]);for(let i=0;i<l;i++)out.push(out[out.length-o])}}
+  return new Uint8Array(out)}
 async function unpack(s){const bytes=unb64u(s.slice(1));let txt;
-  if(s[0]==='z'){const ds=new DecompressionStream('deflate-raw');txt=await new Response(new Blob([bytes]).stream().pipeThrough(ds)).text()}
+  if(s[0]==='z'){try{const ds=new DecompressionStream('deflate-raw');txt=await new Response(new Blob([bytes]).stream().pipeThrough(ds)).text()}catch(e){txt=new TextDecoder().decode(inflate(bytes))}}
   else txt=new TextDecoder().decode(bytes);return JSON.parse(txt)}
 // receipt links always point at the public GitHub site, which opens without any login
 const ARTIFACT_URL='https://chenty05.github.io/ver.261024_web/';
@@ -2341,16 +2360,26 @@ function restart(){
 
 
 const RECEIPT=/^#r=/.test(location.hash);
+// the phone page: a progress bar until every picture of this cake and the lettering are here, then the finished picture.
+// nothing is shown half done; on a very slow connection it keeps trying and offers a button to start again
 async function openReceipt(){
-  let d=null;try{d=await RDATA}catch(e){}
-  if(!d){$('loader').textContent='這個收據連結無法開啟';return false}
-  state=Object.assign(fresh(),d.s);REC={T:d.T,a:d.a,i:d.i,u:d.u,h:d.h,m:d.m,p:d.p,q:d.q,v:d.v,c:d.c||{}};
-  shipping=true;quizDone=true;render();$('ui').classList.add('off');
-  await buildReceipt();shareURL=location.href;
-  $('rv').hidden=false;rvShow(7);
-  try{if(await showPhoneReceipt())return true}catch(e){console.warn('portrait',e)}
-  try{const b=await receiptBlob('image/jpeg');$('saveImg').src=URL.createObjectURL(b);$('saveImg').style.width='1360px';$('saveM').classList.add('on')}catch(e){}
-  return true;
+  const W=document.createElement('div');W.id='mobW';W.innerHTML='<span>正在準備你的總回顧圖片</span><i><b></b></i><button>再試一次</button>';document.body.appendChild(W);
+  const say=(t,c)=>{W.firstChild.textContent=t;W.classList.add('again');if(c)W.classList.add(c)};W.querySelector('button').onclick=()=>location.reload();
+  const d=await RDATA;if(!d||!d.s){say('這個連結不完整，請回到平板重新掃描','bad');return false}
+  state=Object.assign(fresh(),d.s);REC={T:d.T,a:d.a,i:d.i,u:d.u,h:d.h,m:d.m,p:d.p||{},q:d.q,v:d.v,c:d.c||{}};shipping=true;quizDone=true;
+  const st=state,need=new Set();
+  if(st.drizzle)need.add('a/drip_src.webp');if(Object.values(st.fingers||{}).some(Boolean))need.add('a/finger.webp');
+  ['top','mid','bot'].forEach(r=>Object.values((st.cream||{})[r]||{}).forEach(id=>id!=null&&need.add(`a/bead_${id}.webp`)));
+  st.pipes.forEach(p=>need.add(`a/bead_${p.id}.webp`));st.items.forEach(it=>need.add(`a/${it.src}.webp`));
+  (SPECIAL[REC.T]||SPECIAL.R).forEach(sp=>need.add(`a/${typeof sp==='string'?sp:sp.caramel?'sp_caramel':'bead_'+sp.cream}.webp`));
+  ['fruit','cookie','gem','flower','bow','special'].forEach(k=>need.add(`a/rv/c8_${k}.webp`));
+  const slow=setTimeout(()=>say('網路比較慢，請再等一下'),25000);
+  const face=async(f,w)=>{for(let k=0;k<6;k++){try{const r=await fetch('a/'+f);if(!r.ok)throw 0;const F0=new FontFace('GenSenRounded2 TW',await r.arrayBuffer(),{weight:w});await F0.load();document.fonts.add(F0);return true}catch(e){await nwait(400*2**k)}}return true};   // without it the phone's own font is used
+  const jobs=[face('gensen-R.woff','400'),face('gensen-B.woff','700'),...[...need].map(PIC.need)];let n=0;
+  const got=await Promise.all(jobs.map(j=>j.then(v=>{n++;W.querySelector('b').style.width=(4+96*n/jobs.length)+'%';return v})));
+  clearTimeout(slow);if(got.some(v=>!v)){say('圖片沒有下載完，請再試一次','bad');return false}
+  try{buildReceipt();if(await showPhoneReceipt()){W.remove();return true}}catch(e){console.warn('receipt',e)}
+  say('圖片沒有下載完，請再試一次','bad');return false;
 }
 /* ---------- personality quiz (built in, same stage) ---------- */
 const QG={"hits":{"q1":[[192,220,920,685],[1423,206,2154,685],[786,644,1517,1097],[163,959,890,1391],[1500,958,2231,1390]],"q2":[[156,710,1068,898],[268,972,1180,1159],[204,1220,1117,1407],[1246,798,2158,986],[1324,1087,2235,1274]],"q3":[[1025,540,2215,710],[1025,708,2215,916],[1025,904,2215,1123],[1025,1096,2215,1308],[1025,1280,2215,1485]],"q4":[[145,949,603,1413],[314,372,771,837],[958,236,1416,701],[1600,372,2058,837],[1764,948,2221,1413]],"q5":[[504,379,1883,587],[504,617,1883,825],[504,856,1883,1064],[504,1094,1883,1302],[504,1332,1883,1541]]},"dlg":{"q1":{"lines":[{"t":"你第一次來到這間蛋糕店，","s":48,"ls":0,"x":1194.6,"base":412.8},{"t":"今天你可以做一個只屬於自己的蛋糕","s":48,"ls":0,"x":1195.6,"base":479.8},{"t":"如果這個蛋糕代表你……","s":48,"ls":0,"x":1194.6,"base":546.8},{"t":"你會選擇哪一種？","s":77,"ls":0,"x":1185.2,"base":659.5,"red":true}],"circ":[2045,601,2103,659]},"q2":{"lines":[{"t":"桌上多了樣沒見過的材料，","s":48,"ls":0,"x":1138.6,"base":448.8},{"t":"我們也不知道它和蛋糕搭不搭……","s":48,"ls":0,"x":1138.6,"base":516.8},{"t":"如果是你，你會怎麼做？","s":77,"ls":0,"x":1130.2,"base":621.5,"red":true}],"circ":[2045,566,2103,624]},"q3":{"lines":[{"t":"這塊素色蛋糕胚沒有指定的做法，","s":48,"ls":0,"x":1095.6,"base":422.8},{"t":"你可以用桌上的材料，完成屬於自己的蛋糕！","s":48,"ls":0,"x":1094.6,"base":489.8},{"t":"一切由你決定……","s":48,"ls":0,"x":1095.6,"base":557.8},{"t":"你會怎麼動手？","s":77,"ls":0,"x":1086.2,"base":657.5,"red":true}],"circ":[1991,599,2049,657]},"q4":{"lines":[{"t":"做到一半時，蛋糕意外塌了一側……","s":48,"ls":0,"x":1094.6,"base":422.8},{"t":"原本設計好的裝飾也歪掉了……","s":48,"ls":0,"x":1095.6,"base":489.8},{"t":"現在的蛋糕和你原本想像的樣子不太一樣","s":48,"ls":0,"x":1095.6,"base":557.8},{"t":"你會怎麼做？","s":77,"ls":0,"x":1086.2,"base":657.5,"red":true}],"circ":[2015,599,2074,657]},"q5":{"lines":[{"t":"蛋糕完成了即將放進櫥窗前，櫥窗外人來人往","s":48,"ls":0,"x":1072.6,"base":422.8},{"t":"可能會有人指著它、和旁邊的人討論……","s":48,"ls":0,"x":1072.6,"base":489.8},{"t":"正式上架前還有一次調整的機會","s":66,"ls":0,"x":1072.7,"base":582.1,"red":true},{"t":"這時候你會怎麼做？","s":48,"ls":0,"x":1072.6,"base":656.8}],"circ":[2029,614,2087,672]},"open":{"lines":[{"t":"歡迎來到","s":48,"ls":0,"x":1494.6,"base":463.8},{"t":"櫥窗裡的你","s":106,"ls":0.6,"x":1323.7,"base":591.1,"red":true},{"t":"點擊開始","s":46,"ls":3,"x":1826.7,"base":667.1,"grey":true}],"circ":[2041,619,2099,677]}}};
@@ -3078,23 +3107,13 @@ META.cookie.forEach(c=>(c.pieces||[]).forEach(p=>PRE.push(p[0]+'.webp')));
 let n=0;
 // a receipt link (opened on a phone) only needs the pictures that are on the cake
 // a receipt link only downloads the handful of pictures that are actually on that cake, so it opens in a few seconds
-const RDATA=RECEIPT?unpack(decodeURIComponent(location.hash.slice(3))).catch(()=>null):null;
+const RDATA=RECEIPT?(async()=>unpack(decodeURIComponent(location.hash.slice(3))))().catch(()=>null):null;
 const preload=f=>PIC.need('a/'+f);
 let ldT=0;const hideLoader=()=>{const ld=$('loader');ld.style.opacity=0;clearTimeout(ldT);ldT=setTimeout(()=>{ld.style.display='none'},500)};
 ldShow=()=>{const ld=$('loader');clearTimeout(ldT);ld.style.display='';ld.style.opacity=1;PRE.forEach(preload);setTimeout(()=>editorReady(),25000)};
 PIC.onDrip(()=>{if(ready)render()});
 if(RECEIPT){
-  // receipt link on a phone: fetch only what is on this cake, never wait on fonts or music, and show something within 5 s
-  setTimeout(()=>{if(REC){$('rv').hidden=false;if(rvIdx!==7)rvShow(7)}hideLoader()},5000);
-  RDATA.then(async d=>{
-    const need=new Set();
-    if(d){const st=d.s||{};if(st.drizzle)need.add('drip_src.webp');if(st.fingers&&Object.values(st.fingers).some(Boolean))need.add('finger.webp');
-      ['top','mid','bot'].forEach(r=>Object.values((st.cream||{})[r]||{}).forEach(id=>id!=null&&need.add(`bead_${id}.webp`)));
-      (st.pipes||[]).forEach(p=>need.add(`bead_${p.id}.webp`));(st.items||[]).forEach(it=>need.add(it.src+'.webp'))}
-    await within(Promise.all([...need].map(preload)),3500);
-    try{await within(openReceipt(),15000)}catch(e){console.warn(e)}
-    hideLoader();
-  });
+  openReceipt();
 }else{
   // the door opens as soon as its own pictures are in; the rest arrives in the order the visitor will meet it
   if(!CAKE_ONLY)Promise.all([doorPics,within(document.fonts.ready,4000)]).then(hideLoader);
