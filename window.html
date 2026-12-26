@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>櫥窗裡的你｜電子櫥窗</title>
+<style>
+/* 源泉圓體月 B (SIL OFL, ButTaiwan), the complete font: visitors write any character they like */
+@font-face{font-family:"GenSenRounded2 TW";src:url("w/GenSenRounded2TW-B.woff2") format("woff2");font-weight:700;font-display:block}
+:root{--red:#AA1F25;--cream:#FBF4E8;--ink:#4A4A4A}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--cream)}
+body,button{font-family:"GenSenRounded2 TW","PingFang TC","Microsoft JhengHei",sans-serif;font-weight:700;color:var(--ink)}
+/* one fixed 1920x1080 stage, scaled to fit the screen */
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;margin:-540px 0 0 -960px;overflow:hidden;background:#d9cbb8;user-select:none}
+.bg{position:absolute;left:0;top:0;width:1920px;height:1080px}
+#frame{clip-path:path(evenodd,'M0 0H1920V1080H0Z M0 66H1920V356H0Z M0 404H1920V694H0Z M0 742H1920V1032H0Z');transition:opacity 1s ease}
+.lamp{position:absolute;overflow:hidden;height:338px;transition:opacity .35s ease}
+.dark #frame,.dark .lamp{opacity:0}
+#title{position:absolute;left:0;top:0;width:1920px;height:66px;text-align:center;color:var(--red);font-size:34px;line-height:66px;letter-spacing:.5em;text-indent:.5em}
+#belt{position:absolute;left:60px;top:66px;width:1800px;height:1014px;z-index:0;isolation:isolate}
+.slot{position:absolute;left:0;top:0;width:450px;height:338px;z-index:1;will-change:transform}
+.slot.open{z-index:2}
+.lit{transition:filter .35s ease}
+.dark .lit{filter:brightness(.82) saturate(.93)}
+.plate{position:absolute;left:76px;top:182px;width:298px;filter:drop-shadow(0 5px 6px rgba(95,65,35,.32))}
+.at{position:absolute;width:0;height:0}
+.at img{position:absolute;display:block;max-width:none}
+.shade i{position:absolute;display:block}
+.shade{transition:opacity .35s ease .5s}
+.open .shade,.turned .shade{opacity:0;transition:opacity .3s ease .1s}
+/* a turn: the cake closes to its thin edge, then the card opens from there */
+.cake{transform:perspective(1800px) rotateY(0deg);transition:transform .45s cubic-bezier(.1,.4,.4,1) .45s}
+.card{position:absolute;transform:translateX(var(--dx,0px)) perspective(1800px) rotateY(-90deg);transition:transform .45s cubic-bezier(.5,0,.9,.6);pointer-events:none}
+.open .cake,.turned .cake{transform:perspective(1800px) rotateY(90deg);transition:transform .45s cubic-bezier(.5,0,.9,.6)}
+.open .card,.turned .card{transform:translateX(var(--dx,0px)) perspective(1800px) rotateY(0deg);transition:transform .45s cubic-bezier(.1,.4,.4,1) .45s}
+.still .cake,.still .card{transition:none}
+.card>img{position:absolute;left:0;top:0;width:100%;height:100%}
+.msg{position:absolute;display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden;line-break:strict;overflow-wrap:anywhere}
+.sig{position:absolute;object-fit:contain}
+.hit{position:absolute;left:40px;top:8px;width:370px;height:328px;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.hit:focus-visible{outline:3px solid var(--red);border-radius:16px}
+.ribbon{position:absolute;filter:drop-shadow(2px 3px 4px rgba(80,50,25,.38))}
+.ribbon svg{display:block}
+.ribbon b{position:absolute;left:0;top:11.5%;width:100%;text-align:center;color:var(--cream);line-height:1.22}
+.slot .ribbon{left:385px;top:0;transition:opacity .3s ease}
+.slot.open .ribbon{opacity:0}
+.arriving .body{opacity:0}
+#spot{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .8s ease}
+.show #spot{opacity:1;pointer-events:auto}
+.side{position:absolute;filter:brightness(.94) saturate(.96)}
+.blank{position:absolute;width:294px;height:338px;overflow:hidden}
+#spot>.ribbon{left:1364px;top:66px;opacity:0;transition:opacity .3s ease}
+.hero-on #spot>.ribbon{opacity:1;transition:opacity .5s ease .5s}
+#hero{position:absolute;left:960px;top:812px;width:0;height:0;opacity:0;pointer-events:none}
+/* the staff panel: hold the title for two seconds */
+#staff{position:absolute;inset:0;display:none;place-items:center;background:rgba(60,45,30,.45);z-index:9}
+#staff.on{display:grid}
+#staff .box{width:620px;padding:40px 44px;border-radius:24px;background:var(--cream);box-shadow:0 20px 60px rgba(60,40,20,.35);font-size:24px;line-height:1.5}
+#staff h2{margin:0 0 6px;color:var(--red);font-size:32px}
+#staff p{margin:0 0 20px}
+#staff input{width:100%;height:64px;margin-bottom:14px;padding:0 20px;border:2px solid #d8c8b2;border-radius:14px;background:#fff;color:var(--ink);font:inherit;font-size:28px}
+#staff button{height:60px;padding:0 26px;border:2px solid var(--ink);border-radius:30px;background:#fff;font-size:22px;cursor:pointer}
+#staff button.go{border-color:var(--red);background:var(--red);color:var(--cream)}
+#staff .row{display:flex;flex-wrap:wrap;gap:14px}
+#note{min-height:36px;color:var(--red)}
+#staff [hidden]{display:none}
+@media (prefers-reduced-motion:reduce){#stage *{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="stage">
+  <img class="bg" src="w/off.webp" alt="">
+  <img class="bg" id="frame" src="w/on.webp" alt="">
+  <div id="lamps"></div>
+  <div id="belt"></div>
+  <div id="spot"><img class="bg" src="w/spot.webp" alt=""></div>
+  <div id="hero"></div>
+  <div id="title">櫥窗裡的你</div>
+  <div id="staff"><div class="box">
+    <h2>工作人員</h2><p id="info"></p>
+    <div id="home"><div class="row"><button class="go" id="ask">開始新的一場</button><button id="full">全螢幕</button><button class="shut">關閉</button></div></div>
+    <form id="sure" hidden><p>櫥窗上的蛋糕會全部下架，從空盤重新開始。舊蛋糕的資料會留著。</p>
+      <input id="pin" type="password" inputmode="numeric" autocomplete="off" placeholder="輸入工作人員密碼" aria-label="工作人員密碼"><p id="note" role="alert"></p>
+      <div class="row"><button class="go">確定，全部下架</button><button type="button" class="shut">取消</button></div></form>
+  </div></div>
+</div>
+<script>
+/* ---------- settings ---------- */
+const DB='https://cake-window-default-rtdb.asia-southeast1.firebasedatabase.app';                 // the address of the online database; empty = not connected yet
+const SLOT_SECONDS=8;        // the belt moves on by one place in this time
+const CAKE_SECONDS=5;        // a new cake is shown this long before it turns round
+const CARD_SECONDS=4;        // a short message stays this long; longer ones stay longer, 12 seconds at most
+const DEMO=/^#demo$/i.test(location.hash);   // window.html#demo plays with sample cakes and needs no connection
+
+/* ---------- stage ---------- */
+const $=id=>document.getElementById(id),stage=$('stage');
+const el=(cls,css,...kids)=>{const d=document.createElement('div');if(cls)d.className=cls;if(css)d.style.cssText=css;d.append(...kids);return d};
+const pic=(src,cls,css)=>{const i=new Image();i.src=src;i.alt='';i.draggable=false;if(cls)i.className=cls;if(css)i.style.cssText=css;return i};
+const fit=()=>{stage.style.transform=`scale(${Math.min(innerWidth/1920,innerHeight/1080)})`};
+addEventListener('resize',fit);fit();
+const still=matchMedia('(prefers-reduced-motion: reduce)');
+const HEAD=66,ROW=338,CELL=450,LEFT=60,SOFT=84,TURN=900;
+for(let i=0;i<12;i++){   // the light of each lamp, soft towards its neighbours
+  const c=i%4,x=c?LEFT+CELL*c-SOFT:0,e=c<3?LEFT+CELL*(c+1)+SOFT:1920,w=e-x,y=HEAD+ROW*(i>>2);
+  const a=c?`#0000 0,#00000014 ${SOFT*.35}px,#0006 ${SOFT*.72}px,#000 ${SOFT}px`:'#000 0',b=c<3?`#000 ${w-SOFT}px,#0006 ${w-SOFT*.72}px,#00000014 ${w-SOFT*.35}px,#0000 ${w}px`:`#000 ${w}px`,m=`linear-gradient(90deg,${a},${b})`;
+  $('lamps').append(el('lamp',`left:${x}px;top:${y}px;width:${w}px;-webkit-mask-image:${m};mask-image:${m};transition-delay:${i*.07}s`,pic('w/on.webp','',`position:absolute;left:${-x}px;top:${-y}px;width:1920px;height:1080px`)));
+}
+let ribbons=0;
+function ribbon(w,h,fs){const g='rb'+ribbons++,t=w*.36,m=w*.13,r=el('ribbon',`width:${w}px;height:${h}px`);
+  r.innerHTML=`<svg width="${w}" height="${h}"><defs><linearGradient id="${g}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7E141A"/><stop offset=".09" stop-color="#AA1F25"/></linearGradient></defs><path d="M0 0H${w}V${h}L${w/2} ${h-t}L0 ${h}Z" fill="url(#${g})"/><path d="M${m} 0V${h-m*1.55}M${w-m} 0V${h-m*1.55}" stroke="#FBF4E8" stroke-opacity=".8" stroke-width="${Math.max(1,w*.026)}"/></svg><b style="font-size:${fs}px">剛<br>上<br>架</b>`;return r}
+
+/* ---------- a cake ----------
+   {id,text,card,cake,sign,box:[x,y,w,h],tint}: box is where the picture sits, measured from the middle of the cake's foot, on a cake drawn 620 wide */
+const glow=(rx,ry,y,col,a,inner)=>{const s=[0,.2,.4,.6,.8,1].map(t=>`rgba(${col},${(a*(1-t)**2*(1+2*t)).toFixed(3)}) ${(100*(inner+(1-inner)*t)).toFixed(0)}%`);
+  const i=document.createElement('i');i.style.cssText=`left:${-rx}px;top:${y-ry}px;width:${2*rx}px;height:${2*ry}px;background:radial-gradient(closest-side,${s})`;return i};
+// how much a tall or wide cake has to shrink so that nothing is cut off
+const shrink=(c,w,up,half)=>Math.min(1,up/(-c.box[1]*w/620),half/(Math.max(-c.box[0],c.box[0]+c.box[2])*w/620));
+function cakeAt(c,w,up,half){const s=w*shrink(c,w,up,half),k=s/620,[x,y,bw,bh]=c.box;
+  const sh=el('at shade');sh.append(glow(.62*s,.185*s,.012*s,c.tint,.42,.45),glow(.485*s,.142*s,.004*s,'84,48,32',.46,.78));
+  return [sh,el('at cake','',pic(c.cake,'',`left:${x*k}px;top:${y*k}px;width:${bw*k}px;height:${bh*k}px`))]}
+// text sizes that sit on the card's printed lines (card = 1329 x 808): by length
+const P=164,SIZES=[[80,P,2,20],[56,P,2,31],[47,P/2,4,72],[35,P/3,6,1e9]];
+function cardOf(c,w,css){const k=w/1329,n=[...c.text].length,[f,L,lines]=SIZES.find((s,i)=>n<=s[3]||(w<400&&i===2));
+  const m=el('msg',`left:${193*k}px;top:${(252-P+(L-f)/2-12)*k}px;width:${950*k}px;font-size:${f*k}px;line-height:${L*k}px;-webkit-line-clamp:${lines};max-height:${lines*L*k}px`);m.textContent=c.text;
+  return el('card',`width:${w}px;height:${808*k}px;${css}`,pic(`q/n/cs_in_${c.card}.webp`,'',`border-radius:${60*k}px;box-shadow:0 ${14*k}px ${34*k}px rgba(60,40,20,.32)`),m,pic(c.sign,'sig',`left:${193*k}px;top:${455*k}px;width:${940*k}px;height:${225*k}px;object-position:right center`))}
+const readTime=t=>Math.max(CARD_SECONDS,Math.min(12,CARD_SECONDS-2+[...t].length/6))*1000;
+
+/* ---------- the belt: places 0-4 cross row 1 to the right, 5-9 row 2 to the left, 10-14 row 3 to the right, 15 is out of sight ---------- */
+const SPOTS=16,FOOT=227.8,wrap=(a,n)=>((a%n)+n)%n;
+const lane=u=>{const r=Math.min(2,Math.floor(u/5)),v=u-r*5;return {r,c:r===1?4-v:v-1,out:u>=15}};
+let cakes=[],fresh=new Set(),phase='idle',queue=[],p=1,v=0,last=0,openAt=null,flipT=0;
+const ring=()=>Math.max(SPOTS,cakes.length);          // fewer than 16 cakes: the other plates stay empty
+const slots=Array.from({length:SPOTS},(_,i)=>{
+  const body=el('body lit'),hit=document.createElement('button');hit.className='hit';hit.type='button';hit.hidden=true;hit.onclick=()=>tap(i);
+  const s=el('slot','',el('lit','',pic('w/plate.webp','plate')),body,hit);$('belt').append(s);return {el:s,body,hit,k:0,cake:null,fed:false}});
+function fill(i,k){const s=slots[i],c=cakes[k]||null;s.k=k;s.cake=c;s.body.replaceChildren();s.hit.hidden=!c;if(!c)return;
+  const [sh,ck]=cakeAt(c,230,FOOT-6,215);for(const e of[sh,ck]){e.style.left='225px';e.style.top=FOOT+'px'}
+  s.body.append(sh,ck,pic(c.sign,'sig','left:125px;top:295px;width:200px;height:38px'),...(fresh.has(c.id)?[ribbon(42,116,20)]:[]),cardOf(c,350,'left:50px;top:28.9px'));
+  s.hit.setAttribute('aria-label','翻面看留言：'+c.text)}
+function place(i){const u=wrap(p-i,SPOTS),l=lane(u);slots[i].el.style.transform=`translate3d(${l.out?1900:l.c*CELL}px,${l.r*ROW}px,0)`;return u}
+// newest cake in the top left place, the others follow along the path
+function restart(){p=1;v=0;shut(true);for(let u=0;u<SPOTS;u++){const i=wrap(1-u,SPOTS);fill(i,wrap(u===15?-2:u-1,ring()));slots[i].fed=u===15;place(i);
+  const l=lane(u);for(const e of slots[i].el.querySelectorAll('.lit'))e.style.transitionDelay=((l.r*4+Math.max(0,Math.min(3,l.c)))*.07)+'s'}}
+function run(now){requestAnimationFrame(run);const dt=Math.min(50,now-(last||now));last=now;
+  const go=phase==='idle'&&openAt===null&&!still.matches;v+=((go?1:0)-v)*Math.min(1,dt/300);
+  if(!go&&v<.002){v=0;return}
+  p+=v*dt/1000/SLOT_SECONDS;
+  for(let i=0;i<SPOTS;i++){const u=place(i),s=slots[i];
+    if(u<15)s.fed=false;else if(!s.fed){s.fed=true;fill(i,wrap(slots[wrap(i-1,SPOTS)].k-1,ring()))}}}   // out of sight: pick up the next cake
+function tap(i){if(phase!=='idle')return;if(openAt===i)return shut();shut();const s=slots[i],x=LEFT+CELL/2+lane(wrap(p-i,SPOTS)).c*CELL;
+  s.el.style.setProperty('--dx',Math.max(199,Math.min(1721,x))-x+'px');s.el.classList.add('open');openAt=i;flipT=setTimeout(shut,TURN+readTime(s.cake.text)+2000)}
+function shut(now){clearTimeout(flipT);if(openAt===null)return;const s=slots[openAt].el;openAt=null;s.classList.toggle('still',now===true);s.classList.remove('open');if(now===true){void s.offsetWidth;s.classList.remove('still')}}
+
+/* ---------- a new cake: lights down, cake, message, back to the first place ---------- */
+const spot=$('spot'),hero=$('hero'),wait=ms=>new Promise(r=>setTimeout(r,ms));
+const sides=[0,1].flatMap(s=>[0,1,2].map(r=>{const d=el('side',`left:${s?1770:150}px;top:${66+338*r+242.6}px`);spot.append(d);return d}));
+spot.append(ribbon(72,206,36));
+function dressSides(list){sides.forEach((d,i)=>{const c=list[i];d.replaceChildren();if(c)d.append(...cakeAt(c,175,225,138),pic(c.sign,'sig','left:-70px;top:55px;width:140px;height:32px'))})}
+let round=0;            // a new show cancels whatever is playing
+async function present(){if(phase!=='idle'||!queue.length)return;const me=round,gone=()=>me!==round;
+  shut();phase='show';fresh=new Set();stage.classList.add('dark');await wait(still.matches?0:1200);if(gone())return;
+  let c;while(c=queue.shift()){
+    dressSides(cakes);hero.className='still';hero.replaceChildren(...cakeAt(c,600,700,390),cardOf(c,650,`left:-325px;top:${30-808*650/1329}px`));
+    hero.style.cssText='transform:translate(8px,30px) scale(.85);opacity:0';void hero.offsetWidth;hero.className='';
+    hero.style.cssText='transform:none;opacity:1;transition:transform .8s cubic-bezier(.2,.8,.3,1),opacity .5s ease';stage.classList.add('show','hero-on');
+    await wait(CAKE_SECONDS*1000);if(gone())return;
+    hero.classList.add('turned');await wait(TURN+readTime(c.text));if(gone())return;
+    cakes.unshift(c);fresh.add(c.id);
+    if(queue.length){hero.style.cssText='opacity:0;transition:opacity .35s ease';stage.classList.remove('hero-on');await wait(500);if(gone())return}
+    else{hero.classList.remove('turned');await wait(TURN);if(gone())return;
+      restart();const first=slots[0].el;first.classList.add('arriving');stage.classList.remove('dark','show','hero-on');
+      hero.style.cssText=`transform:translate(${285-960}px,${HEAD+FOOT-812}px) scale(${230*shrink(c,230,FOOT-6,215)/(600*shrink(c,600,700,390))});opacity:1;transition:transform 1s cubic-bezier(.5,0,.2,1)`;
+      await wait(1100);if(gone())return;first.classList.remove('arriving');hero.style.cssText='opacity:0';await wait(400);if(gone())return}
+  }
+  phase='idle';present()}
+function reset(list){round++;queue=[];cakes=list;fresh=new Set();phase='idle';hero.style.cssText='opacity:0';stage.classList.remove('dark','show','hero-on');slots.forEach(s=>s.el.classList.remove('arriving'));restart()}
+
+/* ---------- the online database ---------- */
+// the colour of the lower cake body, warmed: the light that the cake throws on its plate
+async function ready(c){const im=pic(c.cake);await im.decode();await pic(c.sign).decode().catch(()=>{});
+  const t=document.createElement('canvas');t.width=t.height=8;const x=t.getContext('2d'),[bx,by,bw,bh]=c.box,q=im.naturalWidth/bw;
+  x.drawImage(im,(-170-bx)*q,(-165-by)*q,340*q,100*q,0,0,8,8);const d=x.getImageData(0,0,8,8).data,m=[0,0,0];let n=0;
+  for(let i=0;i<d.length;i+=4)if(d[i+3]>200){n++;for(let j=0;j<3;j++)m[j]+=d[i+j]}
+  c.tint=m.map((s,j)=>Math.round(.288*(n?s/n:200)+.64*[112,66,44][j])).join(',');return c}
+const okPic=s=>typeof s==='string'&&/^data:image\/(png|webp|jpeg);base64,[A-Za-z0-9+/=]+$/.test(s);
+let show=null,source=null,online=false,known=new Set(),line=Promise.resolve();
+async function getCake(s,id,m){for(let k=0;;k++){try{
+    const r=await fetch(`${DB}/pics/${s}/${id}.json`);if(!r.ok)throw 0;const f=await r.json();
+    if(!f||!okPic(f.cake)||!okPic(f.sign)||!Array.isArray(m.box)||m.box.length!==4||!m.box.every(Number.isFinite)||m.box[2]<=0||m.box[3]<=0||!/^(p|g|y|b|br)$/.test(m.card))return null;
+    return await ready({id,at:m.at||0,text:String(m.text||''),card:m.card,box:m.box,cake:f.cake,sign:f.sign})}
+  catch(e){if(k>=5||s!==show)return null;await wait(1000*2**k)}}}
+function follow(s){if(s===show)return;show=s;known=new Set();if(source)source.close();source=null;reset([]);if(!s)return;
+  let first=true;const src=source=new EventSource(`${DB}/cakes/${s}.json`);
+  src.onopen=()=>{online=true;info()};src.onerror=()=>{online=false;info();if(src.readyState===2&&source===src)setTimeout(()=>{if(source===src){show=null;follow(s)}},5000)};
+  const take=(found,old)=>{const list=Object.entries(found).filter(([id,m])=>m&&typeof m==='object'&&!known.has(id)).sort((a,b)=>(a[1].at||0)-(b[1].at||0));
+    list.forEach(([id])=>known.add(id));if(!list.length)return;
+    line=line.then(async()=>{const got=[];
+      for(let i=0;i<list.length;i+=6)got.push(...await Promise.all(list.slice(i,i+6).map(([id,m])=>getCake(s,id,m))));
+      if(s!==show)return;const good=got.filter(Boolean);if(old){cakes=good.reverse();restart()}else{queue.push(...good);present()}info()}).catch(e=>console.warn('cakes',e))};
+  const on=e=>{const d=JSON.parse(e.data);if(!d)return;   // cakes that were there when the page opened go straight on the shelf, later ones get their moment
+    if(d.path==='/'){take(d.data||{},first);first=false}else{const id=d.path.split('/')[1];if(d.path==='/'+id)take({[id]:d.data},false)}};
+  src.addEventListener('put',on);src.addEventListener('patch',on)}
+let linked=false;
+function connect(){const src=new EventSource(`${DB}/now/id.json`);src.addEventListener('put',e=>{linked=true;const d=JSON.parse(e.data);follow(d&&d.data||null);info()});
+  src.onerror=()=>{linked=false;info();if(src.readyState===2)setTimeout(connect,5000)}}
+async function newShow(pin){const id='s'+Date.now();const r=await fetch(`${DB}/now.json`,{method:'PUT',body:JSON.stringify({id,key:pin})});
+  if(r.status===401||r.status===403)return '密碼不對，請再試一次。';if(!r.ok)return '沒有成功，請確認網路後再試一次。';follow(id);return ''}
+
+/* ---------- staff panel ---------- */
+const staff=$('staff'),info=()=>{$('info').textContent=DEMO?`示範模式，共 ${cakes.length} 顆蛋糕。`:!DB?'還沒有設定線上資料庫。':!linked?'沒有連線，請確認網路。':!show?'已連線，還沒開始第一場。':`${online?'已連線':'連線中斷，正在重新連線'}，這一場共 ${cakes.length+queue.length} 顆蛋糕。`};
+const panel=on=>{staff.classList.toggle('on',on);$('home').hidden=false;$('sure').hidden=true;$('pin').value='';$('note').textContent='';info()};
+let hold=0;$('title').onpointerdown=()=>{hold=setTimeout(()=>panel(true),2000)};for(const e of['pointerup','pointerleave','pointercancel'])$('title').addEventListener(e,()=>clearTimeout(hold));
+staff.querySelectorAll('.shut').forEach(b=>b.onclick=()=>panel(false));addEventListener('keydown',e=>{if(e.key==='Escape')panel(false)});
+$('ask').onclick=()=>{$('home').hidden=true;$('sure').hidden=false;$('pin').hidden=DEMO;if(!DEMO)$('pin').focus()};
+$('full').onclick=()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{});panel(false)};
+$('sure').onsubmit=async e=>{e.preventDefault();if(DEMO){reset([]);return panel(false)}
+  let bad;try{bad=await newShow($('pin').value)}catch(x){bad='沒有網路，請確認連線後再試一次。'}if(bad)$('note').textContent=bad;else panel(false)};
+const awake=()=>{if(navigator.wakeLock&&!document.hidden)navigator.wakeLock.request('screen').catch(()=>{})};document.addEventListener('visibilitychange',awake);awake();
+
+/* ---------- sample cakes: window.html#demo, press A for one new cake, S for three ---------- */
+const SAMPLES=[['p','第一次做蛋糕，草莓放越多越開心！希望路過的你也會多看它一眼。'],['b','我喜歡藍色'],['br','送給媽媽的玫瑰'],['g','馬卡龍疊好疊滿'],['p','今天的心情是花'],['y','柳丁汁打翻了嗎'],['p','把心放在最上面'],['y','酸酸的，像星期一'],['b','小熊們在開會'],['br','你會選我嗎？'],['g','星星掉下來了'],['y','閃亮亮就對了'],['b','再看一眼嘛']];
+let made=0;const sample=()=>{const i=made++%13,[card,text]=SAMPLES[i];return ready({id:'demo'+made,text,card,box:[-310,-545,620,620],cake:`w/demo/c${i+1}.webp`,sign:`w/demo/s${i+1}.png`})};
+if(DEMO)addEventListener('keydown',async e=>{if(staff.classList.contains('on')||e.repeat)return;const n={a:1,s:3}[e.key.toLowerCase()];for(let i=0;i<(n||0);i++)queue.push(await sample());if(n)present()});
+
+restart();requestAnimationFrame(run);
+if(!DEMO&&DB)connect();
+</script>
+</body>
+</html>

@@ -1883,10 +1883,37 @@ const cakeDB=()=>new Promise((res,rej)=>{const q=indexedDB.open('shopwindow',1);
   q.onupgradeneeded=()=>q.result.createObjectStore('cakes',{keyPath:'id',autoIncrement:true});
   q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error);q.onblocked=()=>rej(new Error('blocked'))});
 async function saveCake(rec){
+  const go=!!DB&&!CAKE_ONLY;if(go){rec.key=Date.now().toString(36)+Math.random().toString(36).slice(2,8);rec.send=true}
   try{const db=await cakeDB();
-    await new Promise((res,rej)=>{const t=db.transaction('cakes','readwrite');t.objectStore('cakes').add(rec);t.oncomplete=res;t.onerror=t.onabort=()=>rej(t.error)});
-    db.close();if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});return true}
+    rec.id=await new Promise((res,rej)=>{const t=db.transaction('cakes','readwrite'),q=t.objectStore('cakes').add(rec);t.oncomplete=()=>res(q.result);t.onerror=t.onabort=()=>rej(t.error)});
+    db.close();if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
+    if(go)cakePic(rec).catch(e=>console.warn('send cake',e));return true}
   catch(e){console.warn('save cake',e);return false}}
+/* ---------- the display window: every finished cake is also sent to the online database, always in the background. Without a network it waits on the iPad and is sent later ---------- */
+const DB='https://cake-window-default-rtdb.asia-southeast1.firebasedatabase.app';   // the address of the online database, the same as in window.html; empty = not connected yet
+const putCake=async rec=>{const db=await cakeDB();await new Promise((res,rej)=>{const t=db.transaction('cakes','readwrite');t.objectStore('cakes').put(rec);t.oncomplete=res;t.onerror=t.onabort=()=>rej(t.error)});db.close()};
+// which show is on; without a network the last known one
+async function showNow(){try{const r=await within(fetch(DB+'/now/id.json',{cache:'no-store'}),6000,null);if(r&&r.ok){const id=await r.json();if(id)localStorage.setItem('show',id);return id}}catch(e){}
+  try{return localStorage.getItem('show')}catch(e){return null}}
+// the picture for the window: the decorated cake, 620 px for a cake body of 1044 on the editor, and where it sits from the middle of the cake's foot
+async function cakePic(rec){const show=showNow();await rcvReady;const src=RCX&&RCX.cake;if(!src)return;
+  const K=577/1044,b=alphaBox(src),x0=Math.max(0,b.x-8),y0=Math.max(0,b.y-8),w=Math.min(2360,b.x+b.w+8)-x0,h=Math.min(1655,b.y+b.h+8)-y0;
+  const c=document.createElement('canvas');c.width=Math.round(w*K);c.height=Math.round(h*K);const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(src,x0,y0,w,h,0,0,c.width,c.height);
+  rec.pic=c.toDataURL('image/png');rec.ink=await smallSign(rec.sign);rec.box=[x0-1179,y0-1165,w,h].map(v=>Math.round(v*K*10)/10);rec.show=await show||null;await putCake(rec);sendCakes()}
+// the window shows signatures at most 460 px wide
+async function smallSign(u){if(!u)return BLANK;const im=await loadImg(u);if(!im)return u;const k=Math.min(1,700/im.naturalWidth,260/im.naturalHeight),c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.naturalWidth*k));c.height=Math.max(1,Math.round(im.naturalHeight*k));
+  const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(im,0,0,c.width,c.height);return c.toDataURL('image/png')}
+let sending=false;
+async function sendCakes(){if(!DB||sending)return;sending=true;
+  try{const db=await cakeDB(),all=await new Promise((res,rej)=>{const q=db.transaction('cakes').objectStore('cakes').getAll();q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)});db.close();
+    for(const r of all.filter(r=>r.send&&r.pic)){if(!r.show)r.show=await showNow();if(!r.show)break;const at=`${r.show}/${r.key}`;
+      const a=await within(fetch(DB+'/.json?print=silent',{method:'PATCH',body:JSON.stringify({['pics/'+at]:{cake:r.pic,sign:r.ink},['cakes/'+at]:{at:{'.sv':'timestamp'},made:r.at,type:r.type,card:r.card,text:r.message,box:r.box}})}),30000,null);
+      if(!a)break;   // no answer: try them all again later
+      if(!a.ok){const g=await within(fetch(DB+`/cakes/${at}/at.json`),8000,null);if(!(g&&g.ok&&await g.json())){r.tries=(r.tries||0)+1;if(r.tries<20){await putCake(r);continue}}}   // refused although it is not there yet
+      r.send=false;await putCake(r)}}
+  catch(e){console.warn('send cakes',e)}finally{sending=false}}
+const BLANK='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==';
+if(DB&&!/^#(r=|cake$)/i.test(location.hash)){addEventListener('load',()=>setTimeout(()=>{showNow();sendCakes()},8000));addEventListener('online',sendCakes);setInterval(()=>{if(!document.hidden){showNow();sendCakes()}},30000)}
 function doShip(){setMusic('main',1800,true);
   if(shipping)return;closePalette();const end=performance.now();elapsed=end-t0;
   const pts=[t0,...opT.filter(t=>t>=t0&&t<=end),end];let idle=0;
