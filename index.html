@@ -689,6 +689,7 @@ button:focus-visible{outline:4px solid var(--navy);outline-offset:4px;border-rad
 #shelf{visibility:hidden;transition:opacity .5s,visibility 0s .5s}#shelf.on{visibility:visible;transition:opacity .5s}
 #shipM{visibility:hidden;transition:opacity .45s,visibility 0s .45s}#shipM.on{visibility:visible;transition:opacity .45s}
 #qrM{visibility:hidden;transition:opacity .3s,visibility 0s .3s}#qrM.on{visibility:visible;transition:opacity .3s}
+.rvs:not(#rv1){background:var(--ground)}#rvNext.wait{animation:rvWait .9s ease-in-out infinite alternate}@keyframes rvWait{to{opacity:.35}}
 .rvs{visibility:hidden;transition:opacity .6s,visibility 0s .6s}.rvs.on{visibility:visible;transition:opacity .6s}
 #shelf:not(.typing) .card,#shelf:not(.typing) .card *{pointer-events:none!important}
 /* bigger touch targets for the selection handles (delete, rotate, resize) */
@@ -711,7 +712,7 @@ button:focus-visible{outline:4px solid var(--navy);outline-offset:4px;border-rad
 <div id="vp"><div id="stage">
   <!-- EDITOR -->
   <div id="editor" class="layer">
-    <img class="abs" id="bgImg" data-s="a/bg2.jpg" style="left:0;top:0;width:2360px;height:1655px" alt="">
+    <img class="abs" id="bgImg" data-s="a/bg2.webp" style="left:0;top:0;width:2360px;height:1655px" alt="">
     <svg id="plateSvg" class="abs noev" width="2360" height="1655" viewBox="0 0 2360 1655" style="left:0;top:0">
       <defs><filter id="pshadow" x="-10%" y="-40%" width="120%" height="180%"><feGaussianBlur stdDeviation="10"/></filter></defs>
       <ellipse cx="1179" cy="1206" rx="705" ry="146" fill="#7c86ad" opacity=".45" filter="url(#pshadow)"/>
@@ -722,7 +723,7 @@ button:focus-visible{outline:4px solid var(--navy);outline-offset:4px;border-rad
 
   <!-- STOREFRONT (slides in on shipping) -->
   <div id="store" class="layer noev">
-    <img class="abs" data-s="a/storefront_bg.jpg" style="left:0;top:0;width:2360px;height:1647px" alt="">
+    <img class="abs" data-s="a/storefront_bg.webp" style="left:0;top:0;width:2360px;height:1647px" alt="">
     <svg class="abs" width="2360" height="1655" viewBox="0 0 2360 1655" style="left:0;top:0">
       <path d="M656.5 1233.9 V1273.3 A545 163.4 0 0 0 1746.5 1273.3 V1233.9 Z" fill="#cbe5ea" stroke="#756cab" stroke-width="2.8"/>
       <ellipse cx="1201.5" cy="1233.9" rx="545" ry="163.4" fill="#fff" stroke="#756cab" stroke-width="2.8"/>
@@ -805,15 +806,15 @@ button:focus-visible{outline:4px solid var(--navy);outline-offset:4px;border-rad
 
   <!-- REVIEW -->
   <div id="rv" class="layer" hidden>
-    <div class="layer rvs" id="rv1"><img class="abs" data-src="a/rv/bg1.jpg" style="left:0;top:0;width:2360px;height:1655px" alt=""><div id="rv1Cake" class="layer noev"></div></div>
-    <div class="layer rvs" id="rv2"><img class="abs" data-src="a/rv/bg2.jpg" style="left:0;top:0;width:2360px;height:1655px" alt=""><div id="rv2n" class="nr"></div></div>
-    <div class="layer rvs" id="rv3"><img class="abs" data-src="a/rv/bg3.jpg" style="left:0;top:0;width:2360px;height:1655px" alt=""><div id="rv3n" class="nr"></div>
+    <div class="layer rvs" id="rv1"><img class="abs" data-src="a/rv/bg1.webp" style="left:0;top:0;width:2360px;height:1655px" alt=""><div id="rv1Cake" class="layer noev"></div></div>
+    <div class="layer rvs" id="rv2"><img class="abs" data-src="a/rv/bg2.webp" style="left:0;top:0;width:2360px;height:1655px" alt=""><div id="rv2n" class="nr"></div></div>
+    <div class="layer rvs" id="rv3"><img class="abs" data-src="a/rv/bg3.webp" style="left:0;top:0;width:2360px;height:1655px" alt=""><div id="rv3n" class="nr"></div>
       <div class="bar" id="barOp" style="left:402px;width:756px;background-color:rgba(178,52,58,.86)"><div class="nr" style="color:#FBF4E8"></div></div>
       <div class="bar" id="barIdle" style="left:1202px;width:756px;background-color:rgba(232,196,182,.9)"><div class="nr" style="color:#fff"></div></div>
       <div class="blab" style="left:402px;color:#FBF4E8">操作時長</div><div class="blab" style="left:1202px;color:#fff">空白時長</div></div>
-    <div class="layer rvs" id="rv4"><img class="abs" data-src="a/rv/bg4.jpg" style="left:0;top:0;width:2360px;height:1655px" alt=""><div id="bubs" class="layer noev"></div></div>
-    <div class="layer rvs" id="rv5"><img class="abs" data-src="a/rv/bg5.jpg" style="left:0;top:0;width:2360px;height:1655px" alt=""><div id="rv5n" class="nr"></div></div>
-    <div class="layer rvs" id="rv6"><img class="abs" data-src="a/rv/bg6.jpg" style="left:0;top:0;width:2360px;height:1655px" alt=""><div id="board"></div><div id="bEmpty" hidden>這次沒有受到提示的影響</div>
+    <div class="layer rvs" id="rv4"><img class="abs" data-src="a/rv/bg4.webp" style="left:0;top:0;width:2360px;height:1655px" alt=""><div id="bubs" class="layer noev"></div></div>
+    <div class="layer rvs" id="rv5"><img class="abs" data-src="a/rv/bg5.webp" style="left:0;top:0;width:2360px;height:1655px" alt=""><div id="rv5n" class="nr"></div></div>
+    <div class="layer rvs" id="rv6"><img class="abs" data-src="a/rv/bg6.webp" style="left:0;top:0;width:2360px;height:1655px" alt=""><div id="board"></div><div id="bEmpty" hidden>這次沒有受到提示的影響</div>
       <div id="replay"><img id="rpB" class="rpf" alt=""><img id="rpA" class="rpf" alt=""><div id="rpRings" class="layer" style="width:1080px;height:570px"></div>
         <div id="rpMq"><img alt=""><div></div></div></div>
       <button id="play" aria-label="播放"><svg viewBox="0 0 24 24"><path d="M6 3.8c0-1 1.1-1.6 1.9-1.1l13 8.2c.8.5.8 1.7 0 2.2l-13 8.2C7.1 21.8 6 21.2 6 20.2z" fill="#fff"/></svg><b>重播</b></button>
@@ -895,26 +896,31 @@ const css=(h,s,l)=>`hsl(${norm(h).toFixed(1)} ${clamp(s,0,100).toFixed(1)}% ${cl
 const toHex=rgb=>'#'+rgb.map(v=>v.toString(16).padStart(2,'0')).join('');
 
 // a receipt link (scanned with a phone) shows only the finished picture, never the iPad screens behind it
-if(!/^#r=/.test(location.hash))document.querySelectorAll('img[data-s]').forEach(i=>{i.src=i.dataset.s});
+if(!/^#r=/.test(location.hash)){   // (they wait until the shop door has its own pictures)
+  const put=i=>{if(!i.getAttribute('src'))i.src=i.dataset.s};window.putStatic=()=>document.querySelectorAll('img[data-s]').forEach(put);
+  if(/^#cake$/i.test(location.hash))putStatic();else document.querySelectorAll('img[data-s]').forEach(i=>setTimeout(()=>PIC.when(i.dataset.s,()=>put(i)),0))}
 /* ---------- stage fit ---------- */
 /* ---------- pictures: every file is downloaded through one queue ----------
    a few at a time, what the current screen needs goes first, anything that fails or hangs is asked for again.
    PIC.need(url) → the loaded picture (null after many failed tries) */
 const within=(p,ms,v)=>Promise.race([p,new Promise(r=>setTimeout(()=>r(v),ms))]);
-const PIC=(()=>{const got={},job={},line=[];let run=0,front=0,late=null;const MAX=5,rest=ms=>new Promise(r=>setTimeout(r,ms));
+const PIC=(()=>{const hook={},got={},job={},line=[];let run=0,front=0,late=null;const MAX=5,rest=ms=>new Promise(r=>setTimeout(r,ms));
   const once=(u,ms)=>new Promise(r=>{const im=new Image();im.decoding='async';const end=v=>{clearTimeout(t);im.onload=im.onerror=null;r(v)};
     const t=setTimeout(()=>{end(null);im.src=''},ms);im.onload=()=>end(im);im.onerror=()=>end(null);im.src=u});
   async function fetchPic(u){
     for(let k=0;k<8;k++){
       // phones first ask for the small copy in a/m/ (drawn at the same size on the phone picture), then for the full one
       const small=k<2&&/^#r=/.test(location.hash)&&/^a\/(?:rv\/)?([^\/]+\.webp)$/.exec(u);
-      const im=await once(small?'a/m/'+small[1]:k<2?u:u+'?t='+k,[15000,20000,30000][k]||45000);
-      if(im){got[u]=im;const m=/^a\/([^\/]+)$/.exec(u);if(m){IMG[m[1].replace(/\.webp$/,'')]=im;if(m[1]==='drip_src.webp'){dripSrc=im;late&&late()}}return im}
+      const im=await once(small?'a/m/'+small[1]:k<2?u:u+'?t='+k,[40000,45000,60000][k]||60000);
+      if(im){got[u]=im;(hook[u]||[]).forEach(f=>f());delete hook[u];const m=/^a\/([^\/]+)$/.exec(u);if(m){IMG[m[1].replace(/\.webp$/,'')]=im;if(m[1]==='drip_src.webp'){dripSrc=im;late&&late()}}return im}
       await rest(Math.min(6000,300*2**k)+Math.random()*200)}
     delete job[u];return null}
   const need=u=>{if(got[u])return Promise.resolve(got[u]);if(job[u])return job[u];const i=line.indexOf(u);if(i>=0)line.splice(i,1);return job[u]=fetchPic(u)};
-  const pump=()=>{while(run<MAX&&!front&&line.length){const u=line.shift();if(got[u]||job[u])continue;run++;need(u).finally(()=>{run--;pump()})}if(!run&&!line.length&&later.on)later.on()};
+  const pump=()=>{while(run<MAX&&!front&&line.length){const u=line.shift(),fn=typeof u==='function';if(!fn&&(got[u]||job[u]))continue;run++;(fn?Promise.resolve(u()).catch(()=>{}):need(u)).finally(()=>{run--;pump()})}if(!run&&!line.length&&later.on)later.on()};
   const later=a=>{a.forEach(u=>{if(!got[u]&&!job[u]&&!line.includes(u))line.push(u)});pump()};
+  // move pictures to the head of the queue / run something once a picture is here
+  const first=a=>{const w=a.filter(u=>!got[u]&&!job[u]);w.forEach(u=>{const i=line.indexOf(u);if(i>=0)line.splice(i,1)});line.unshift(...w);pump()};
+  const when=(u,f)=>got[u]?f():(hook[u]=hook[u]||[]).push(f);
   // a picture on the page that did not arrive: keep the broken mark hidden, fetch it again and put it in
   const mend=el=>{const svg=el.namespaceURI!=='http://www.w3.org/1999/xhtml',at=svg?'href':'src',u=(el.getAttribute(at)||'').split('?')[0];
     if(!/^(a|q)\//.test(u)||el._mend||(el._tries||0)>6)return;el._mend=true;el._tries=(el._tries||0)+1;if(!svg)el.classList.add('imgx');
@@ -928,7 +934,7 @@ const PIC=(()=>{const got={},job={},line=[];let run=0,front=0,late=null;const MA
     finally{front--;pump()}};
   // pictures written straight into the page may have failed before this script ran
   const scan=()=>document.querySelectorAll('img[src],image[href]').forEach(i=>{if(i.tagName!=='IMG'||(i.complete&&!i.naturalWidth))mend(i)});
-  return {scan,need,later,wire,shown,has:u=>!!got[u],onDrip:f=>{late=f},onIdle:f=>{later.on=()=>{later.on=null;f()}}}})();
+  return {scan,need,later,first,when,wire,shown,has:u=>!!got[u],onDrip:f=>{late=f},onIdle:f=>{later.on=()=>{later.on=null;f()}}}})();
 const stage=document.getElementById('stage'), vp=document.getElementById('vp');
 let SC=1, OX=0, OY=0;
 function fit(){
@@ -1581,24 +1587,43 @@ function hideMarquee(){peekHide()}
 // (a receipt link opened on a phone never loads the 4 MB music file)
 // ver.261222: two pieces of music — 'main' for the quiz and from shipping to the end of the review, 'deco' while decorating;
 // switching cross-fades them (through Web Audio gain nodes, because the iPad ignores audio.volume)
-const MUS=/^#r=/.test(location.hash)?null:{main:new Audio('a/bgm.mp3'),deco:new Audio('a/bgm_deco.mp3')};
-const MUS_VOL=.4;let musCur='main',musG={},musFade={};
-if(MUS)Object.values(MUS).forEach(a=>{a.loop=true;a.preload=a===MUS.main?'auto':'none';a.volume=MUS_VOL});
-const BGM=MUS&&MUS.main;
+// each piece also has a 25 s opening (…_start.mp3) that downloads in a moment: it plays from the very first tap and hands over
+// to the full piece as soon as that has arrived
+const MUS=/^#r=/.test(location.hash)?null:{main:new Audio(),deco:new Audio()};
+const MUS_FILE={main:'a/bgm',deco:'a/bgm_deco'},MUS_VOL=.4;let musCur='main',musG={},musEl={},musFade={},musHead={},musNow={};
+if(MUS)Object.values(MUS).forEach(a=>{a.loop=true;a.preload='auto';a.volume=MUS_VOL});
+const musGet=u=>fetch(u).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()});
+const musOpen=k=>musHead[k]||(musHead[k]=musGet(MUS_FILE[k]+'_start.mp3').then(b=>{const C=window.OfflineAudioContext||window.webkitOfflineAudioContext,c=new C(2,44100,44100);return new Promise((ok,no)=>c.decodeAudioData(b,ok,no))}).then(b=>{musHead[k].buf=b;if(musStarted&&musCur===k)musPlay(k);return b}).catch(()=>{}));
+const musFull=async k=>{const a=MUS[k];if(a.getAttribute('src'))return;let u=MUS_FILE[k]+'.mp3';
+  for(let i=0;i<4;i++){try{u=URL.createObjectURL(new Blob([await musGet(u)],{type:'audio/mpeg'}));break}catch(e){if(location.protocol==='file:')break;await new Promise(r=>setTimeout(r,1500*(i+1)))}}
+  if(/^blob:/.test(u))a.addEventListener('error',()=>{a.src=MUS_FILE[k]+'.mp3';a.load();if(musNow[k])musNow[k].over=false},{once:true});   // where blob music is not allowed
+  a.src=u;a.load();if(musStarted&&musCur===k)musPlay(k)};
 let actx=null,clickBuf=null,doorBuf=null,doorP=null;
 // fetched up front so the door bell is ready on the very first tap
 const SFX_RAW=RECEIPT_HASH()?{}:{click:fetch('a/click.mp3').then(r=>r.arrayBuffer()),door:fetch('a/door.mp3').then(r=>r.arrayBuffer())};
 function RECEIPT_HASH(){return /^#r=/.test(location.hash)}
 function musWire(){if(!MUS||!actx||musG.main)return;
-  try{for(const k in MUS){const src=actx.createMediaElementSource(MUS[k]),g=actx.createGain();MUS[k].volume=1;g.gain.value=k===musCur?MUS_VOL:0;src.connect(g);g.connect(actx.destination);musG[k]=g}}catch(e){musG={}}}
+  try{for(const k in MUS){const src=actx.createMediaElementSource(MUS[k]),e=actx.createGain(),g=actx.createGain();MUS[k].volume=1;e.gain.value=1;g.gain.value=k===musCur?MUS_VOL:0;src.connect(e);e.connect(g);g.connect(actx.destination);musG[k]=g;musEl[k]=e}}catch(e){musG={}}}
+// play piece k: the full file when it is here, its opening until then
+function musPlay(k){const a=MUS[k],full=!!a.getAttribute('src'),h=musHead[k]&&musHead[k].buf;
+  if(!full){if(h&&actx&&musG[k]&&!musNow[k]){const s=actx.createBufferSource(),g=actx.createGain();s.buffer=h;s.loop=true;g.connect(musG[k]);s.connect(g);s.start();musNow[k]={s,g,t:actx.currentTime,d:h.duration}}
+    return}
+  const n=musNow[k];
+  if(!n){if(a.paused)a.play().catch(()=>{});return}
+  if(n.over)return;n.over=true;
+  const e=musEl[k].gain;e.setValueAtTime(0,actx.currentTime);
+  const pos=()=>(actx.currentTime-n.t)%n.d;try{a.currentTime=pos()}catch(x){}
+  a.play().then(()=>{try{a.currentTime=pos()+.03}catch(x){}
+    const t=actx.currentTime+.15;e.setValueAtTime(0,t);e.linearRampToValueAtTime(1,t+1.2);n.g.gain.setValueAtTime(1,t);n.g.gain.linearRampToValueAtTime(0,t+1.2);
+    setTimeout(()=>musCut(k,n),1600)}).catch(()=>{n.over=false;e.setValueAtTime(1,actx.currentTime)})}
+function musCut(k,n=musNow[k]){if(!n)return;try{n.s.stop()}catch(e){}if(musNow[k]===n)musNow[k]=null}
 function musLevel(k,v,dur){const a=MUS[k],g=musG[k];cancelAnimationFrame(musFade[k]);
   if(g){const now=actx.currentTime;g.gain.cancelScheduledValues(now);g.gain.setValueAtTime(g.gain.value,now);g.gain.linearRampToValueAtTime(v,now+dur/1000);return}
   const v0=a.volume,t0=performance.now();const step=t=>{const p=Math.min(1,(t-t0)/dur);a.volume=Math.min(1,Math.max(0,v0+(v-v0)*p));if(p<1)musFade[k]=requestAnimationFrame(step)};musFade[k]=requestAnimationFrame(step)}
 function setMusic(k,dur=1800,restart=false){if(!MUS||k===musCur)return;const old=musCur;musCur=k;
-  const a=MUS[k];if(restart){try{a.currentTime=0}catch(e){}}if(!musG[k])a.volume=0;musLevel(k,MUS_VOL,dur);if(a.paused&&musStarted)a.play().catch(()=>{});
-  musLevel(old,0,dur);clearTimeout(setMusic['t'+old]);setMusic['t'+old]=setTimeout(()=>{if(musCur!==old)MUS[old].pause()},dur+100)}
+  const a=MUS[k];if(restart){try{a.currentTime=0}catch(e){}}if(!musG[k])a.volume=0;if(restart&&!(musNow[k]&&musNow[k].over))musCut(k);musLevel(k,MUS_VOL,dur);if(musStarted)musPlay(k);
+  musLevel(old,0,dur);clearTimeout(setMusic['t'+old]);setMusic['t'+old]=setTimeout(()=>{if(musCur!==old){MUS[old].pause();musCut(old)}},dur+100)}
 let musStarted=false;
-if(MUS){const p=MUS.main.play();if(p&&p.then)p.then(()=>{musStarted=true}).catch(()=>{})}
 // in Safari (not the home-screen app) the address bar takes space: on the first tap go full screen so the stage fills the iPad
 let fsAsked=false;
 function goFull(){
@@ -1614,7 +1639,8 @@ function unlockAudio(){
     const load=(f,set)=>f.then(b=>new Promise((ok,no)=>actx.decodeAudioData(b.slice(0),ok,no))).then(set).catch(()=>{});
     load(SFX_RAW.click,d=>clickBuf=d);doorP=load(SFX_RAW.door,d=>doorBuf=d);musWire()}catch(e){}}
   if(actx&&actx.state==='suspended')actx.resume().catch(()=>{});
-  if(MUS&&MUS[musCur].paused){musStarted=true;MUS[musCur].play().catch(()=>{})}
+  if(MUS){if(!musStarted){musStarted=true;for(const k in MUS)if(!MUS[k].getAttribute('src')){const p=MUS[k].play();p&&p.catch&&p.catch(()=>{})}}   // a tap allows both pieces to sound later on
+    musPlay(musCur)}
 }
 ['pointerdown','touchend','click'].forEach(ev=>addEventListener(ev,unlockAudio,{capture:true,passive:true}));
 function playBuf(buf,vol){if(!actx||!buf)return;try{const s=actx.createBufferSource(),g=actx.createGain();g.gain.value=vol;s.buffer=buf;s.connect(g);g.connect(actx.destination);s.start()}catch(e){}}
@@ -1872,7 +1898,8 @@ function doShip(){setMusic('main',1800,true);
   $('ui').classList.add('off');panel.classList.remove('collapsed');
   loadReviewImages();
   const ready7=buildReceipt();
-  shelfFlow(()=>{
+  shelfFlow(async()=>{
+    await within(rvPic(1),8000);
     // the cake glides from the shop window onto the paper while the page fades in underneath it
     cakeClone($('rv1Cake'),1222,653,.653);buildReview();
     const cl=$('rv1Cake').firstChild,bg=$('rv1').querySelector(':scope > img'),fin=cl.style.transform;
@@ -1884,7 +1911,8 @@ function doShip(){setMusic('main',1800,true);
     setTimeout(()=>{if(rvIdx)rcvReady.then(()=>{if(!replayReady)buildReplays()})},1800);
   });
 }
-function loadReviewImages(){document.querySelectorAll('#rv img[data-src]').forEach(im=>{if(!im.src)im.src=im.dataset.src})}
+const rvPic=i=>{const im=$('rv'+i).querySelector(':scope > img');return i===7?rcvReady:im?PIC.need(im.dataset.src).then(()=>im.decode()).catch(()=>{}):Promise.resolve()};
+function loadReviewImages(){PIC.first(PICS.rv);document.querySelectorAll('#rv img[data-src]').forEach(im=>{if(!im.src)im.src=im.dataset.src})}
 // clone the decorated cake; (cx,ty) = where the centre of the cake top lands, k = scale
 function cakeClone(host,cx,ty,k){
   host.innerHTML='';const clone=$('rig').cloneNode(true);clone.removeAttribute('id');clone.style.transition='none';
@@ -1922,7 +1950,9 @@ function rvShow(i){
   if(i===6&&prev!==6&&boardLines.length)setTimeout(()=>{if(rvIdx===6&&!$('play').classList.contains('small'))$('play').click()},700);
   if(i===2||i===5)[$('rv2n'),$('rv5n')].forEach(e=>{e.classList.remove('rvpop');void e.offsetWidth;e.classList.add('rvpop')});
 }
-$('rvNext').onclick=()=>{if(rvIdx<7)rvShow(rvIdx===4?6:rvIdx+1)};
+let rvWait=false;
+$('rvNext').onclick=async()=>{if(rvIdx>=7||rvWait)return;const from=rvIdx,to=from===4?6:from+1,B=$('rvNext');rvWait=true;
+  const t=setTimeout(()=>B.classList.add('wait'),250);await within(rvPic(to),10000);clearTimeout(t);B.classList.remove('wait');rvWait=false;if(rvIdx===from)rvShow(to)};
 $('rvHome').onclick=()=>restart();
 const NAVY='#AA1F25';   // ver.261222: review numbers follow the new red palette
 function buildReview(){
@@ -2013,7 +2043,7 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const FW=1080,FH=570;
 function sceneCanvas(cake){ // cake drawn over the decorating table, same coordinates as the editor
   const c=document.createElement('canvas');c.width=2360;c.height=1655;const x=c.getContext('2d');
-  if(IMG['bg2.jpg'])x.drawImage(IMG['bg2.jpg'],0,0,2360,1655);else{x.fillStyle='#e6ecf4';x.fillRect(0,0,2360,1655)}
+  if(IMG['bg2'])x.drawImage(IMG['bg2'],0,0,2360,1655);else{x.fillStyle='#e6ecf4';x.fillRect(0,0,2360,1655)}
   x.fillStyle='#efefef';x.beginPath();x.ellipse(1179,1197.5,713,146,0,0,Math.PI);x.lineTo(466,1159.5);x.ellipse(1179,1159.5,713,146,0,Math.PI,0,true);x.fill();
   x.fillStyle='#fff';x.beginPath();x.ellipse(1179,1159.5,713,146,0,0,Math.PI*2);x.fill();
   x.drawImage(cake,0,0);return c}
@@ -2148,8 +2178,9 @@ function buildReceipt(){return rcvReady=(async()=>{
   if(!RECEIPT)try{await within(Promise.all(['400','700'].map(w=>document.fonts.load(`${w} 40px "GenSenRounded2 TW"`,'你'))),4000)}catch(e){}
   const CIRC={fruit:'fruit',cookie:'cookie',gem:'gem',flower:'flower',bow:'bow',special:'special'};
   const spSrc=(SPECIAL[R.T]||SPECIAL.R).map(sp=>typeof sp==='string'?sp:sp.caramel?'sp_caramel':'bead_'+sp.cream);
-  const [bg,tint,cake,...rest]=await Promise.all([RECEIPT?null:loadImg('a/rv/bg8.jpg'),RECEIPT?null:loadImg('a/rv/bg8_tint.webp'),cakeCanvas(),...DEC.map(k=>loadImg(`a/rv/c8_${CIRC[k]}.webp`)),...spSrc.map(s=>loadImg(`a/${s}.webp`))]);
+  const [bg,tint,cake,...rest]=await Promise.all([RECEIPT?null:loadImg('a/rv/bg8.webp'),RECEIPT?null:loadImg('a/rv/bg8_tint.webp'),cakeCanvas(),...DEC.map(k=>loadImg(`a/rv/c8_${CIRC[k]}.webp`)),...spSrc.map(s=>loadImg(`a/${s}.webp`))]);
   const circ=rest.slice(0,DEC.length),spImg=rest.slice(DEC.length);RCX={bg,cake,circ,spImg};if(RECEIPT)return;   // the phone picture is painted by portraitCanvas
+  if(!bg)PIC.need('a/rv/bg8.webp').then(p=>{if(p&&REC===R)buildReceipt()});
   const c=$('rcv'),x=c.getContext('2d');x.clearRect(0,0,2360,1655);if(bg)x.drawImage(bg,0,0,2360,1655);
   if(tint){const o=document.createElement('canvas');o.width=2360;o.height=1655;const ox=o.getContext('2d');ox.drawImage(tint,0,0);ox.globalCompositeOperation='source-in';ox.fillStyle=T.color;ox.fillRect(0,0,2360,1655);x.drawImage(o,0,0)}
   $('rvHome').style.background=T.color;
@@ -2523,6 +2554,7 @@ function qCut(){ // Q5 → result: "?" over the cake, a knife cuts it, the visit
   qBusy=true;
   const sc={C:0,H:0,R:0,P:0,M:0};qAns.forEach((a,i)=>{const s=SCORE[i+1][a];sc[s[0]]+=2;sc[s[1]]+=1});
   let best='H';[...'HCRPM'].forEach(t=>{if(sc[t]>sc[best])best=t});
+  PIC.first(PICS.type.filter(f=>f.endsWith('_'+best+'.webp')));
   const W=winScene(false),qm=nimg('win_q.webp',WIN.win_q),knife=nimg('win_knife.webp',WIN.win_knife),cut=nimg('win_cut.webp',WIN.win_cut);
   qm.style.opacity=0;knife.style.opacity=0;cut.style.opacity=0;W.el.append(cut,qm,knife);
   const slice=nimg('slice_'+best+'.webp'),plate=nimg('plate_'+best+'.webp');
@@ -3113,7 +3145,7 @@ function qFinish(){
 // add #cake to the link to skip the quiz and open straight on the decorating table
 const CAKE_ONLY=/^#cake$/i.test(location.hash);
 let ready=false,quizDone=CAKE_ONLY;
-function beginEditor(){setMusic('deco');setTimeout(preloadShelf,4000);pvN=0;setStar(quizType);if(curCat)buildTrack();
+function beginEditor(){setMusic('deco');putStatic();setTimeout(preloadShelf,4000);pvN=0;setStar(quizType);if(curCat)buildTrack();
   // a short note first: special materials carry a red star in the menu
   const H=$('sphint');H.classList.remove('pg2');H.classList.add('on');$('sphintNext').onclick=()=>H.classList.add('pg2');
   $('sphintGo').onclick=()=>{H.classList.remove('on');t0=performance.now();opT=[];mqLog=[];undoN=0;peekN=0;lastSum=null;trackActions();startMarquee()}}
@@ -3121,10 +3153,10 @@ function openQuiz(){ // back to the shop door for the next visitor
   setMusic('main',1800,true);quizDone=false;qAns=[];qBusy=false;QL.getAnimations().forEach(a=>a.cancel());QL.style.opacity=1;QL.hidden=false;qDoor();
 }
 // every picture of the site, in the order the visitor meets it
-const PICS={"quiz":["n/sh_cab.webp","n/sv_bgdim.webp","n/sh_ctr_full.webp","n/sh_ctr_half.webp","n/sh_dark.webp","n/sh_dlg.webp","n/sh_lit.webp","n/sh_wall.webp","n/ck2_1.webp","n/ck2_2.webp","n/ck2_3.webp","n/ck2_4.webp","n/ck2_5.webp","n/bgQ1.webp","n/q1_arrow.webp","n/q1_card_A.webp","n/q1_card_B.webp","n/q1_card_C.webp","n/q1_card_D.webp","n/q1_card_E.webp","n/pill1.webp","n/pill2.webp","n/pill3.webp","n/pill4.webp","n/pill5.webp","n/bgQ2.webp","n/q2_boom.webp","n/q2_box.webp","n/q2_flat.webp","n/q2_s_A.webp","n/q2_s_B.webp","n/q2_s_C.webp","n/q2_s_D.webp","n/q2_s_E.webp","n/q2_say.webp","n/q2_u_A.webp","n/q2_u_B.webp","n/q2_u_C.webp","n/q2_u_D.webp","n/q2_u_E.webp","n/q3_ing_A.webp","n/q3_ing_B.webp","n/q3_ing_C.webp","n/q3_ing_D.webp","n/q3_ing_E.webp","n/q3_s_A.webp","n/q3_s_B.webp","n/q3_s_C.webp","n/q3_s_D.webp","n/q3_s_E.webp","n/q3_u_A.webp","n/q3_u_B.webp","n/q3_u_C.webp","n/q3_u_D.webp","n/q3_u_E.webp","n/q3b_A.webp","n/q3b_B.webp","n/q3b_C.webp","n/q3b_D.webp","n/q3b_E.webp","n/q3bowl.webp","n/q3stick.webp","n/q3top_bowl.webp","n/q3top_cream.webp","n/q3top_peak.webp","n/q3top_swirl.webp","n/q4_A.webp","n/q4_B.webp","n/q4_C.webp","n/q4_D.webp","n/q4_E.webp","n/q4_cake.webp","n/q4_fall.webp","n/win_bg.webp","n/win_bgd.webp","n/win_cake.webp","n/win_cut.webp","n/win_knife.webp","n/win_q.webp","n/win_stand.webp","n/sp_bg.webp","n/sp_btn.webp","n/sp_frame.webp","n/sp_star_C.webp","n/sp_star_H.webp","n/sp_star_M.webp","n/sp_star_P.webp","n/sp_star_R.webp","n/sp_white.webp","n/q5_card_A.webp","n/q5_card_B.webp","n/q5_card_C.webp","n/q5_card_D.webp","n/q5_card_E.webp","n/q5_s_A.webp","n/q5_s_B.webp","n/q5_s_C.webp","n/q5_s_D.webp","n/q5_s_E.webp","n/q5_u_A.webp","n/q5_u_B.webp","n/q5_u_C.webp","n/q5_u_D.webp","n/q5_u_E.webp","n/q5cake.webp","n/q5t_A.webp","n/q5t_B.webp","n/q5t_C.webp","n/q5t_D.webp","n/q5t_E.webp","n/say_avatar.webp","n/say_bubble.webp","n/say_bubble_w.webp","q5_q.webp","q5_lit.webp"],"late":["q/n/cs_bg.webp","q/n/cs_card_b.webp","q/n/cs_card_br.webp","q/n/cs_card_g.webp","q/n/cs_card_p.webp","q/n/cs_card_y.webp","q/n/cs_glass.webp","q/n/cs_in_b.webp","q/n/cs_in_br.webp","q/n/cs_in_g.webp","q/n/cs_in_p.webp","q/n/cs_in_y.webp","q/n/plate_C.webp","q/n/plate_H.webp","q/n/plate_M.webp","q/n/plate_P.webp","q/n/plate_R.webp","q/n/slice_C.webp","q/n/slice_H.webp","q/n/slice_M.webp","q/n/slice_P.webp","q/n/slice_R.webp","q/n/sv_bg.webp","q/n/sv_dlg.webp","q/n/sv_plate.webp","q/res/bg0_C.webp","q/res/bg0_H.webp","q/res/bg0_M.webp","q/res/bg0_P.webp","q/res/bg0_R.webp","q/res/btn_C.webp","q/res/btn_H.webp","q/res/btn_M.webp","q/res/btn_P.webp","q/res/btn_R.webp","q/res/cake_C.webp","q/res/cake_H.webp","q/res/cake_M.webp","q/res/cake_P.webp","q/res/cake_R.webp","q/res/rib_C.webp","q/res/rib_H.webp","q/res/rib_M.webp","q/res/rib_P.webp","q/res/rib_R.webp","a/peek_face_1.webp","a/peek_face_2.webp","a/peek_face_3.webp","a/peek_hand_1.webp","a/peek_hand_2.webp","a/peek_hand_3.webp","a/shelf_bg.jpg","a/shelf_btn.webp","a/star_C.webp","a/star_H.webp","a/star_M.webp","a/star_P.webp","a/star_R.webp","a/starx_C.webp","a/starx_H.webp","a/starx_M.webp","a/starx_P.webp","a/starx_R.webp","a/rv/bg1.jpg","a/rv/bg2.jpg","a/rv/bg3.jpg","a/rv/bg4.jpg","a/rv/bg5.jpg","a/rv/bg6.jpg","a/rv/bg8.jpg","a/rv/bg8_tint.webp","a/rv/bub_bow.webp","a/rv/bub_cookie.webp","a/rv/bub_flower.webp","a/rv/bub_fruit.webp","a/rv/bub_gem.webp","a/rv/bub_special.webp","a/rv/c8_bow.webp","a/rv/c8_cookie.webp","a/rv/c8_flower.webp","a/rv/c8_fruit.webp","a/rv/c8_gem.webp","a/rv/c8_special.webp","a/rv/next.webp"]};
+const PICS={"quiz":["n/sh_cab.webp","n/sv_bgdim.webp","n/sh_ctr_full.webp","n/sh_ctr_half.webp","n/sh_dark.webp","n/sh_dlg.webp","n/sh_lit.webp","n/sh_wall.webp","n/ck2_1.webp","n/ck2_2.webp","n/ck2_3.webp","n/ck2_4.webp","n/ck2_5.webp","n/bgQ1.webp","n/q1_arrow.webp","n/q1_card_A.webp","n/q1_card_B.webp","n/q1_card_C.webp","n/q1_card_D.webp","n/q1_card_E.webp","n/pill1.webp","n/pill2.webp","n/pill3.webp","n/pill4.webp","n/pill5.webp","n/bgQ2.webp","n/q2_boom.webp","n/q2_box.webp","n/q2_flat.webp","n/q2_s_A.webp","n/q2_s_B.webp","n/q2_s_C.webp","n/q2_s_D.webp","n/q2_s_E.webp","n/q2_say.webp","n/q2_u_A.webp","n/q2_u_B.webp","n/q2_u_C.webp","n/q2_u_D.webp","n/q2_u_E.webp","n/q3_ing_A.webp","n/q3_ing_B.webp","n/q3_ing_C.webp","n/q3_ing_D.webp","n/q3_ing_E.webp","n/q3_s_A.webp","n/q3_s_B.webp","n/q3_s_C.webp","n/q3_s_D.webp","n/q3_s_E.webp","n/q3_u_A.webp","n/q3_u_B.webp","n/q3_u_C.webp","n/q3_u_D.webp","n/q3_u_E.webp","n/q3b_A.webp","n/q3b_B.webp","n/q3b_C.webp","n/q3b_D.webp","n/q3b_E.webp","n/q3bowl.webp","n/q3stick.webp","n/q3top_bowl.webp","n/q3top_cream.webp","n/q3top_peak.webp","n/q3top_swirl.webp","n/q4_A.webp","n/q4_B.webp","n/q4_C.webp","n/q4_D.webp","n/q4_E.webp","n/q4_cake.webp","n/q4_fall.webp","n/win_cake.webp","n/win_cut.webp","n/win_knife.webp","n/win_q.webp","n/win_stand.webp","n/sp_bg.webp","n/sp_btn.webp","n/sp_frame.webp","n/sp_star_C.webp","n/sp_star_H.webp","n/sp_star_M.webp","n/sp_star_P.webp","n/sp_star_R.webp","n/sp_white.webp","n/q5_card_A.webp","n/q5_card_B.webp","n/q5_card_C.webp","n/q5_card_D.webp","n/q5_card_E.webp","n/q5_s_A.webp","n/q5_s_B.webp","n/q5_s_C.webp","n/q5_s_D.webp","n/q5_s_E.webp","n/q5_u_A.webp","n/q5_u_B.webp","n/q5_u_C.webp","n/q5_u_D.webp","n/q5_u_E.webp","n/q5cake.webp","n/q5t_A.webp","n/q5t_B.webp","n/q5t_C.webp","n/q5t_D.webp","n/q5t_E.webp","n/say_avatar.webp","n/say_bubble.webp","n/say_bubble_w.webp","q5_q.webp","q5_lit.webp"],"type":["q/n/plate_C.webp","q/n/plate_H.webp","q/n/plate_M.webp","q/n/plate_P.webp","q/n/plate_R.webp","q/n/slice_C.webp","q/n/slice_H.webp","q/n/slice_M.webp","q/n/slice_P.webp","q/n/slice_R.webp","q/res/bg0_C.webp","q/res/bg0_H.webp","q/res/bg0_M.webp","q/res/bg0_P.webp","q/res/bg0_R.webp","q/res/btn_C.webp","q/res/btn_H.webp","q/res/btn_M.webp","q/res/btn_P.webp","q/res/btn_R.webp","q/res/cake_C.webp","q/res/cake_H.webp","q/res/cake_M.webp","q/res/cake_P.webp","q/res/cake_R.webp","q/res/rib_C.webp","q/res/rib_H.webp","q/res/rib_M.webp","q/res/rib_P.webp","q/res/rib_R.webp","a/star_C.webp","a/star_H.webp","a/star_M.webp","a/star_P.webp","a/star_R.webp","a/starx_C.webp","a/starx_H.webp","a/starx_M.webp","a/starx_P.webp","a/starx_R.webp"],"late":["q/n/cs_bg.webp","q/n/cs_card_b.webp","q/n/cs_card_br.webp","q/n/cs_card_g.webp","q/n/cs_card_p.webp","q/n/cs_card_y.webp","q/n/cs_glass.webp","q/n/cs_in_b.webp","q/n/cs_in_br.webp","q/n/cs_in_g.webp","q/n/cs_in_p.webp","q/n/cs_in_y.webp","q/n/sv_bg.webp","q/n/sv_dlg.webp","q/n/sv_plate.webp","a/peek_face_1.webp","a/peek_face_2.webp","a/peek_face_3.webp","a/peek_hand_1.webp","a/peek_hand_2.webp","a/peek_hand_3.webp","a/shelf_bg.webp","a/shelf_btn.webp"],"rv":["a/rv/bg1.webp","a/rv/bg2.webp","a/rv/bg3.webp","a/rv/bg4.webp","a/rv/bg5.webp","a/rv/bg6.webp","a/rv/bg8.webp","a/rv/bg8_tint.webp","a/rv/bub_bow.webp","a/rv/bub_cookie.webp","a/rv/bub_flower.webp","a/rv/bub_fruit.webp","a/rv/bub_gem.webp","a/rv/bub_special.webp","a/rv/c8_bow.webp","a/rv/c8_cookie.webp","a/rv/c8_flower.webp","a/rv/c8_fruit.webp","a/rv/c8_gem.webp","a/rv/c8_special.webp","a/rv/next.webp"]};
 PIC.scan();if(CAKE_ONLY||RECEIPT)QL.hidden=true;else openQuiz();
 /* ---------- boot ---------- */
-const PRE=['finger.webp','mq_0.webp','mq_1.webp','mq_2.webp','mq_3.webp','mq_4.webp','bg2.jpg','storefront_bg.jpg','drip_src.webp','dlg_r.webp','dlg_p.webp','dlg_g.webp','dlg_y.webp','dlg_t.webp','face_0.webp','face_1.webp','face_2.webp',...[0,1,2,3,4,5].map(i=>`cakem_${i}.webp`),...Object.keys(SPMETA).map(k=>k+'.webp')];
+const PRE=['finger.webp','mq_0.webp','mq_1.webp','mq_2.webp','mq_3.webp','mq_4.webp','bg2.webp','storefront_bg.webp','drip_src.webp','dlg_r.webp','dlg_p.webp','dlg_g.webp','dlg_y.webp','dlg_t.webp','face_0.webp','face_1.webp','face_2.webp',...[0,1,2,3,4,5].map(i=>`cakem_${i}.webp`),...Object.keys(SPMETA).map(k=>k+'.webp')];
 Object.values(META).forEach(l=>Array.isArray(l)&&l.forEach(it=>{if(it.id){PRE.push(it.id+'.webp');if(it.place)PRE.push(it.place+'.webp')}}));
 for(let i=0;i<13;i++)PRE.push(`bead_${i}.webp`);
 META.cookie.forEach(c=>(c.pieces||[]).forEach(p=>PRE.push(p[0]+'.webp')));
@@ -3134,20 +3166,28 @@ let n=0;
 const RDATA=RECEIPT?(async()=>unpack(decodeURIComponent(location.hash.slice(3))))().catch(()=>null):null;
 const preload=f=>PIC.need('a/'+f);
 let ldT=0;const hideLoader=()=>{const ld=$('loader');ld.style.opacity=0;clearTimeout(ldT);ldT=setTimeout(()=>{ld.style.display='none'},500)};
-ldShow=()=>{const ld=$('loader');clearTimeout(ldT);ld.style.display='';ld.style.opacity=1;PRE.forEach(preload);setTimeout(()=>editorReady(),25000)};
+ldShow=()=>{const ld=$('loader');clearTimeout(ldT);ld.style.display='';ld.style.opacity=1;setTimeout(()=>editorReady(),6000)};
 PIC.onDrip(()=>{if(ready)render()});
 if(RECEIPT){
   openReceipt();
 }else{
   // the door opens as soon as its own pictures are in; the rest arrives in the order the visitor will meet it
-  if(!CAKE_ONLY)Promise.all([doorPics,within(document.fonts.ready,4000)]).then(hideLoader);
-  const S1=PICS.quiz.map(f=>'q/'+f),S3=PICS.late;
-  if(!CAKE_ONLY)PIC.later(S1);
-  PIC.onIdle(()=>{if(MUS){MUS.deco.preload='auto';if(MUS.deco.readyState===0&&MUS.deco.paused)MUS.deco.load()}});
-  PIC.later([...PRE.map(f=>'a/'+f),...S3]);
+  if(!CAKE_ONLY)Promise.all([doorPics,within(document.fonts.ready,4000),doorPics.then(()=>within(musOpen('main'),5000))]).then(hideLoader);
+  // what the decorating table needs before it can open; everything else in the drawers comes in while the visitor decorates
+  const DESK=['a/bg2.webp','a/sphint1.webp','a/sphint2.webp','a/finger.webp','a/drip_src.webp',...[0,1,2,3,4,5].map(i=>`a/cakem_${i}.webp`)];
+  const S1=PICS.quiz.map(f=>'q/'+f),cut=S1.indexOf('q/n/q2_u_E.webp')+1,full=k=>()=>musFull(k),open=k=>()=>musOpen(k);
+  const line=CAKE_ONLY?[open('deco'),full('deco')]:[open('main'),...S1.slice(0,cut),...DESK,open('deco'),...S1.slice(cut),full('main'),...PICS.type,...PRE.map(f=>'a/'+f),full('deco')];
+  const go=()=>{PIC.later([...line,...PICS.late,...PICS.rv,...(CAKE_ONLY?PICS.type:[]),full('main')]);PIC.onIdle(keepAll)};
+  if(CAKE_ONLY)go();else Promise.race([doorPics,new Promise(r=>setTimeout(r,8000))]).then(go);
   if(CAKE_ONLY)PRE.forEach(preload);
-  Promise.all(PRE.map(f=>new Promise(r=>{const w=()=>PIC.has('a/'+f)?r():setTimeout(w,200);w()}))).then(()=>editorReady());
+  Promise.all((CAKE_ONLY?PRE.map(f=>'a/'+f):DESK).map(u=>new Promise(r=>PIC.when(u,r)))).then(()=>editorReady());
 }
+// sw.js keeps every file on the iPad (checked against the list in #files), so later visits do not wait for the network
+function keepAll(){if(!navigator.serviceWorker||!SW_ON)return;
+  const u=[...PICS.quiz.map(f=>'q/'+f),...PICS.type,...PICS.late,...PICS.rv,...PRE.map(f=>'a/'+f),...['bgm','bgm_deco','bgm_start','bgm_deco_start','click','door'].map(f=>`a/${f}.mp3`),'a/gensen-R.woff','a/gensen-B.woff','a/genwan-sb.woff','a/qrcode.js','q/n/st_bg.webp','q/n/st_close.webp','q/n/st_open.webp','q/n/st_glow.webp','a/sphint1.webp','a/sphint2.webp'];
+  navigator.serviceWorker.ready.then(r=>r.active.postMessage({keep:[...new Set(u)]})).catch(()=>{})}
+const SW_ON=!RECEIPT&&/(^|\.)github\.io$|^localhost$/.test(location.hostname);
+if(SW_ON&&navigator.serviceWorker)navigator.serviceWorker.register('sw.js').catch(()=>{});
 function editorReady(){if(ready)return;within(document.fonts.ready,4000).then(()=>{if(ready)return;render();ready=true;if(quizDone){beginEditor();hideLoader()}})}
 </script>
-<script>try{document.querySelector('#peek svg.pb').pauseAnimations()}catch(e){}</script></body></html>
+<script>try{document.querySelector('#peek svg.pb').pauseAnimations()}catch(e){}</script><script type="application/json" id="files">{"a/bead_0.webp":"64b1230d9e","a/bead_1.webp":"3d676e16d8","a/bead_10.webp":"30fc3b2c56","a/bead_11.webp":"d10968d8b7","a/bead_12.webp":"c968fada6d","a/bead_2.webp":"f1707a5701","a/bead_3.webp":"9d66d13fb8","a/bead_4.webp":"a31f825974","a/bead_5.webp":"07f2d84bd3","a/bead_6.webp":"f360a98adb","a/bead_7.webp":"f1486660da","a/bead_8.webp":"01b3638984","a/bead_9.webp":"35ddccf3eb","a/bg2.webp":"ea203a6c33","a/bgm.mp3":"5d84877834","a/bgm_deco.mp3":"67f949da84","a/bgm_deco_start.mp3":"09247f7461","a/bgm_start.mp3":"52da105d77","a/bow_0.webp":"784990465e","a/bow_1.webp":"83fd8e414b","a/bow_2.webp":"4027cb3dfb","a/bow_3.webp":"b00ef4fae5","a/bow_4.webp":"cd67659927","a/bow_5.webp":"749cb101e3","a/cake_0.webp":"9842c0d8c6","a/cake_1.webp":"70f61db80c","a/cake_2.webp":"cb2e7091e7","a/cake_3.webp":"8fb2f3d145","a/cake_4.webp":"82058306b1","a/cake_5.webp":"485789924f","a/cakem_0.webp":"a9407b575a","a/cakem_1.webp":"284d19d0ac","a/cakem_2.webp":"183ee81a8f","a/cakem_3.webp":"1ed708fb02","a/cakem_4.webp":"7764232c16","a/cakem_5.webp":"f1b298065e","a/card.webp":"d9b3d44f72","a/click.mp3":"b8f9985a9c","a/cookie_0.webp":"73c68659b3","a/cookie_1.webp":"3ae95b50b0","a/cookie_10.webp":"84a74f08f9","a/cookie_2.webp":"6037e9bc75","a/cookie_3.webp":"0b21cf0727","a/cookie_4.webp":"487e9e043f","a/cookie_5.webp":"ffa3b410b4","a/cookie_6.webp":"692e610a9f","a/cookie_7.webp":"6b4d5c50e1","a/cookie_8.webp":"5ff4e44ec6","a/cookie_9.webp":"f6e6312de5","a/cream_0.webp":"38466c3c16","a/cream_1.webp":"8cd8ac93d4","a/cream_2.webp":"e3affb454c","a/cream_3.webp":"b8fde95890","a/cream_4.webp":"977667dc0e","a/cream_5.webp":"4eece0ebb4","a/cream_6.webp":"f56651bd5c","a/cream_7.webp":"d88c5b4a1f","a/dlg_g.webp":"a58d903938","a/dlg_p.webp":"8c29c83b44","a/dlg_r.webp":"6f1d4ef5d6","a/dlg_t.webp":"45cc231ca6","a/dlg_y.webp":"59afeb00e6","a/door.mp3":"48f7feba35","a/drip_src.webp":"af79c4e603","a/drizzle_0.webp":"08fde013cc","a/drizzle_1.webp":"7fdab0dedd","a/drizzle_2.webp":"24ad493543","a/drizzle_3.webp":"c3b1a0eb48","a/drizzle_4.webp":"58bfd41f40","a/drizzle_5.webp":"9b5ad7a3c9","a/face_0.webp":"7e36e61275","a/face_1.webp":"7bec1116d3","a/face_2.webp":"2aba7e0c4b","a/finger.webp":"81a3cfc080","a/flower_0.webp":"106a3266b0","a/flower_1.webp":"8c2e0d5f86","a/flower_2.webp":"70dd56b9b2","a/flower_3.webp":"b66dd7a724","a/flower_4.webp":"47b90f7ee1","a/flower_5.webp":"50e85612ea","a/fruit_0.webp":"db822c7ef9","a/fruit_1.webp":"fa42a3ad30","a/fruit_2.webp":"46de13ed1e","a/fruit_3.webp":"7a64a123a3","a/fruit_4.webp":"83112a64c8","a/fruit_5.webp":"7e53bcdff7","a/fruit_6.webp":"07d20137e9","a/fruit_7.webp":"ab047d7132","a/fruit_8.webp":"48db890e00","a/gem_0.webp":"5dabb3c325","a/gem_1.webp":"e81f2fb03d","a/gem_2.webp":"66ad15989d","a/gem_3.webp":"63f92335f0","a/gem_4.webp":"1d83b5bd34","a/gem_5.webp":"7f869d0326","a/gem_6.webp":"0bdf108580","a/gem_7.webp":"538c7a515a","a/gem_8.webp":"66f260a029","a/gensen-B.woff":"e2ebb98915","a/gensen-R.woff":"9f7a5ea06a","a/genwan-sb.woff":"29f212e1aa","a/mq_0.webp":"3e5081951c","a/mq_1.webp":"618dc8698c","a/mq_2.webp":"bab3755e21","a/mq_3.webp":"6c47b9bf85","a/mq_4.webp":"7bdea4715b","a/peek_face_1.webp":"abdd779bbe","a/peek_face_2.webp":"19541c33b5","a/peek_face_3.webp":"f9fc517955","a/peek_hand_1.webp":"ecaa6c8306","a/peek_hand_2.webp":"5b612e14de","a/peek_hand_3.webp":"9925ca70a8","a/piece_10_0.webp":"420b61175e","a/piece_10_1.webp":"b3cd612d19","a/piece_10_2.webp":"1a93ba6a8c","a/piece_10_3.webp":"8ce2633add","a/piece_10_4.webp":"110502fd64","a/piece_10_5.webp":"64b216019b","a/piece_1_0.webp":"a588dd6554","a/piece_2_0.webp":"8632292c58","a/piece_2_1.webp":"1577b03ede","a/piece_2_2.webp":"e27c3408b8","a/piece_3_0.webp":"d86a064f0b","a/piece_3_1.webp":"e389e024a2","a/piece_4_0.webp":"c1b67295a1","a/piece_4_1.webp":"9ebb0acfb0","a/piece_4_2.webp":"4e7a3a434c","a/piece_4_3.webp":"3773042fe7","a/piece_4_4.webp":"0d6ed558bb","a/piece_4_5.webp":"81ec9c1fcd","a/piece_4_6.webp":"b66cbbec59","a/piece_4_7.webp":"146544a126","a/piece_5_0.webp":"167a0d460c","a/piece_5_1.webp":"536a89aaa1","a/piece_5_2.webp":"95b94a2d4b","a/piece_6_0.webp":"d18ee05ff9","a/piece_6_1.webp":"e06b5f0f21","a/piece_7_0.webp":"57468cb73a","a/piece_7_1.webp":"d0d3406371","a/piece_7_2.webp":"e18e52925b","a/piece_8_0.webp":"d479f092c4","a/piece_8_1.webp":"f546d9fb4e","a/piece_8_2.webp":"d27c8228fc","a/piece_9_0.webp":"56353d99ef","a/piece_9_1.webp":"114df589ca","a/piece_9_2.webp":"b6a4a1e074","a/plaid.jpg":"03cd027657","a/pv_bg.jpg":"a05494f08c","a/qrcode.js":"79ec86f828","a/rv/b7_bow.webp":"ddc9a76e3e","a/rv/b7_cookie.webp":"a5f31ac2e1","a/rv/b7_flower.webp":"dd1a34fc21","a/rv/b7_fruit.webp":"b5f14186ac","a/rv/b7_gem.webp":"541b8b003a","a/rv/b7_special.webp":"3765a44608","a/rv/bg1.webp":"bc469cad29","a/rv/bg2.webp":"91c764fe7c","a/rv/bg3.webp":"0c07bb3779","a/rv/bg4.webp":"5140fc57e2","a/rv/bg5.webp":"a65396bc85","a/rv/bg6.webp":"9460ea33a7","a/rv/bg7.jpg":"cf4f7e2ba2","a/rv/bg8.webp":"c2e47c3983","a/rv/bg8_tint.webp":"9c967d7ec0","a/rv/bub_bow.webp":"29ba4b5d35","a/rv/bub_cookie.webp":"86e8ae7631","a/rv/bub_flower.webp":"e94eaa7ce8","a/rv/bub_fruit.webp":"63dfc0a06c","a/rv/bub_gem.webp":"084ca155f1","a/rv/bub_special.webp":"62b14c9ebb","a/rv/c8_bow.webp":"7030d47018","a/rv/c8_cookie.webp":"b379897a07","a/rv/c8_flower.webp":"6a38811bb2","a/rv/c8_fruit.webp":"c52117d617","a/rv/c8_gem.webp":"152d43c724","a/rv/c8_special.webp":"eadf99b821","a/rv/next.webp":"882458a23c","a/shelf_bg.webp":"7b97f7dcac","a/shelf_btn.webp":"3823f57f9c","a/slice_0.webp":"16c2c52148","a/slice_2.webp":"255227a99a","a/slice_3.webp":"89a36a79c1","a/slice_4.webp":"e6ca2a914c","a/slice_5.webp":"301424361d","a/slice_6.webp":"82c1e29afc","a/sp_caramel.webp":"e2d0c48a04","a/sp_chip.webp":"7d661c6f3c","a/sp_cran.webp":"f5b4b03d89","a/sp_grape.webp":"cca32b102a","a/sp_lemon.webp":"d3c3c55d83","a/sp_mchoc.webp":"0a0f24fa7d","a/sp_mcook.webp":"aaf112138d","a/sp_oreo.webp":"389e614add","a/sp_rasp.webp":"8536dd07d4","a/sp_sprk.webp":"687f58fd32","a/sphint1.webp":"622896ef46","a/sphint2.webp":"bf09426e8f","a/star_C.webp":"8299b61fa0","a/star_H.webp":"f016e7302b","a/star_M.webp":"c367ec002f","a/star_P.webp":"eebb78a6e3","a/star_R.webp":"d3f45fd8ab","a/starx_C.webp":"5bf12d5642","a/starx_H.webp":"1f8309393e","a/starx_M.webp":"ae1edbfffd","a/starx_P.webp":"d2477dcda0","a/starx_R.webp":"1d12a56cc2","a/storefront_bg.webp":"6684e935ad","q/n/bgB.webp":"9387b9bbd3","q/n/bgQ1.webp":"318080ab1a","q/n/bgQ2.webp":"1403100982","q/n/bgY.webp":"3638db5734","q/n/bgY5.webp":"019d3a4d74","q/n/ck2_1.webp":"bddf9362d8","q/n/ck2_2.webp":"d870e58489","q/n/ck2_3.webp":"cb70e7175b","q/n/ck2_4.webp":"eb702f7c33","q/n/ck2_5.webp":"3bc24e395f","q/n/clerk_1.webp":"c5a7f631fd","q/n/clerk_2.webp":"555c1d0497","q/n/clerk_3.webp":"c5a7f631fd","q/n/clerk_4.webp":"9f51185260","q/n/clerk_5.webp":"5ca701224b","q/n/cs_bg.webp":"576be23f2d","q/n/cs_card_b.webp":"69a6acf3f9","q/n/cs_card_br.webp":"5e82a3e617","q/n/cs_card_g.webp":"fbd7870f05","q/n/cs_card_p.webp":"f796ad4b82","q/n/cs_card_y.webp":"bfcb9c9071","q/n/cs_glass.webp":"01146cbe6f","q/n/cs_in_b.webp":"8c0c2b61e4","q/n/cs_in_br.webp":"773af6b595","q/n/cs_in_g.webp":"f01e9a3f88","q/n/cs_in_p.webp":"d317631733","q/n/cs_in_y.webp":"329c59956c","q/n/pill1.webp":"0df195e44c","q/n/pill2.webp":"9a9216c155","q/n/pill3.webp":"f3bfcc100b","q/n/pill4.webp":"8efbe75505","q/n/pill5.webp":"31f928c9d3","q/n/plate_C.webp":"ffcc6965c7","q/n/plate_H.webp":"66b90509a1","q/n/plate_M.webp":"fe875d1ade","q/n/plate_P.webp":"58487af0c3","q/n/plate_R.webp":"ec80d59ee3","q/n/q1_arrow.webp":"57eb572835","q/n/q1_card_A.webp":"0ad261470f","q/n/q1_card_B.webp":"83610e6be4","q/n/q1_card_C.webp":"44c0851aec","q/n/q1_card_D.webp":"59a27ee770","q/n/q1_card_E.webp":"5cefc75262","q/n/q2_boom.webp":"0613c0b5ea","q/n/q2_box.webp":"e43ed03ce7","q/n/q2_flat.webp":"e8ab91b3a5","q/n/q2_s_A.webp":"89420b7523","q/n/q2_s_B.webp":"282795ac47","q/n/q2_s_C.webp":"3c87d7f0ab","q/n/q2_s_D.webp":"1b9f3df7b1","q/n/q2_s_E.webp":"a028079315","q/n/q2_say.webp":"76669c5ab0","q/n/q2_u_A.webp":"b2661388b4","q/n/q2_u_B.webp":"7ace4eaad5","q/n/q2_u_C.webp":"3dedcdd8b0","q/n/q2_u_D.webp":"1eb2ba96b6","q/n/q2_u_E.webp":"468478c1df","q/n/q3_ing_A.webp":"8148cd0be2","q/n/q3_ing_B.webp":"d25b1686ed","q/n/q3_ing_C.webp":"18750e290f","q/n/q3_ing_D.webp":"8bee402d30","q/n/q3_ing_E.webp":"d02f6a3937","q/n/q3_s_A.webp":"56023f56bc","q/n/q3_s_B.webp":"68d73a48c4","q/n/q3_s_C.webp":"a479b730fb","q/n/q3_s_D.webp":"890c04f7d4","q/n/q3_s_E.webp":"adbddf2854","q/n/q3_u_A.webp":"8f4bedc33e","q/n/q3_u_B.webp":"78f70ccaaa","q/n/q3_u_C.webp":"82f845abf6","q/n/q3_u_D.webp":"dd54fc055c","q/n/q3_u_E.webp":"23ff59d842","q/n/q3b_A.webp":"58c5755aa9","q/n/q3b_B.webp":"776e048d6e","q/n/q3b_C.webp":"53f4008504","q/n/q3b_D.webp":"0b42d237ce","q/n/q3b_E.webp":"736896dd7c","q/n/q3bowl.webp":"f3f6e402fa","q/n/q3stick.webp":"a3752ce1bf","q/n/q3top_bowl.webp":"ff95bc1185","q/n/q3top_cream.webp":"a912cf3cc9","q/n/q3top_peak.webp":"1ce1e81577","q/n/q3top_swirl.webp":"8cc3fcbb13","q/n/q4_A.webp":"b98f8027b3","q/n/q4_B.webp":"a9860e40c4","q/n/q4_C.webp":"859381e06d","q/n/q4_D.webp":"3d9cd1a1ff","q/n/q4_E.webp":"c22e9eb359","q/n/q4_cake.webp":"247937d2aa","q/n/q4_fall.webp":"d79aa7f680","q/n/q5_card_A.webp":"8e1c5c1c8d","q/n/q5_card_B.webp":"55298fe906","q/n/q5_card_C.webp":"85723f0f2d","q/n/q5_card_D.webp":"a641d6477e","q/n/q5_card_E.webp":"2f1c5926d1","q/n/q5_s_A.webp":"8c14342089","q/n/q5_s_B.webp":"2890661703","q/n/q5_s_C.webp":"42ae002f08","q/n/q5_s_D.webp":"e4dab8a245","q/n/q5_s_E.webp":"eb58e79275","q/n/q5_u_A.webp":"6829f224fb","q/n/q5_u_B.webp":"cfd548b93c","q/n/q5_u_C.webp":"1cd7605bc8","q/n/q5_u_D.webp":"71eadde351","q/n/q5_u_E.webp":"7a969dffc1","q/n/q5cake.webp":"ef17c52181","q/n/q5t_A.webp":"fa42289a9a","q/n/q5t_B.webp":"83e3d5e8a0","q/n/q5t_C.webp":"f0280e7c22","q/n/q5t_D.webp":"c19406e788","q/n/q5t_E.webp":"6023147902","q/n/say_avatar.webp":"2e5112b8b2","q/n/say_bubble.webp":"914ac5f897","q/n/say_bubble_w.webp":"ae57113dae","q/n/sh_cab.webp":"d353504624","q/n/sh_ctr_full.webp":"af16f8fa1a","q/n/sh_ctr_half.webp":"e5dfdaf940","q/n/sh_dark.webp":"98674d2fc7","q/n/sh_dlg.webp":"b925e02373","q/n/sh_lit.webp":"ee3e6543dc","q/n/sh_wall.webp":"9f03d05d19","q/n/slice_C.webp":"6dc9e3671a","q/n/slice_H.webp":"73989a1dbb","q/n/slice_M.webp":"bb0a5ce739","q/n/slice_P.webp":"9337b92f4d","q/n/slice_R.webp":"671d48cacd","q/n/sp_bg.webp":"4653cfdee6","q/n/sp_box_C.webp":"fdda8784e3","q/n/sp_box_H.webp":"de404b502a","q/n/sp_box_M.webp":"b01f9741b8","q/n/sp_box_P.webp":"33c21e0812","q/n/sp_box_R.webp":"9102d8e311","q/n/sp_btn.webp":"34a772035a","q/n/sp_btn_off.webp":"7cae642234","q/n/sp_frame.webp":"d040674329","q/n/sp_star_C.webp":"956bc86969","q/n/sp_star_H.webp":"91bbb4edc6","q/n/sp_star_M.webp":"21f2708a9c","q/n/sp_star_P.webp":"9cda61b587","q/n/sp_star_R.webp":"fa7d58a3da","q/n/sp_white.webp":"67be1e94f8","q/n/st_bg.webp":"b1d6931435","q/n/st_close.webp":"1ace0321b7","q/n/st_glow.webp":"3cc3d3c1d1","q/n/st_open.webp":"936cb79962","q/n/sv_bg.webp":"bff1f1d925","q/n/sv_bgdim.webp":"98c4d6f01c","q/n/sv_dlg.webp":"b2fa7d6220","q/n/sv_plate.webp":"ea5d6172df","q/n/win_bg.webp":"f4bbbe127d","q/n/win_bgd.webp":"77b9d68ea0","q/n/win_cake.webp":"50a9165d49","q/n/win_cut.webp":"b2527b528b","q/n/win_knife.webp":"fd17a2f89d","q/n/win_q.webp":"a6e8db8e02","q/n/win_stand.webp":"fd09b38c2c","q/open.webp":"8dde0e9759","q/open_tap.webp":"87be57f1ca","q/q1_b.webp":"26afbe3657","q/q1_q.webp":"4f805548ba","q/q2_b.webp":"602d5d494a","q/q2_q.webp":"546f93f188","q/q3_b.webp":"4db5c59618","q/q3_q.webp":"1357b126b8","q/q4_b.webp":"0b2b970aa3","q/q4_q.webp":"9f4dcfad7f","q/q5_b.webp":"6360d586df","q/q5_lit.webp":"a6b8d647b9","q/q5_q.webp":"939282de15","q/res/bg0_C.webp":"d1768faec6","q/res/bg0_H.webp":"7aa7d02a38","q/res/bg0_M.webp":"2e5a614c0b","q/res/bg0_P.webp":"bf06c4f264","q/res/bg0_R.webp":"f22a9328f0","q/res/btn_C.webp":"5fb15e7e17","q/res/btn_H.webp":"7f054200de","q/res/btn_M.webp":"da7f0f568a","q/res/btn_P.webp":"fb57395d30","q/res/btn_R.webp":"75026515a4","q/res/cake_C.webp":"01b265b844","q/res/cake_H.webp":"bc1422958d","q/res/cake_M.webp":"1e5eadaf98","q/res/cake_P.webp":"3d4eebf5b1","q/res/cake_R.webp":"a35e0b1d9a","q/res/rib_C.webp":"c7975164ce","q/res/rib_H.webp":"1c8de5887a","q/res/rib_M.webp":"b966982bbc","q/res/rib_P.webp":"ea8e365e54","q/res/rib_R.webp":"c3ca9705d0"}</script></body></html>
